@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createOpenRouterLlm } from '../src/lib/llm';
+import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '../src/lib/modelPolicy';
 import { scoreScenario, type ExpectedScenario } from '../src/lib/evalScoring';
 import { runPipeline } from '../src/lib/pipeline/run';
 
@@ -12,6 +13,10 @@ const models = modelArgumentIndex >= 0 ? (process.argv[modelArgumentIndex + 1] ?
 const apiKey = process.env.OPENROUTER_API_KEY;
 if (!apiKey) throw new Error('Set OPENROUTER_API_KEY before running the live evaluation.');
 if (models.length === 0) throw new Error('Pass three or more OpenRouter model slugs with --models model-a,model-b,model-c.');
+const disallowedModels = models.filter((model) => !isApprovedModel(model));
+if (disallowedModels.length > 0) {
+  throw new Error(`Disallowed model(s): ${disallowedModels.join(', ')}. ${APPROVED_MODELS_MESSAGE}`);
+}
 
 const scenarioRoot = path.join(process.cwd(), 'fixtures', 'scenarios');
 const directories = (await readdir(scenarioRoot, { withFileTypes: true }))
@@ -60,8 +65,7 @@ console.log(`\nRaw outputs: ${path.relative(process.cwd(), rawDirectory)}`);
 console.log(`Summary: docs/eval-results.md`);
 
 function supportsStructuredOutput(model: string): boolean {
-  return ['google/gemini-2.5-flash-lite', 'openai/gpt-4.1-mini', 'anthropic/claude-haiku-4.5']
-    .some((candidate) => model === candidate || model.startsWith(`${candidate}:`));
+  return /^google\/gemini-2\.5-flash-lite(?::|$)/i.test(model);
 }
 
 function safe(value: string): string { return value.replace(/[^a-zA-Z0-9._-]/g, '_'); }

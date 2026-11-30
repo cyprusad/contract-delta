@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import type { AnalysisResult } from '@/lib/types';
 import { createOpenRouterLlm } from '@/lib/llm';
+import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '@/lib/modelPolicy';
 import { runPipeline } from '@/lib/pipeline/run';
 import { PROMPT_VERSION } from '@/lib/prompts';
 
@@ -48,6 +49,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (!apiKey || !modelExtract || !modelExplain) {
     return NextResponse.json({ error: 'Live analysis requires OPENROUTER_API_KEY, MODEL_EXTRACT, and MODEL_EXPLAIN.' }, { status: 503 });
   }
+  if (!isApprovedModel(modelExtract) || !isApprovedModel(modelExplain)) {
+    return NextResponse.json({ error: APPROVED_MODELS_MESSAGE }, { status: 503 });
+  }
 
   try {
     const scenario = await readScenario(scenarioId);
@@ -55,10 +59,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const llm = createOpenRouterLlm({
       apiKey,
       title: 'Contract Impact Explorer',
-      // Phase 5 should revisit this capability against the selected models.
-      supportsStructuredOutput: (model) => [
-        'google/gemini-2.5-flash-lite', 'openai/gpt-4.1-mini', 'anthropic/claude-haiku-4.5',
-      ].some((candidate) => model === candidate || model.startsWith(`${candidate}:`)),
+      supportsStructuredOutput: (model) => /^google\/gemini-2\.5-flash-lite(?::|$)/i.test(model),
     });
     const result = await runPipeline({
       scenarioId,
