@@ -84,7 +84,7 @@ const schemas = {
   }),
 } as const;
 
-export type ExtractTermsOptions = { model: string; maxTokens?: number };
+export type ExtractTermsOptions = { model: string; maxTokens?: number; onSectionComplete?: (completed: number, total: number) => void };
 export type ExtractTermsResult = {
   terms: DealTerms;
   warnings: string[];
@@ -98,6 +98,7 @@ export async function extractTerms(
 ): Promise<ExtractTermsResult> {
   const clauses = normalizeDocument(document);
   const sections: ExtractionSection[] = ['A', 'B', 'C', 'D', 'E'];
+  let resultsCompleted = 0;
   const results = await Promise.all(sections.map(async (section) => {
     const schema: ZodType<unknown> = schemas[section];
     const result = await callValidated<unknown>({
@@ -106,6 +107,8 @@ export async function extractTerms(
       model: options.model,
       maxTokens: options.maxTokens ?? 1800,
     }, schema, llm);
+    resultsCompleted += 1;
+    options.onSectionComplete?.(resultsCompleted, sections.length);
     return { section, result };
   }));
 

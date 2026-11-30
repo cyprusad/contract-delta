@@ -15,6 +15,7 @@ describe('pipeline with an injected fake LLM', () => {
       const contract = await readFixture(scenario.id, '01-contract.txt');
       const amendment = await readFixture(scenario.id, '02-amendment-1.txt');
       const llm = fakeLlm(scenario.id);
+      const progress: { stage: string; completed: number; total: number }[] = [];
       const result = await runPipeline({
         scenarioId: scenario.id,
         contract,
@@ -22,8 +23,13 @@ describe('pipeline with an injected fake LLM', () => {
         llm,
         modelExtract: 'fake-extract',
         modelExplain: 'fake-explain',
+        onProgress: (item) => progress.push(item),
       });
 
+      expect(progress[0]).toMatchObject({ stage: 'extracting', completed: 0, total: 5 });
+      expect(progress.filter((item) => item.stage === 'extracting').at(-1)).toMatchObject({ completed: 5, total: 5 });
+      expect(progress.some((item) => item.stage === 'amending')).toBe(true);
+      expect(progress.at(-1)).toMatchObject({ stage: 'explaining', completed: 1, total: 1 });
       expect(result.versions).toHaveLength(2);
       expect(result.warnings).toEqual([]);
       expect(result.diffs[0]?.items).toHaveLength(1);

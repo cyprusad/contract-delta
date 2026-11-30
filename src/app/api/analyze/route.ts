@@ -6,7 +6,7 @@ import { z } from 'zod';
 import type { AnalysisResult } from '@/lib/types';
 import { createOpenRouterLlm } from '@/lib/llm';
 import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '@/lib/modelPolicy';
-import { runPipeline } from '@/lib/pipeline/run';
+import { runPipeline, type PipelineProgress } from '@/lib/pipeline/run';
 import { PROMPT_VERSION } from '@/lib/prompts';
 
 export const maxDuration = 60;
@@ -61,6 +61,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       title: 'Contract Impact Explorer',
       supportsStructuredOutput: (model) => /^google\/gemini-2\.5-flash-lite(?::|$)/i.test(model),
     });
+    if (request.headers.get('accept')?.includes('text/event-stream')) {
+      return createProgressResponse(async (onProgress) => {
+        const result = await runPipeline({
+          scenarioId,
+          contract: scenario.contract,
+          amendments: scenario.amendments,
+          llm,
+          modelExtract,
+          modelExplain,
+          onProgress,
+        });
+        analysisCache.set(`${scenarioId}.${modelTag(modelExtract, modelExplain)}`, result);
+        return result;
+      });
+    }
     const result = await runPipeline({
       scenarioId,
       contract: scenario.contract,
@@ -75,6 +90,26 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const message = error instanceof Error ? error.message : 'Analysis failed unexpectedly.';
     return NextResponse.json({ error: message }, { status: 500 });
   }
+}
+
+function createProgressResponse(run: (onProgress: (progress: PipelineProgress) => void) => Promise<AnalysisResult>): NextResponse {
+  const encoder = new TextEncoder();
+  let cancelled = false;
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const send = (message: Record<string, unknown>) => {
+        if (!cancelled) controller.enqueue(encoder.encode(`data: ${JSON.stringify(message)}\n\n`));
+      };
+      void run((progress) => send({ type: 'progress', progress }))
+        .then((result) => send({ type: 'result', result }))
+        .catch((error: unknown) => send({ type: 'error', error: error instanceof Error ? error.message : 'Analysis failed unexpectedly.' }))
+        .finally(() => { if (!cancelled) controller.close(); });
+    },
+    cancel() { cancelled = true; },
+  });
+  return new NextResponse(stream, {
+    headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive' },
+  });
 }
 
 async function readScenario(scenarioId: string): Promise<{ contract: string; amendments: string[] } | null> {

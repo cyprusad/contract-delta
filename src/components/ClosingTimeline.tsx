@@ -51,6 +51,7 @@ export function ClosingTimeline({ result, versionIndex }: { result: AnalysisResu
         <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full bg-slate-600 ring-2 ring-white shadow-sm" />Original</span>
         <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rotate-45 rounded-[2px] bg-blue-700 ring-2 ring-white shadow-sm" />{currentLabel}</span>
         {changedRows.length > 0 && <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="w-5 border-t-2 border-dashed border-blue-500" />Date moved</span>}
+        {rows.some(({ original: before, current: after }) => before && !before.iso || after && !after.iso) && <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full border-2 border-slate-500 bg-white" />Date unavailable</span>}
       </div>
     </div>
 
@@ -71,7 +72,7 @@ export function ClosingTimeline({ result, versionIndex }: { result: AnalysisResu
         <line x1={plotStart} x2={plotEnd} y1={currentY} y2={currentY} stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
 
         <text x="12" y={originalY + 4} fill="#475569" fontSize="12" fontWeight="600">Original</text>
-        <text x="12" y={currentY + 4} fill="#475569" fontSize="12" fontWeight="600">Selected</text>
+        <text x="12" y={currentY + 4} fill="#475569" fontSize="12" fontWeight="600">{currentLabel}</text>
 
         {rows.map(({ key, original: before, current: after }) => {
           const beforeX = position(before?.iso);
@@ -86,6 +87,14 @@ export function ClosingTimeline({ result, versionIndex }: { result: AnalysisResu
           return [
             before && beforeX !== null ? <circle key={`${key}-original`} cx={beforeX} cy={originalY} r="7" fill="#475569" stroke="white" strokeWidth="2" /> : null,
             after && afterX !== null ? <rect key={`${key}-current`} x={afterX - 6} y={currentY - 6} width="12" height="12" rx="2" transform={`rotate(45 ${afterX} ${currentY})`} fill="#1d4ed8" stroke="white" strokeWidth="2" /> : null,
+          ];
+        })}
+
+        {rows.flatMap(({ key, original: before, current: after }, index) => {
+          const x = plotStart + (index % 4) * 10;
+          return [
+            before && !before.iso ? <circle key={`${key}-original-unresolved`} cx={x} cy={originalY} r="6" fill="white" stroke="#475569" strokeWidth="2"><title>{`${before.label}: date unavailable. ${before.reason ?? 'No resolvable date was provided.'}`}</title></circle> : null,
+            after && !after.iso ? <rect key={`${key}-current-unresolved`} x={x - 5} y={currentY - 5} width="10" height="10" fill="white" stroke="#1d4ed8" strokeWidth="2" transform={`rotate(45 ${x} ${currentY})`}><title>{`${after.label}: date unavailable. ${after.reason ?? 'No resolvable date was provided.'}`}</title></rect> : null,
           ];
         })}
       </svg>

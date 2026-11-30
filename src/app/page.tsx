@@ -10,6 +10,7 @@ import { TimelineStepper } from '@/components/TimelineStepper';
 
 type Scenario = { id: string; title: string; description: string };
 type Documents = { contract: string; amendments: string[] };
+type AnalysisProgress = { stage: 'extracting' | 'amending' | 'explaining'; completed: number; total: number; message: string };
 
 export default function Home() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
@@ -24,7 +25,7 @@ export default function Home() {
   const [compareOriginal, setCompareOriginal] = useState(false);
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [tab, setTab] = useState<'changes' | 'documents'>('changes');
-  const [progress, setProgress] = useState('Loading cached analysis');
+  const [progress, setProgress] = useState<AnalysisProgress | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -43,28 +44,24 @@ export default function Home() {
   }, []);
 
   const loadScenario = useCallback(async (selectedId: string, selectedMode: 'cached' | 'live', key = '') => {
-    setLoading(true); setError(''); setResult(null); setDocuments(null); setProgress('Loading cached analysis');
+    setLoading(true); setError(''); setResult(null); setDocuments(null);
+    setProgress(selectedMode === 'live' ? { stage: 'extracting', completed: 0, total: 5, message: 'Connecting to analysis pipeline' } : null);
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (selectedMode === 'live') headers.Accept = 'text/event-stream';
       if (selectedMode === 'live') headers['x-demo-passcode'] = key;
       const analysisPromise = fetch('/api/analyze', {
         method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
-      });
+      }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
       const documentsPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}`);
-      if (selectedMode === 'live') setProgress('Extracting terms · 5 sections');
-      const [analysisResponse, documentsResponse] = await Promise.all([analysisPromise, documentsPromise]);
+      const [data, documentsResponse] = await Promise.all([analysisPromise, documentsPromise]);
       if (!documentsResponse.ok) throw new Error('Could not load the sample documents.');
       const docs = await documentsResponse.json() as Documents;
-      if (!analysisResponse.ok) {
-        const body = await analysisResponse.json() as { error?: string };
-        throw new Error(body.error || 'Analysis could not be loaded.');
-      }
-      const data = await analysisResponse.json() as AnalysisResult;
       setDocuments(docs); setResult(data); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
     } catch (reason) {
       setError(messageOf(reason));
     } finally {
-      setLoading(false); setProgress('');
+      setLoading(false); setProgress(null);
     }
   }, []);
 
@@ -85,6 +82,7 @@ export default function Home() {
     const fields = new Set(comparison.items.map((item) => item.fieldPath));
     return result.findings.filter((finding) => finding.relatedFields.some((field) => fields.has(field)) || finding.relatedFields.length === 0);
   }, [result, comparison.items, versionIndex]);
+  const conflictsForReview = result?.findings.filter((finding) => finding.id === 'R10' && /claimed before:/i.test(finding.suggestedAction ?? '')) ?? [];
 
   const runLive = () => {
     const key = passcode || window.prompt('Enter the local demo passcode (DEMO_PASSCODE):') || '';
@@ -106,7 +104,10 @@ export default function Home() {
 
     {scenario && <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><div><h2 className="text-xl font-semibold">{scenario.title}</h2><p className="text-sm text-slate-600">{scenario.description}</p></div><span className="text-xs text-slate-500">{result ? `${result.meta.ms} ms · ${result.meta.tokens.toLocaleString()} tokens · ${result.meta.promptVersion}` : 'Sample review'}</span></div>}
 
-    {loading && <div aria-live="polite"><div className="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)_minmax(270px,0.8fr)]"><div className="space-y-3"><div className="h-6 w-32 animate-pulse rounded bg-slate-200"/><div className="h-20 animate-pulse rounded-xl bg-white"/><div className="h-20 animate-pulse rounded-xl bg-white"/></div><div className="space-y-4"><div className="h-28 animate-pulse rounded-2xl bg-white"/><div className="h-64 animate-pulse rounded-2xl bg-white"/></div><div className="h-96 animate-pulse rounded-2xl bg-white"/></div><p className="mt-3 text-sm text-slate-600">{progress}</p></div>}
+    {loading && <div aria-live="polite" aria-busy="true"><div className="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)_minmax(270px,0.8fr)]"><div className="space-y-3"><div className="h-6 w-32 animate-pulse rounded bg-slate-200"/><div className="h-20 animate-pulse rounded-xl bg-white"/><div className="h-20 animate-pulse rounded-xl bg-white"/></div><div className="space-y-4"><div className="h-28 animate-pulse rounded-2xl bg-white"/><div className="h-64 animate-pulse rounded-2xl bg-white"/></div><div className="h-96 animate-pulse rounded-2xl bg-white"/></div>
+      {progress && <LiveProgress progress={progress} />}
+      {!progress && <p className="mt-3 text-sm text-slate-600">Loading cached analysis…</p>}
+    </div>}
     {!loading && error && <section role="alert" className="rounded-2xl border border-rose-200 bg-white p-6"><h2 className="font-semibold text-rose-900">Could not load this review</h2><p className="mt-2 text-sm text-slate-700">{error}</p><button onClick={() => scenarioId && void loadScenario(scenarioId, mode, passcode)} className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-emerald-700">Retry</button></section>}
 
     {!loading && result && documents && <>
@@ -118,15 +119,71 @@ export default function Home() {
         </aside>
 
         <section className="min-w-0"><div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-lg font-semibold">{tab === 'changes' ? 'Changes' : 'Document view'}</h2><p className="text-xs text-slate-500">{tab === 'changes' ? `${comparison.items.length} changed terms in this comparison` : 'Clauses highlighted when cited by a change'}</p></div><div className="flex rounded-lg bg-slate-100 p-1"><button onClick={() => setTab('changes')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'changes' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Changes</button><button onClick={() => setTab('documents')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'documents' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Documents</button></div></div>
-          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} /> : <DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} selectedField={selectedField} />}
-          {(result.unmapped.length > 0 || result.warnings.length > 0) && <details className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4" open={result.unmapped.length > 0}><summary className="cursor-pointer text-sm font-semibold text-amber-950">Needs human review · {result.unmapped.length} unmapped · {result.warnings.length} warnings</summary><ul className="mt-3 space-y-2 text-sm text-amber-950">{result.unmapped.map((item, index) => <li key={`${item.amendmentIndex}-${index}`}><strong>Amendment {item.amendmentIndex}:</strong> {item.description} <span className="block text-xs">Clause {item.citation.clause}: “{item.citation.quote}”</span></li>)}{result.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></details>}
+          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} onViewSource={(field) => { setSelectedField(field); setTab('documents'); }} /> : <DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} selectedField={selectedField} onSelectField={(field) => { setSelectedField(field); setTab('changes'); }} />}
         </section>
 
-        <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('changes'); }} /></aside>
+        <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('documents'); }} /></aside>
       </div>
+      {(result.unmapped.length > 0 || conflictsForReview.length > 0 || result.warnings.length > 0) && <section className="mt-5 space-y-3" aria-label="Review items">
+        {result.warnings.length > 0 && <div role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Partial results.</strong> Some analysis steps returned warnings; review them before relying on this summary.</div>}
+        {(result.unmapped.length > 0 || conflictsForReview.length > 0) && <section aria-labelledby="human-review-title" className="rounded-xl border border-amber-300 bg-amber-50 p-4"><h2 id="human-review-title" className="font-semibold text-amber-950">Needs human review · {result.unmapped.length + conflictsForReview.length} item{result.unmapped.length + conflictsForReview.length === 1 ? '' : 's'}</h2><ul className="mt-3 space-y-3 text-sm text-amber-950">
+          {result.unmapped.map((item, index) => <li key={`unmapped-${item.amendmentIndex}-${index}`}><strong>Amendment {item.amendmentIndex} · Unmapped change:</strong> {item.description}<span className="block break-words text-xs">Clause {item.citation.clause}: “{item.citation.quote}”</span></li>)}
+          {conflictsForReview.map((finding) => <li key={`conflict-${finding.id}`}><strong>Conflicting prior value:</strong> {finding.suggestedAction}<span className="block break-words text-xs">{finding.citations.map((citation) => `Clause ${citation.clause}: “${citation.quote}”`).join(' · ')}</span></li>)}
+        </ul></section>}
+        {result.warnings.length > 0 && <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-700">Analysis warnings · {result.warnings.length}</summary><ul className="mt-3 space-y-2 break-words text-sm text-slate-700">{result.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></details>}
+      </section>}
       <footer className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-500">Prototype using synthetic Texas-style examples. Verify every cited term against the source document and confirm deadlines with the responsible professional.</footer>
     </>}
   </main>;
+}
+
+async function readAnalysisResponse(response: Response, onProgress: (progress: AnalysisProgress) => void): Promise<AnalysisResult> {
+  if (!response.ok) {
+    const body = await response.json().catch(() => null) as { error?: string } | null;
+    throw new Error(body?.error || 'Analysis could not be loaded.');
+  }
+  if (!response.headers.get('content-type')?.includes('text/event-stream')) return await response.json() as AnalysisResult;
+  if (!response.body) throw new Error('The live analysis stream was empty.');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let result: AnalysisResult | null = null;
+  const consume = (block: string) => {
+    const data = block.split(/\r?\n/).filter((line) => line.startsWith('data:')).map((line) => line.slice(5).trim()).join('\n');
+    if (!data) return;
+    const message = JSON.parse(data) as { type: 'progress'; progress: AnalysisProgress } | { type: 'result'; result: AnalysisResult } | { type: 'error'; error: string };
+    if (message.type === 'progress') onProgress(message.progress);
+    if (message.type === 'result') result = message.result;
+    if (message.type === 'error') throw new Error(message.error);
+  };
+  while (true) {
+    const { done, value } = await reader.read();
+    buffer += decoder.decode(value, { stream: !done });
+    const blocks = buffer.split(/\r?\n\r?\n/);
+    buffer = blocks.pop() ?? '';
+    blocks.forEach(consume);
+    if (done) break;
+  }
+  if (buffer.trim()) consume(buffer);
+  if (!result) throw new Error('The live analysis ended before returning a result.');
+  return result;
+}
+
+function LiveProgress({ progress }: { progress: AnalysisProgress }) {
+  const stages = [
+    { key: 'extracting', label: 'Extract contract terms' },
+    { key: 'amending', label: 'Read and apply amendments' },
+    { key: 'explaining', label: 'Explain findings' },
+  ] as const;
+  const activeIndex = stages.findIndex((stage) => stage.key === progress.stage);
+  return <section aria-label="Live analysis progress" className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4">
+    <p className="text-sm font-semibold text-blue-950">{progress.message}{progress.stage === 'extracting' ? ` · ${progress.completed}/${progress.total} sections` : progress.stage === 'amending' ? ` · ${progress.completed + 1}/${progress.total} amendments` : progress.completed === progress.total ? '' : '…'}</p>
+    <ol className="mt-3 grid gap-2 sm:grid-cols-3">{stages.map((stage, index) => {
+      const complete = index < activeIndex || progress.stage === 'explaining' && progress.completed === progress.total;
+      const active = index === activeIndex && !complete;
+      return <li key={stage.key} aria-current={active ? 'step' : undefined} className={`rounded-lg border px-3 py-2 text-xs font-medium ${complete ? 'border-emerald-300 bg-emerald-50 text-emerald-950' : active ? 'border-blue-400 bg-white text-blue-950' : 'border-slate-200 bg-white/60 text-slate-500'}`}><span aria-hidden="true" className="mr-2">{complete ? '✓' : active ? '●' : '○'}</span>{stage.label}</li>;
+    })}</ol>
+  </section>;
 }
 
 function messageOf(error: unknown): string {
