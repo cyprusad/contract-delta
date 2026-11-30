@@ -1,0 +1,26 @@
+{
+  "scenarioId": "s2-price-financing-mismatch",
+  "base": {
+    "effectiveDate": "2026-08-01",
+    "salesPriceCents": 41250000,
+    "cashPortionCents": 8250000,
+    "financedPortionCents": 33000000,
+    "closingDate": { "kind": "absolute", "iso": "2026-09-15" },
+    "optionPeriod": { "kind": "relative", "days": 7, "dayType": "calendar", "direction": "after", "anchor": "effective_date" }
+  },
+  "amendments": [
+    {
+      "index": 1,
+      "changes": [
+        { "fieldPath": "salesPriceCents", "after": 42250000 }
+      ],
+      "unmapped": [],
+      "noSubstantiveChange": false
+    }
+  ],
+  "expectedRules": ["R04", "R05"],
+  "forbiddenRules": ["R02"],
+  "mustCite": [
+    { "fieldPath": "salesPriceCents", "quoteContains": "$422,500.00" }
+  ]
+}
