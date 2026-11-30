@@ -3,8 +3,10 @@ import {
   addBusinessDays,
   addCalendarDays,
   isLeapYear,
+  isFederalHoliday2026To2027,
   isWeekend,
   lastDayOfMonth,
+  parseDateTermExpression,
   parseIsoDate,
   resolveDate,
 } from './dates';
@@ -35,6 +37,15 @@ describe('date-only helpers', () => {
     expect(isWeekend('2026-08-10')).toBe(false);
   });
 
+  it('recognizes federal holidays in 2026-2027 and rolls relative deadlines forward', () => {
+    expect(isFederalHoliday2026To2027('2026-09-07')).toBe(true);
+    expect(isFederalHoliday2026To2027('2027-12-31')).toBe(true);
+    expect(resolveDate(
+      { kind: 'relative', days: 6, dayType: 'calendar', direction: 'after', anchor: 'effective_date' },
+      { effectiveDate: '2026-09-01' },
+    )).toEqual({ iso: '2026-09-08' });
+  });
+
   it('resolves relative dates and reports missing anchors', () => {
     expect(resolveDate(
       { kind: 'relative', days: 7, dayType: 'calendar', direction: 'after', anchor: 'effective_date' },
@@ -44,5 +55,15 @@ describe('date-only helpers', () => {
       { kind: 'relative', days: 7, dayType: 'calendar', direction: 'after', anchor: 'closing_date' },
       {},
     )).toEqual({ iso: null, reason: 'Anchor date (closing_date) is not available.' });
+  });
+
+  it('parses absolute and relative contract date expressions without resolving them', () => {
+    expect(parseDateTermExpression('September 15, 2026')).toEqual({ kind: 'absolute', iso: '2026-09-15' });
+    expect(parseDateTermExpression('forty-five calendar days after the Effective Date')).toMatchObject({
+      kind: 'relative', days: 45, dayType: 'calendar', direction: 'after', anchor: 'effective_date',
+    });
+    expect(parseDateTermExpression('seven business days before Closing Date')).toMatchObject({
+      kind: 'relative', days: 7, dayType: 'business', direction: 'before', anchor: 'closing_date',
+    });
   });
 });
