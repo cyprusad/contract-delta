@@ -36,7 +36,7 @@ function claimedValueMatches(field: keyof DealTerms, actual: unknown, claimed: u
   }
   if (isDateField(field)) {
     const parsed = typeof claimed === 'string' ? parseDateTermExpression(claimed) : claimed;
-    return JSON.stringify(parsed) === JSON.stringify(actual);
+    return JSON.stringify(normalizeDateTerm(parsed)) === JSON.stringify(normalizeDateTerm(actual));
   }
   return JSON.stringify(actual) === JSON.stringify(claimed);
 }
@@ -54,7 +54,8 @@ function makeValue(
     return { value: cents, raw: String(after), status: 'specified', confidence, citations: [citation] };
   }
   if (isDateField(field)) {
-    const dateTerm = isDateTerm(after) ? after : typeof after === 'string' ? parseDateTermExpression(after) : null;
+    const parsedDateTerm = isDateTerm(after) ? after : typeof after === 'string' ? parseDateTermExpression(after) : null;
+    const dateTerm = normalizeDateTerm(parsedDateTerm) as DateTerm | null;
     if (dateTerm === null) return failedValue(after, citation, warnings, field);
     if (field === 'effectiveDate') {
       if (dateTerm.kind !== 'absolute' || !isIsoDate(dateTerm.iso)) return failedValue(after, citation, warnings, field);
@@ -105,4 +106,12 @@ function isDateField(field: keyof DealTerms): boolean {
 function isDateTerm(value: unknown): value is DateTerm {
   if (typeof value !== 'object' || value === null || !('kind' in value)) return false;
   return (value as { kind: unknown }).kind === 'absolute' || (value as { kind: unknown }).kind === 'relative';
+}
+
+function normalizeDateTerm(value: unknown): unknown {
+  if (typeof value !== 'object' || value === null || !('kind' in value) || !('anchorText' in value)) return value;
+  const dateTerm = value as Record<string, unknown>;
+  if (dateTerm.anchorText !== null) return value;
+  const { anchorText: _anchorText, ...withoutAnchorText } = dateTerm;
+  return withoutAnchorText;
 }

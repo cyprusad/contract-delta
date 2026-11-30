@@ -1,0 +1,8 @@
+{
+  "scenarioId": "s5-unmapped-provision",
+  "base": { "effectiveDate": "2026-08-01", "salesPriceCents": 41250000 },
+  "amendments": [{ "index": 1, "changes": [], "unmapped": ["driveway"], "noSubstantiveChange": false }],
+  "expectedRules": ["R10"],
+  "forbiddenRules": ["R04"],
+  "mustCite": [{ "fieldPath": "unmapped", "quoteContains": "share maintenance" }]
+}

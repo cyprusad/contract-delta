@@ -21,7 +21,7 @@ const valueSchema = z.union([
   z.object({
     kind: z.literal('relative'), days: z.number().int().nonnegative(),
     dayType: z.enum(['calendar', 'business']), direction: z.enum(['after', 'before']),
-    anchor: z.enum(['effective_date', 'closing_date', 'other']), anchorText: z.string().optional(),
+    anchor: z.enum(['effective_date', 'closing_date', 'other']), anchorText: z.string().nullable(),
   }),
 ]);
 

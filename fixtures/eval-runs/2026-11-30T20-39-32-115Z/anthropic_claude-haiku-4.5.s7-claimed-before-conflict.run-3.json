@@ -1,0 +1,411 @@
+{
+  "model": "anthropic/claude-haiku-4.5",
+  "run": 3,
+  "result": {
+    "scenarioId": "s7-claimed-before-conflict",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": []
+      }
+    ],
+    "findings": [
+      {
+        "id": "R10",
+        "severity": "review",
+        "source": "rule",
+        "title": "Amendment contains changes that need human review",
+        "plainLanguage": "This review finding may affect closing. Review the cited contract language and changed terms.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "SALES PRICE CHANGE The Sales Price is changed from $400,000.00 to $420,000.00. The cash portion and financed portion are unchanged.",
+            "verified": true
+          }
+        ],
+        "suggestedAction": "Review the unmapped amendment language and decide whether the schema needs a new field."
+      }
+    ],
+    "unmapped": [
+      {
+        "description": "Amendment extraction failed; the document requires human review.",
+        "citation": {
+          "clause": "1",
+          "quote": "SALES PRICE CHANGE The Sales Price is changed from $400,000.00 to $420,000.00. The cash portion and financed portion are unchanged.",
+          "verified": true
+        },
+        "amendmentIndex": 1
+      }
+    ],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Amendment extraction failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Explanation step failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "meta": {
+      "modelExtract": "anthropic/claude-haiku-4.5",
+      "modelExplain": "anthropic/claude-haiku-4.5",
+      "tokens": 0,
+      "ms": 893,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s7-claimed-before-conflict",
+    "base": {
+      "correct": 0,
+      "wrong": 0,
+      "missed": 2,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 0,
+      "falsePositives": 1,
+      "falseNegatives": 1,
+      "valueAccuracy": 1
+    },
+    "unmappedPrecision": 0,
+    "noSubstantiveChangePassed": true,
+    "citationValidity": 1,
+    "mustCitePassed": false,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": true,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": true,
+    "failedStages": 7,
+    "validRun": false,
+    "latencyMs": 893,
+    "tokens": 0,
+    "costUsd": 0,
+    "warnings": [
+      "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Amendment extraction failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Explanation step failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "sourceDocumentCount": 2
+  }
+}

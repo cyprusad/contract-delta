@@ -1,0 +1,753 @@
+{
+  "model": "anthropic/claude-haiku-4.5",
+  "run": 2,
+  "result": {
+    "scenarioId": "s6-reversing-amendments",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "raw": "September 15, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 15, 2026",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "conventional",
+            "raw": "Financed portion: $330,000.00",
+            "status": "unclear",
+            "confidence": "medium",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-25"
+            },
+            "raw": "September 25, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 15, 2026 to September 25, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "conventional",
+            "raw": "Financed portion: $330,000.00",
+            "status": "unclear",
+            "confidence": "medium",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 2",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-20"
+            },
+            "raw": "September 20, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 25, 2026 to September 20, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "conventional",
+            "raw": "Financed portion: $330,000.00",
+            "status": "unclear",
+            "confidence": "medium",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": [
+          {
+            "fieldPath": "closingDate",
+            "changeType": "modified",
+            "before": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "after": {
+              "kind": "absolute",
+              "iso": "2026-09-25"
+            },
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 15, 2026",
+                "verified": true
+              },
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 15, 2026 to September 25, 2026.",
+                "verified": true
+              }
+            ],
+            "confidence": "high"
+          }
+        ]
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "items": [
+          {
+            "fieldPath": "closingDate",
+            "changeType": "modified",
+            "before": {
+              "kind": "absolute",
+              "iso": "2026-09-25"
+            },
+            "after": {
+              "kind": "absolute",
+              "iso": "2026-09-20"
+            },
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 15, 2026 to September 25, 2026.",
+                "verified": true
+              },
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 25, 2026 to September 20, 2026.",
+                "verified": true
+              }
+            ],
+            "confidence": "high"
+          }
+        ]
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 2,
+        "items": [
+          {
+            "fieldPath": "closingDate",
+            "changeType": "modified",
+            "before": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "after": {
+              "kind": "absolute",
+              "iso": "2026-09-20"
+            },
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 15, 2026",
+                "verified": true
+              },
+              {
+                "clause": "1",
+                "quote": "The Closing Date is changed from September 25, 2026 to September 20, 2026.",
+                "verified": true
+              }
+            ],
+            "confidence": "high"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "id": "R09",
+        "severity": "info",
+        "source": "rule",
+        "title": "Closing date moved later by 10 days",
+        "plainLanguage": "The closing date has been moved earlier by 5 days, from September 25, 2026 to September 20, 2026, which may affect scheduling for both parties.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "closingDate"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The Closing Date is changed from September 15, 2026 to September 25, 2026.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "R06",
+        "severity": "review",
+        "source": "rule",
+        "title": "Closing date falls on a weekend or federal holiday",
+        "plainLanguage": "The closing date of September 20, 2026 may fall on a weekend or federal holiday, which could require verification and coordination with closing service providers.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "closingDate"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The Closing Date is changed from September 25, 2026 to September 20, 2026.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "R09",
+        "severity": "info",
+        "source": "rule",
+        "title": "Closing date moved earlier by 5 days",
+        "plainLanguage": "The closing date has been moved earlier by 5 days, from September 25, 2026 to September 20, 2026, which may affect scheduling for both parties.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "closingDate"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The Closing Date is changed from September 25, 2026 to September 20, 2026.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-15"
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-25"
+          }
+        ]
+      },
+      {
+        "versionIndex": 2,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-20"
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "meta": {
+      "modelExtract": "anthropic/claude-haiku-4.5",
+      "modelExplain": "anthropic/claude-haiku-4.5",
+      "tokens": 10562,
+      "costUsd": 0.012729999999999998,
+      "ms": 4352,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s6-reversing-amendments",
+    "base": {
+      "correct": 2,
+      "wrong": 0,
+      "missed": 0,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "valueAccuracy": 1
+    },
+    "unmappedPrecision": 1,
+    "noSubstantiveChangePassed": true,
+    "citationValidity": 1,
+    "mustCitePassed": true,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": true,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": true,
+    "failedStages": 3,
+    "validRun": false,
+    "latencyMs": 4352,
+    "tokens": 10562,
+    "costUsd": 0.012729999999999998,
+    "warnings": [
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "sourceDocumentCount": 3
+  }
+}

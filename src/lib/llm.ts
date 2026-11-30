@@ -154,7 +154,10 @@ export function createOpenRouterLlm(config: {
           : { provider: { data_collection: 'deny' } }),
       }),
     });
-    if (!response.ok) throw new Error(`OpenRouter request failed (${response.status}).`);
+    if (!response.ok) {
+      const detail = (await response.text()).replace(/\s+/g, ' ').slice(0, 400);
+      throw new Error(`OpenRouter request failed (${response.status})${detail ? `: ${detail}` : '.'}`);
+    }
 
     const payload: unknown = await response.json();
     const parsed = openRouterResponseSchema.safeParse(payload);

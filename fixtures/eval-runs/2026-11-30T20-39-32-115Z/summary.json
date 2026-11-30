@@ -1,0 +1,2259 @@
+[
+  {
+    "model": "google/gemini-2.5-flash-lite",
+    "scenarios": 7,
+    "repeats": 3,
+    "totalRuns": 21,
+    "validRuns": 21,
+    "failedRuns": 0,
+    "meanLatencyMs": 3174.3333333333335,
+    "latencySpreadMs": {
+      "min": 2476,
+      "max": 4094
+    },
+    "totalCostUsd": 0.021394409999999996,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 1,
+    "ruleFailures": 3,
+    "scores": [
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3155,
+          "tokens": 5726,
+          "costUsd": 0.0010613,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3150,
+          "tokens": 5726,
+          "costUsd": 0.0010613,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2863,
+          "tokens": 5726,
+          "costUsd": 0.0010196299999999999,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2913,
+          "tokens": 5821,
+          "costUsd": 0.00105838,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3079,
+          "tokens": 5821,
+          "costUsd": 0.00105064,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3016,
+          "tokens": 5821,
+          "costUsd": 0.00105064,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3256,
+          "tokens": 5611,
+          "costUsd": 0.0010417,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2950,
+          "tokens": 5611,
+          "costUsd": 0.0010417,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3090,
+          "tokens": 5611,
+          "costUsd": 0.00100084,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2711,
+          "tokens": 5331,
+          "costUsd": 0.00092025,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2746,
+          "tokens": 5331,
+          "costUsd": 0.00092025,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3087,
+          "tokens": 5331,
+          "costUsd": 0.00092025,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2589,
+          "tokens": 5330,
+          "costUsd": 0.0008952500000000001,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2602,
+          "tokens": 5330,
+          "costUsd": 0.0009195499999999999,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2476,
+          "tokens": 5330,
+          "costUsd": 0.0008615,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3735,
+          "tokens": 7249,
+          "costUsd": 0.00114853,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4094,
+          "tokens": 7249,
+          "costUsd": 0.00113152,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3801,
+          "tokens": 7249,
+          "costUsd": 0.00120667,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 3
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3874,
+          "tokens": 6205,
+          "costUsd": 0.0010711,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3706,
+          "tokens": 6205,
+          "costUsd": 0.0009760599999999998,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3768,
+          "tokens": 6205,
+          "costUsd": 0.0010373499999999998,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      }
+    ]
+  },
+  {
+    "model": "openai/gpt-4.1-mini",
+    "scenarios": 7,
+    "repeats": 3,
+    "totalRuns": 21,
+    "validRuns": 21,
+    "failedRuns": 0,
+    "meanLatencyMs": 8863,
+    "latencySpreadMs": {
+      "min": 6857,
+      "max": 13749
+    },
+    "totalCostUsd": 0.0815512,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 1,
+    "ruleFailures": 3,
+    "scores": [
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7268,
+          "tokens": 7176,
+          "costUsd": 0.0038604,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7063,
+          "tokens": 7176,
+          "costUsd": 0.0034379999999999997,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9055,
+          "tokens": 7300,
+          "costUsd": 0.0039844,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8185,
+          "tokens": 7350,
+          "costUsd": 0.0039816,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8687,
+          "tokens": 7448,
+          "costUsd": 0.0041384,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7140,
+          "tokens": 7136,
+          "costUsd": 0.0038120000000000003,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9120,
+          "tokens": 7281,
+          "costUsd": 0.0040680000000000004,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9411,
+          "tokens": 7265,
+          "costUsd": 0.0036200000000000004,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8608,
+          "tokens": 7268,
+          "costUsd": 0.0036248000000000005,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7460,
+          "tokens": 7108,
+          "costUsd": 0.00385,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 6857,
+          "tokens": 7107,
+          "costUsd": 0.0038484,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7068,
+          "tokens": 7107,
+          "costUsd": 0.003426,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 7470,
+          "tokens": 7093,
+          "costUsd": 0.003832,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9011,
+          "tokens": 7113,
+          "costUsd": 0.0034308,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8599,
+          "tokens": 7110,
+          "costUsd": 0.0034260000000000002,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 11469,
+          "tokens": 9279,
+          "costUsd": 0.0046104,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 11330,
+          "tokens": 9285,
+          "costUsd": 0.0041976,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 13749,
+          "tokens": 9292,
+          "costUsd": 0.0042088,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 3
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9421,
+          "tokens": 7750,
+          "costUsd": 0.0043408,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9306,
+          "tokens": 7747,
+          "costUsd": 0.0039136,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "openai/gpt-4.1-mini",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9846,
+          "tokens": 7763,
+          "costUsd": 0.0039392,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      }
+    ]
+  },
+  {
+    "model": "anthropic/claude-haiku-4.5",
+    "scenarios": 7,
+    "repeats": 3,
+    "totalRuns": 21,
+    "validRuns": 10,
+    "failedRuns": 11,
+    "meanLatencyMs": 4357.9,
+    "latencySpreadMs": {
+      "min": 3329,
+      "max": 8381
+    },
+    "totalCostUsd": 0.32540499999999994,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 0.9291666666666666,
+    "ruleFailures": 3,
+    "scores": [
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8381,
+          "tokens": 14128,
+          "costUsd": 0.017788,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3508,
+          "tokens": 14128,
+          "costUsd": 0.017788,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3452,
+          "tokens": 14128,
+          "costUsd": 0.017788,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3971,
+          "tokens": 14169,
+          "costUsd": 0.018013,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4020,
+          "tokens": 14169,
+          "costUsd": 0.018013,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4128,
+          "tokens": 14169,
+          "costUsd": 0.018013,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 6615,
+          "tokens": 20177,
+          "costUsd": 0.024997000000000002,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 6739,
+          "tokens": 20177,
+          "costUsd": 0.024997000000000002,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 0.875,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 6534,
+          "tokens": 20177,
+          "costUsd": 0.024997000000000002,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3329,
+          "tokens": 13914,
+          "costUsd": 0.017338,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3414,
+          "tokens": 13914,
+          "costUsd": 0.017338,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 5966,
+          "tokens": 13914,
+          "costUsd": 0.017338,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3410,
+          "tokens": 13921,
+          "costUsd": 0.017357,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 3696,
+          "tokens": 12421,
+          "costUsd": 0.015449,
+          "warnings": [
+            "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 0,
+            "wrong": 0,
+            "missed": 2,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 2,
+          "validRun": false,
+          "latencyMs": 3154,
+          "tokens": 9054,
+          "costUsd": 0.010802,
+          "warnings": [
+            "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 2,
+          "validRun": false,
+          "latencyMs": 5056,
+          "tokens": 12799,
+          "costUsd": 0.015446999999999999,
+          "warnings": [
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 3,
+          "validRun": false,
+          "latencyMs": 4352,
+          "tokens": 10562,
+          "costUsd": 0.012729999999999998,
+          "warnings": [
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 4,
+          "validRun": false,
+          "latencyMs": 4242,
+          "tokens": 9016,
+          "costUsd": 0.010775999999999999,
+          "warnings": [
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 3
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 0,
+            "wrong": 0,
+            "missed": 2,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 4,
+          "validRun": false,
+          "latencyMs": 4048,
+          "tokens": 5670,
+          "costUsd": 0.006902,
+          "warnings": [
+            "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 0,
+            "wrong": 0,
+            "missed": 2,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 6,
+          "validRun": false,
+          "latencyMs": 1774,
+          "tokens": 1222,
+          "costUsd": 0.001534,
+          "warnings": [
+            "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Amendment extraction failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 2
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 0,
+            "wrong": 0,
+            "missed": 2,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "citationValidity": 1,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 7,
+          "validRun": false,
+          "latencyMs": 893,
+          "tokens": 0,
+          "costUsd": 0,
+          "warnings": [
+            "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section C failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Amendment extraction failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+            "Explanation step failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 3
+      }
+    ]
+  }
+]

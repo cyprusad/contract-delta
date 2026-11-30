@@ -1,0 +1,8 @@
+{
+  "scenarioId": "s7-claimed-before-conflict",
+  "base": { "effectiveDate": "2026-08-01", "salesPriceCents": 41250000 },
+  "amendments": [{ "index": 1, "changes": [{ "fieldPath": "salesPriceCents", "after": 42000000 }], "unmapped": [], "noSubstantiveChange": false }],
+  "expectedRules": ["R10"],
+  "forbiddenRules": ["R02"],
+  "mustCite": [{ "fieldPath": "salesPriceCents", "quoteContains": "$420,000.00" }]
+}

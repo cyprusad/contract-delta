@@ -1,0 +1,20 @@
+1. PARTIES
+Buyer: Jane Sample. Seller: Alex Example.
+
+2. PROPERTY
+Property: 123 Demo Street, Austin, Texas 78701.
+
+3. EFFECTIVE DATE
+Effective Date: August 1, 2026.
+
+5. SALES PRICE
+Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.
+
+9. CLOSING
+Closing Date: September 15, 2026.
+
+10. POSSESSION
+Possession: at closing.
+
+OPTION PERIOD
+Option period ends seven calendar days after the Effective Date.

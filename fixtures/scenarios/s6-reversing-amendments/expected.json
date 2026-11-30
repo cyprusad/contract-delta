@@ -1,0 +1,11 @@
+{
+  "scenarioId": "s6-reversing-amendments",
+  "base": { "effectiveDate": "2026-08-01", "closingDate": { "kind": "absolute", "iso": "2026-09-15" } },
+  "amendments": [
+    { "index": 1, "changes": [{ "fieldPath": "closingDate", "after": { "kind": "absolute", "iso": "2026-09-25" } }], "unmapped": [], "noSubstantiveChange": false },
+    { "index": 2, "changes": [{ "fieldPath": "closingDate", "after": { "kind": "absolute", "iso": "2026-09-20" } }], "unmapped": [], "noSubstantiveChange": false }
+  ],
+  "expectedRules": ["R09"],
+  "forbiddenRules": ["R04"],
+  "mustCite": [{ "fieldPath": "closingDate", "quoteContains": "September 20, 2026" }]
+}

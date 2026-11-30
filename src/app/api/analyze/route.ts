@@ -56,7 +56,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       apiKey,
       title: 'Contract Impact Explorer',
       // Phase 5 should revisit this capability against the selected models.
-      supportsStructuredOutput: (model) => model === 'google/gemini-2.5-flash-lite',
+      supportsStructuredOutput: (model) => [
+        'google/gemini-2.5-flash-lite', 'openai/gpt-4.1-mini', 'anthropic/claude-haiku-4.5',
+      ].some((candidate) => model === candidate || model.startsWith(`${candidate}:`)),
     });
     const result = await runPipeline({
       scenarioId,

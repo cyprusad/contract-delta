@@ -1,0 +1,8 @@
+{
+  "scenarioId": "s4-cosmetic-change",
+  "base": { "effectiveDate": "2026-08-01", "salesPriceCents": 41250000 },
+  "amendments": [{ "index": 1, "changes": [], "unmapped": [], "noSubstantiveChange": true }],
+  "expectedRules": [],
+  "forbiddenRules": ["R04", "R10"],
+  "mustCite": []
+}

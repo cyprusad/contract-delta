@@ -1,0 +1,453 @@
+{
+  "model": "anthropic/claude-haiku-4.5",
+  "run": 1,
+  "result": {
+    "scenarioId": "s7-claimed-before-conflict",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "conventional",
+            "raw": "Financed portion: $330,000.00",
+            "status": "unclear",
+            "confidence": "medium",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": 42000000,
+            "raw": "$420,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The Sales Price is changed from $400,000.00 to $420,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "conventional",
+            "raw": "Financed portion: $330,000.00",
+            "status": "unclear",
+            "confidence": "medium",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "unclear",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": [
+          {
+            "fieldPath": "salesPriceCents",
+            "changeType": "added",
+            "before": null,
+            "after": 42000000,
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The Sales Price is changed from $400,000.00 to $420,000.00.",
+                "verified": true
+              }
+            ],
+            "confidence": "low"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "id": "R05",
+        "severity": "review",
+        "source": "rule",
+        "title": "Sales price changed while financing stayed the same",
+        "plainLanguage": "The sales price has increased from $400,000.00 to $420,000.00, but the financed portion may not have been adjusted accordingly. This could result in a mismatch between the purchase price and the loan amount.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "salesPriceCents",
+          "financedPortionCents"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The Sales Price is changed from $400,000.00 to $420,000.00.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "R10",
+        "severity": "review",
+        "source": "rule",
+        "title": "Amendment assumes a different current value",
+        "plainLanguage": "The amendment references a sales price change, but the prior value in the system may not match what is stated in the amendment. This discrepancy could require clarification before closing.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "salesPriceCents"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The Sales Price is changed from $400,000.00 to $420,000.00.",
+            "verified": true
+          }
+        ],
+        "suggestedAction": "Review the conflict details. Claimed before: \"$400,000.00\"; extracted current value: null."
+      }
+    ],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "meta": {
+      "modelExtract": "anthropic/claude-haiku-4.5",
+      "modelExplain": "anthropic/claude-haiku-4.5",
+      "tokens": 5670,
+      "costUsd": 0.006902,
+      "ms": 4048,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s7-claimed-before-conflict",
+    "base": {
+      "correct": 0,
+      "wrong": 0,
+      "missed": 2,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "valueAccuracy": 1
+    },
+    "unmappedPrecision": 1,
+    "noSubstantiveChangePassed": true,
+    "citationValidity": 1,
+    "mustCitePassed": true,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": true,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": true,
+    "failedStages": 4,
+    "validRun": false,
+    "latencyMs": 4048,
+    "tokens": 5670,
+    "costUsd": 0.006902,
+    "warnings": [
+      "Extraction section A failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section B failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section D failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s",
+      "Extraction section E failed after 3 attempts: OpenRouter request failed (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/s"
+    ],
+    "sourceDocumentCount": 2
+  }
+}

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "JITI_TSCONFIG_PATHS=true jiti scripts/eval.ts"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

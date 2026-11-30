@@ -1,0 +1,494 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "run": 1,
+  "result": {
+    "scenarioId": "s5-unmapped-provision",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "raw": "September 15, 2026.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 15, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing.",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": {
+              "kind": "relative",
+              "days": 7,
+              "dayType": "calendar",
+              "direction": "after",
+              "anchor": "effective_date",
+              "anchorText": "Effective Date"
+            },
+            "raw": "Option period ends seven calendar days after the Effective Date.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": true
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "raw": "September 15, 2026.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 15, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing.",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": {
+              "kind": "relative",
+              "days": 7,
+              "dayType": "calendar",
+              "direction": "after",
+              "anchor": "effective_date",
+              "anchorText": "Effective Date"
+            },
+            "raw": "Option period ends seven calendar days after the Effective Date.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": true
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": []
+      }
+    ],
+    "findings": [
+      {
+        "id": "R10",
+        "severity": "review",
+        "source": "rule",
+        "title": "Amendment contains changes that need human review",
+        "plainLanguage": "The amendment includes a provision where both parties agree to share maintenance of the private driveway equally. This change may require careful review to determine if additional documentation or schema updates are necessary to reflect this shared responsibility accurately.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The parties agree to share maintenance of the private driveway serving the property equally.",
+            "verified": true
+          }
+        ],
+        "suggestedAction": "Review the unmapped amendment language and decide whether the schema needs a new field."
+      }
+    ],
+    "unmapped": [
+      {
+        "description": "Agreement to share maintenance of the private driveway serving the property equally.",
+        "citation": {
+          "clause": "1",
+          "quote": "The parties agree to share maintenance of the private driveway serving the property equally.",
+          "verified": true
+        },
+        "amendmentIndex": 1
+      }
+    ],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": "2026-08-10"
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-15"
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": "2026-08-10"
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-15"
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "meta": {
+      "modelExtract": "openai/gpt-4.1-mini",
+      "modelExplain": "openai/gpt-4.1-mini",
+      "tokens": 7093,
+      "costUsd": 0.003832,
+      "ms": 7470,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s5-unmapped-provision",
+    "base": {
+      "correct": 2,
+      "wrong": 0,
+      "missed": 0,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "valueAccuracy": 0
+    },
+    "unmappedPrecision": 1,
+    "noSubstantiveChangePassed": true,
+    "citationValidity": 1,
+    "mustCitePassed": true,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": true,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": true,
+    "failedStages": 0,
+    "validRun": true,
+    "latencyMs": 7470,
+    "tokens": 7093,
+    "costUsd": 0.003832,
+    "warnings": [],
+    "sourceDocumentCount": 2
+  }
+}
