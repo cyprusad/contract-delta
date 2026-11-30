@@ -96,15 +96,18 @@ async function findCachedResult(scenarioId: string): Promise<AnalysisResult | nu
   const modelExplain = process.env.MODEL_EXPLAIN;
   const tag = modelExtract && modelExplain ? modelTag(modelExtract, modelExplain) : null;
   const exactKey = tag ? `${scenarioId}.${tag}` : null;
-  const memoryResult = exactKey ? analysisCache.get(exactKey) : [...analysisCache.entries()]
-    .find(([key]) => key.startsWith(`${scenarioId}.`))?.[1];
+  const memoryResult = (exactKey ? analysisCache.get(exactKey) : undefined)
+    ?? [...analysisCache.entries()].find(([key]) => key.startsWith(`${scenarioId}.`))?.[1];
   if (memoryResult) return memoryResult;
   const resultsDirectory = path.join(process.cwd(), 'fixtures', 'results');
   try {
     const files = (await readdir(resultsDirectory))
       .filter((file) => file.startsWith(`${scenarioId}.`) && file.endsWith(`-${PROMPT_VERSION}.json`))
       .sort();
-    const selected = exactKey ? files.find((file) => file === `${exactKey}.json`) : files[0];
+    // Cached mode must remain usable when the configured live model has no
+    // matching snapshot. Prefer an exact match, then any available result.
+    const selected = (exactKey ? files.find((file) => file === `${exactKey}.json`) : undefined)
+      ?? files[0];
     if (!selected) return null;
     const contents = await readFile(path.join(resultsDirectory, selected), 'utf8');
     return JSON.parse(contents) as AnalysisResult;
