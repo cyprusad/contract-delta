@@ -7,6 +7,7 @@ export type LlmRequest = {
   user: string;
   model: string;
   maxTokens: number;
+  responseSchema?: { name: string; schema: Record<string, unknown> };
 };
 
 export type LlmUsage = { promptTokens?: number; completionTokens?: number; costUsd?: number };
@@ -22,6 +23,17 @@ export async function callValidated<T>(
   schema: ZodType<T>,
   llm: LlmCall,
 ): Promise<ValidatedResult<T>> {
+  let responseSchema: LlmRequest['responseSchema'];
+  try {
+    responseSchema = {
+      name: 'contract_analysis',
+      schema: z.toJSONSchema(schema) as Record<string, unknown>,
+    };
+  } catch {
+    // Some Zod constructs cannot be represented by JSON Schema. The normal
+    // prompt plus runtime Zod validation remains the safe fallback.
+  }
+
   let lastError = 'No response received.';
   let lastModel: string | undefined;
   let lastUsage: LlmUsage | undefined;
@@ -32,7 +44,7 @@ export async function callValidated<T>(
       const retryUser = attempt === 1
         ? request.user
         : `${request.user}\n\nYour previous response failed validation: ${lastError}\nReturn corrected JSON only.`;
-      response = await llm({ ...request, user: retryUser });
+      response = await llm({ ...request, responseSchema, user: retryUser });
     } catch (error) {
       lastError = error instanceof Error ? error.message : 'LLM call failed.';
       if (attempt === LLM_MAX_RETRIES + 1) {
@@ -102,7 +114,12 @@ export function extractJsonObject(text: string): string | null {
   return null;
 }
 
-export function createOpenRouterLlm(config: { apiKey: string; referer?: string; title?: string }): LlmCall {
+export function createOpenRouterLlm(config: {
+  apiKey: string;
+  referer?: string;
+  title?: string;
+  supportsStructuredOutput?: (model: string) => boolean;
+}): LlmCall {
   return async (request) => {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${config.apiKey}`,
@@ -122,6 +139,19 @@ export function createOpenRouterLlm(config: { apiKey: string; referer?: string; 
         ],
         temperature: 0,
         max_tokens: request.maxTokens,
+        ...(config.supportsStructuredOutput?.(request.model) && request.responseSchema
+          ? {
+              response_format: {
+                type: 'json_schema',
+                json_schema: {
+                  name: request.responseSchema.name,
+                  strict: true,
+                  schema: request.responseSchema.schema,
+                },
+              },
+              provider: { data_collection: 'deny', require_parameters: true },
+            }
+          : { provider: { data_collection: 'deny' } }),
       }),
     });
     if (!response.ok) throw new Error(`OpenRouter request failed (${response.status}).`);

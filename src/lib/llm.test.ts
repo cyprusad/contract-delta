@@ -18,6 +18,21 @@ describe('LLM JSON handling', () => {
     expect(result).toMatchObject({ ok: true, attempts: 1, data: { answer: 'ok' } });
   });
 
+  it('attaches a JSON Schema derived from the validator to LLM requests', async () => {
+    let attachedSchema: Record<string, unknown> | undefined;
+    const llm: LlmCall = async (nextRequest) => {
+      attachedSchema = nextRequest.responseSchema?.schema;
+      return { content: '{"answer":"ok"}' };
+    };
+    await callValidated(request, schema, llm);
+    expect(attachedSchema).toMatchObject({
+      type: 'object',
+      properties: { answer: { type: 'string' } },
+      required: ['answer'],
+      additionalProperties: false,
+    });
+  });
+
   it('retries malformed JSON and includes validation errors in the next request', async () => {
     const seenUsers: string[] = [];
     let calls = 0;

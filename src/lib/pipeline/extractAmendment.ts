@@ -93,7 +93,7 @@ export async function extractAmendment(
         citation: verifyCitation(change.citation, clauses, warnings),
         confidence: citationConfidence(change.confidence, change.citation, clauses),
       })),
-      unmappedChanges: result.data.unmappedChanges.map((change) => ({
+      unmappedChanges: result.data.unmappedChanges.filter((change) => !describesUnchangedTerms(change.description)).map((change) => ({
         ...change,
         citation: verifyCitation(change.citation, clauses, warnings),
       })),
@@ -102,6 +102,10 @@ export async function extractAmendment(
     warnings,
     meta: { model: result.model ?? options.model, tokens: tokenCount(result.usage), costUsd: result.usage?.costUsd, promptVersion: PROMPT_VERSION },
   };
+}
+
+function describesUnchangedTerms(description: string): boolean {
+  return /\b(unchanged|remain(?:s)? the same|no change|not changed)\b/i.test(description);
 }
 
 function validAfterValue(field: keyof DealTerms, value: unknown): boolean {
@@ -146,17 +150,22 @@ function failedReviewRecord(clauses: Clause[]): { description: string; citation:
 }
 
 function verifyCitation(raw: { clause: string; quote: string }, clauses: Clause[], warnings: string[]): Citation {
-  const clause = clauses.find((candidate) => candidate.id === raw.clause);
+  const clauseId = normalizeClauseId(raw.clause);
+  const clause = clauses.find((candidate) => candidate.id === clauseId);
   const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(raw.quote));
   if (!verified) warnings.push(`Unverified amendment citation for clause ${raw.clause}.`);
-  return { ...raw, verified };
+  return { ...raw, clause: clauseId, verified };
 }
 
 function citationConfidence(confidence: Confidence, citation: { clause: string; quote: string }, clauses: Clause[]): Confidence {
-  const clause = clauses.find((candidate) => candidate.id === citation.clause);
+  const clause = clauses.find((candidate) => candidate.id === normalizeClauseId(citation.clause));
   const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(citation.quote));
   if (verified) return confidence;
   return confidence === 'high' ? 'medium' : 'low';
+}
+
+function normalizeClauseId(id: string): string {
+  return id.trim().replace(/^clause\s*/i, '').toUpperCase();
 }
 
 function tokenCount(usage?: LlmUsage): number {

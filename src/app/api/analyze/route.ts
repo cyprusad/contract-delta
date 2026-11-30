@@ -1,0 +1,141 @@
+import { timingSafeEqual } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { NextResponse, type NextRequest } from 'next/server';
+import { z } from 'zod';
+import type { AnalysisResult } from '@/lib/types';
+import { createOpenRouterLlm } from '@/lib/llm';
+import { runPipeline } from '@/lib/pipeline/run';
+import { PROMPT_VERSION } from '@/lib/prompts';
+
+export const maxDuration = 60;
+
+const requestSchema = z.object({
+  scenarioId: z.string().regex(/^[a-z0-9-]+$/),
+  mode: z.enum(['cached', 'live']).default('cached'),
+});
+const scenarioMetadataSchema = z.object({ title: z.string(), description: z.string() });
+const rateLimit = new Map<string, { count: number; resetAt: number }>();
+const analysisCache = new Map<string, AnalysisResult>();
+const RATE_LIMIT_COUNT = 5;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  const parsedBody = requestSchema.safeParse(await readJson(request));
+  if (!parsedBody.success) return NextResponse.json({ error: 'Request must include a valid scenarioId and mode.' }, { status: 400 });
+  const { scenarioId, mode } = parsedBody.data;
+
+  if (mode === 'cached') {
+    const cached = await findCachedResult(scenarioId);
+    if (!cached) return NextResponse.json({ error: 'No cached result is available for this scenario yet.' }, { status: 404 });
+    return NextResponse.json(cached);
+  }
+
+  const passcode = process.env.DEMO_PASSCODE;
+  if (!passcode) return NextResponse.json({ error: 'Live analysis is not configured.' }, { status: 503 });
+  if (!constantTimeEquals(request.headers.get('x-demo-passcode') ?? '', passcode)) {
+    return NextResponse.json({ error: 'Live analysis passcode is invalid.' }, { status: 401 });
+  }
+
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+    ?? request.headers.get('x-real-ip')
+    ?? 'unknown';
+  if (!consumeRateLimit(ip)) return NextResponse.json({ error: 'Too many live runs. Try again in a minute.' }, { status: 429 });
+
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  const modelExtract = process.env.MODEL_EXTRACT;
+  const modelExplain = process.env.MODEL_EXPLAIN;
+  if (!apiKey || !modelExtract || !modelExplain) {
+    return NextResponse.json({ error: 'Live analysis requires OPENROUTER_API_KEY, MODEL_EXTRACT, and MODEL_EXPLAIN.' }, { status: 503 });
+  }
+
+  try {
+    const scenario = await readScenario(scenarioId);
+    if (!scenario) return NextResponse.json({ error: 'Scenario not found.' }, { status: 404 });
+    const llm = createOpenRouterLlm({
+      apiKey,
+      title: 'Contract Impact Explorer',
+      // Phase 5 should revisit this capability against the selected models.
+      supportsStructuredOutput: (model) => model === 'google/gemini-2.5-flash-lite',
+    });
+    const result = await runPipeline({
+      scenarioId,
+      contract: scenario.contract,
+      amendments: scenario.amendments,
+      llm,
+      modelExtract,
+      modelExplain,
+    });
+    analysisCache.set(`${scenarioId}.${modelTag(modelExtract, modelExplain)}`, result);
+    return NextResponse.json(result);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Analysis failed unexpectedly.';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+async function readScenario(scenarioId: string): Promise<{ contract: string; amendments: string[] } | null> {
+  const scenarioDirectory = path.join(process.cwd(), 'fixtures', 'scenarios', scenarioId);
+  try {
+    const metadata = scenarioMetadataSchema.safeParse(JSON.parse(await readFile(path.join(scenarioDirectory, 'meta.json'), 'utf8')) as unknown);
+    if (!metadata.success) return null;
+    const contract = await readFile(path.join(scenarioDirectory, '01-contract.txt'), 'utf8');
+    const files = (await readdir(scenarioDirectory)).filter((file) => /^\d{2}-amendment-\d+\.txt$/.test(file)).sort();
+    const amendments = await Promise.all(files.map((file) => readFile(path.join(scenarioDirectory, file), 'utf8')));
+    return { contract, amendments };
+  } catch {
+    return null;
+  }
+}
+
+async function findCachedResult(scenarioId: string): Promise<AnalysisResult | null> {
+  const modelExtract = process.env.MODEL_EXTRACT;
+  const modelExplain = process.env.MODEL_EXPLAIN;
+  const tag = modelExtract && modelExplain ? modelTag(modelExtract, modelExplain) : null;
+  const exactKey = tag ? `${scenarioId}.${tag}` : null;
+  const memoryResult = exactKey ? analysisCache.get(exactKey) : [...analysisCache.entries()]
+    .find(([key]) => key.startsWith(`${scenarioId}.`))?.[1];
+  if (memoryResult) return memoryResult;
+  const resultsDirectory = path.join(process.cwd(), 'fixtures', 'results');
+  try {
+    const files = (await readdir(resultsDirectory))
+      .filter((file) => file.startsWith(`${scenarioId}.`) && file.endsWith(`-${PROMPT_VERSION}.json`))
+      .sort();
+    const selected = exactKey ? files.find((file) => file === `${exactKey}.json`) : files[0];
+    if (!selected) return null;
+    const contents = await readFile(path.join(resultsDirectory, selected), 'utf8');
+    return JSON.parse(contents) as AnalysisResult;
+  } catch {
+    return null;
+  }
+}
+
+function modelTag(modelExtract: string, modelExplain: string): string {
+  return `${modelExtract}-${modelExplain}-${PROMPT_VERSION}`.replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
+async function readJson(request: NextRequest): Promise<unknown> {
+  try { return await request.json() as unknown; } catch { return null; }
+}
+
+function constantTimeEquals(left: string, right: string): boolean {
+  const leftBuffer = Buffer.from(left);
+  const rightBuffer = Buffer.from(right);
+  if (leftBuffer.length !== rightBuffer.length) return false;
+  return timingSafeEqual(leftBuffer, rightBuffer);
+}
+
+function consumeRateLimit(key: string): boolean {
+  const now = Date.now();
+  for (const [candidate, entry] of rateLimit) {
+    if (now >= entry.resetAt) rateLimit.delete(candidate);
+  }
+  const current = rateLimit.get(key);
+  if (!current || now >= current.resetAt) {
+    rateLimit.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (current.count >= RATE_LIMIT_COUNT) return false;
+  current.count += 1;
+  return true;
+}

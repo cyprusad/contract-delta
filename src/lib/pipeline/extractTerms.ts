@@ -12,13 +12,26 @@ type RawCited<T> = Omit<Cited<T>, 'citations'> & { citations: RawCitation[] };
 const rawCitationSchema = z.object({ clause: z.string().min(1), quote: z.string().min(1).max(200) });
 
 function citedSchema<T extends ZodType>(value: T) {
-  const schema = z.object({
+  const objectSchema = z.object({
     value: value.nullable(),
     raw: z.string().nullable(),
     status: z.enum(['specified', 'not_specified', 'unclear']),
     confidence: z.enum(['high', 'medium', 'low']),
     citations: z.array(rawCitationSchema),
   });
+  const schema = z.preprocess((input: unknown) => {
+    if (typeof input !== 'object' || input === null || Array.isArray(input)) return input;
+    const entry = input as Record<string, unknown>;
+    if (entry.status !== 'not_specified') return input;
+    const rawValue = entry.value;
+    const emptyMarkers = new Set(['', 'not specified', 'not_specified', 'n/a', 'none']);
+    const noSourceEvidence = (entry.raw === null || entry.raw === undefined || entry.raw === '')
+      && (!Array.isArray(entry.citations) || entry.citations.length === 0);
+    if (rawValue === null || rawValue === undefined || typeof rawValue === 'string' && emptyMarkers.has(rawValue.trim().toLowerCase()) || noSourceEvidence) {
+      return { ...entry, value: null, raw: entry.raw ?? null, citations: entry.citations ?? [], confidence: entry.confidence ?? 'low' };
+    }
+    return { ...entry, status: 'unclear', confidence: 'low' };
+  }, objectSchema);
   return schema.superRefine((entry, context) => {
     const candidate = entry as unknown as { value: unknown | null; status: 'specified' | 'not_specified' | 'unclear'; citations: RawCitation[] };
     if (candidate.status === 'specified' && (candidate.value === null || candidate.citations.length === 0)) {
@@ -31,11 +44,20 @@ function citedSchema<T extends ZodType>(value: T) {
 }
 
 const rawText = citedSchema(z.string());
+function enumValue<const Values extends readonly [string, ...string[]]>(values: Values) {
+  const accepted = new Set<string>(values);
+  return z.preprocess((value) => {
+    if (typeof value !== 'string') return value;
+    const normalized = value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    return accepted.has(normalized) ? normalized : value;
+  }, z.enum(values));
+}
+
 const schemas = {
   A: z.object({
     effectiveDate: rawText,
     closingDate: rawText,
-    possession: citedSchema(z.enum(['at_closing', 'temporary_lease', 'other'])),
+    possession: citedSchema(enumValue(['at_closing', 'temporary_lease', 'other'])),
   }),
   B: z.object({
     salesPriceCents: rawText,
@@ -46,14 +68,18 @@ const schemas = {
     sellerConcessionsCents: rawText,
   }),
   C: z.object({
-    financingType: citedSchema(z.enum(['cash', 'conventional', 'fha', 'va', 'other'])),
+    financingType: citedSchema(enumValue(['cash', 'conventional', 'fha', 'va', 'other'])),
     financingApprovalDeadline: rawText,
   }),
   D: z.object({ optionPeriod: rawText, repairCapCents: rawText }),
   E: z.object({
-    titlePolicyPaidBy: citedSchema(z.enum(['buyer', 'seller', 'split', 'other'])),
-    surveyPaidBy: citedSchema(z.enum(['buyer', 'seller', 'split', 'other'])),
-    hasHoa: citedSchema(z.boolean()),
+    titlePolicyPaidBy: citedSchema(enumValue(['buyer', 'seller', 'split', 'other'])),
+    surveyPaidBy: citedSchema(enumValue(['buyer', 'seller', 'split', 'other'])),
+    hasHoa: citedSchema(z.preprocess((value) => {
+      if (typeof value === 'string' && value.trim().toLowerCase() === 'yes') return true;
+      if (typeof value === 'string' && value.trim().toLowerCase() === 'no') return false;
+      return value;
+    }, z.boolean())),
     specialProvisions: citedSchema(z.array(z.string())),
   }),
 } as const;
@@ -79,7 +105,7 @@ export async function extractTerms(
       user: buildSectionPrompt(section, clauses),
       model: options.model,
       maxTokens: options.maxTokens ?? 1800,
-    }, schemas[section], llm);
+    }, schema, llm);
     return { section, result };
   }));
 
@@ -192,13 +218,18 @@ function convertMoney(entry: unknown, clauses: Clause[], warnings: string[], fie
 
 function verify<T>(entry: RawCited<T>, clauses: Clause[], warnings: string[]): Cited<T> {
   const citations = entry.citations.map((citation) => {
-    const clause = clauses.find((candidate) => candidate.id === citation.clause);
+    const clauseId = normalizeClauseId(citation.clause);
+    const clause = clauses.find((candidate) => candidate.id === clauseId);
     const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(citation.quote));
     if (!verified) warnings.push(`Unverified citation for clause ${citation.clause}.`);
-    return { ...citation, verified };
+    return { ...citation, clause: clauseId, verified };
   });
   const confidence: Confidence = citations.some((citation) => !citation.verified) ? lowerConfidence(entry.confidence) : entry.confidence;
   return { ...entry, citations, confidence };
+}
+
+function normalizeClauseId(id: string): string {
+  return id.trim().replace(/^clause\s*/i, '').toUpperCase();
 }
 
 export function normalizeQuote(text: string): string {

@@ -75,16 +75,16 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
 
     if (request.user.includes('effectiveDate, closingDate, possession')) {
       return { content: JSON.stringify({
-        effectiveDate: cited('August 1, 2026', 'August 1, 2026', '3', invalidEffectiveCitation ? 'No source text matches.' : 'Effective Date: August 1, 2026.'),
+        effectiveDate: cited('August 1, 2026', 'August 1, 2026', 'clause 3', invalidEffectiveCitation ? 'No source text matches.' : 'Effective Date: August 1, 2026.'),
         closingDate: cited(clause9.replace('Closing Date: ', '').replace('.', ''), clause9, '9', clause9),
-        possession: isS1 ? cited('at_closing', 'Possession: at closing.', '10', 'Possession: at closing.') : absent(),
+        possession: isS1 ? cited('At Closing', 'Possession: at closing.', 'clause 10', 'Possession: at closing.') : absentWithPlaceholder(),
       }) };
     }
     if (request.user.includes('salesPriceCents, cashPortionCents')) {
       return { content: JSON.stringify({
-        salesPriceCents: cited('$412,500.00', '$412,500.00', '5', salesQuote),
-        cashPortionCents: cited('$82,500.00', '$82,500.00', '5', salesQuote),
-        financedPortionCents: cited('$330,000.00', '$330,000.00', '5', salesQuote),
+        salesPriceCents: cited('$412,500.00', '$412,500.00', 'clause 5', salesQuote),
+        cashPortionCents: cited('$82,500.00', '$82,500.00', 'clause 5', salesQuote),
+        financedPortionCents: cited('$330,000.00', '$330,000.00', 'clause 5', salesQuote),
         earnestMoneyCents: absent(), optionFeeCents: absent(), sellerConcessionsCents: absent(),
       }) };
     }
@@ -92,7 +92,7 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
       return { content: JSON.stringify({ financingType: absent(), financingApprovalDeadline: absent() }) };
     }
     if (request.user.includes('optionPeriod, repairCapCents')) {
-      return { content: JSON.stringify({ optionPeriod: cited('seven calendar days after the Effective Date', optionQuote, optionClause, optionQuote), repairCapCents: absent() }) };
+      return { content: JSON.stringify({ optionPeriod: cited('seven calendar days after the Effective Date', optionQuote, `clause ${optionClause}`, optionQuote), repairCapCents: absent() }) };
     }
     if (request.user.includes('titlePolicyPaidBy, surveyPaidBy')) {
       return { content: JSON.stringify({ titlePolicyPaidBy: absent(), surveyPaidBy: absent(), hasHoa: absent(), specialProvisions: absent() }) };
@@ -103,10 +103,10 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
 
 function amendmentResponse(scenarioId: string): string {
   const changes = scenarioId === 's1-closing-date'
-    ? [{ fieldPath: 'closingDate', claimedBefore: 'September 15, 2026', after: 'September 25, 2026', citation: { clause: '1', quote: 'The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.' }, confidence: 'high' }]
+    ? [{ fieldPath: 'closingDate', claimedBefore: 'September 15, 2026', after: 'September 25, 2026', citation: { clause: 'clause 1', quote: 'The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.' }, confidence: 'high' }]
     : scenarioId === 's2-price-financing-mismatch'
-      ? [{ fieldPath: 'salesPriceCents', claimedBefore: '$412,500.00', after: '$422,500.00', citation: { clause: '1', quote: 'The Sales Price is changed to $422,500.00. The cash portion and financed portion are unchanged.' }, confidence: 'high' }]
-      : [{ fieldPath: 'optionPeriod', claimedBefore: 'seven calendar days after the Effective Date', after: 'forty-five calendar days after the Effective Date', citation: { clause: '1', quote: 'The option period is extended to forty-five calendar days after the Effective Date. The Closing Date remains September 14, 2026.' }, confidence: 'high' }];
+      ? [{ fieldPath: 'salesPriceCents', claimedBefore: '$412,500.00', after: '$422,500.00', citation: { clause: 'clause 1', quote: 'The Sales Price is changed to $422,500.00. The cash portion and financed portion are unchanged.' }, confidence: 'high' }]
+      : [{ fieldPath: 'optionPeriod', claimedBefore: 'seven calendar days after the Effective Date', after: 'forty-five calendar days after the Effective Date', citation: { clause: 'clause 1', quote: 'The option period is extended to forty-five calendar days after the Effective Date. The Closing Date remains September 14, 2026.' }, confidence: 'high' }];
   return JSON.stringify({ changes, unmappedChanges: [] });
 }
 
@@ -116,6 +116,10 @@ function cited(value: unknown, raw: string, clause: string, quote: string) {
 
 function absent() {
   return { value: null, raw: null, status: 'not_specified', confidence: 'low', citations: [] };
+}
+
+function absentWithPlaceholder() {
+  return { value: 'other', raw: null, status: 'not_specified', confidence: 'low', citations: [] };
 }
 
 async function readFixture(scenarioId: string, file: string): Promise<string> {

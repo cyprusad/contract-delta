@@ -41,7 +41,7 @@ export async function explain(
   }, explainSchema, llm);
   if (!result.ok) {
     return {
-      findings,
+      findings: findings.map((item) => ({ ...item, plainLanguage: fallbackExplanation(item) })),
       warnings: [`Explanation step failed after ${result.attempts} attempts: ${result.error}`],
       meta: { model: result.model ?? options.model, tokens: usageTokens(result.usage), costUsd: result.usage?.costUsd, promptVersion: PROMPT_VERSION },
     };
