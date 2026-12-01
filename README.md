@@ -6,7 +6,7 @@ This is a demonstration, not legal advice or a transaction system. Every example
 
 ## Run locally
 
-Requirements: Node.js 20 or later and npm.
+Requirements: Node.js 22.13 or later and npm.
 
 ```sh
 npm install
@@ -55,7 +55,7 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a rendered S3 demo packet. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) for versions, sources, and limitations. The analyzer still reads short, synthetic text examples; the PDF panel is a hand-mapped visual mock using synthetic form values. It does not extract or reconcile PDF contents. Automatic PDF reading remains the next phase described in Appendix B of the supplied v2 build spec. Confirm form versions, terms of use, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a rendered S3 demo packet. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) for versions, sources, and limitations. Appendix B PDF ingestion is in progress: PDF.js now reads page text, AcroForm values, and source geometry locally. Its first verified mapping is being built for the 20-19 resale form; the existing analyzer and UI are not yet fully reconciled to PDF readings. Confirm form versions, terms of use, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 

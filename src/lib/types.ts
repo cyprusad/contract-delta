@@ -2,6 +2,7 @@ export type Citation = {
   clause: string;
   quote: string;
   verified: boolean;
+  source?: import('./documents/types').SourceRef;
 };
 
 export type Confidence = 'high' | 'medium' | 'low';

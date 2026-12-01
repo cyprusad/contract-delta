@@ -18,6 +18,10 @@ The PDFs are downloaded from TREC's official `sites/default/files/pdf-forms`
 links. TREC says its forms are intended primarily for trained real-estate
 licensees and that nonlicensees assume the risks of use; see its [forms FAQ](https://www.trec.texas.gov/public/frequently-asked-questions).
 
+The 20-19 and 39-11 form IDs and July 1, 2026 effective dates were rechecked
+against the official TREC form pages on December 1, 2026. The local PDF reader
+spike and its field/text inventories are in [`inventory/README.md`](inventory/README.md).
+
 ## Synthetic fill pilot
 
 `synthetic/` contains an invented, unsigned sample resale contract, third-party
