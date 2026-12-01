@@ -56,7 +56,7 @@ export async function GET(
           width: page.width,
           height: page.height,
           status: page.status,
-          imageUrl: `/api/scenarios/${scenarioId}/pdf/${entry.id}/page/${page.n}`,
+          imageUrl: `/trec-pages/${scenarioId}/${entry.id === 'amendment-1' ? 'amendment' : entry.id}-p${String(page.n).padStart(2, '0')}.png`,
         })),
         fieldCount: formSource.fields.length,
         pagesWithText: textSource.pages.filter((page) => page.status === 'parsed').length,

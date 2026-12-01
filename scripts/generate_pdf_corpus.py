@@ -17,6 +17,7 @@ from fill_synthetic_trec import FORMS, cover_page
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "fixtures/pdf-corpus/corpus.json"
 OUTPUT = ROOT / "docs/reference/trec/synthetic/corpus"
+PUBLIC_IMAGES = ROOT / "public/trec-pages"
 
 
 def make_filled_pdf(source_name: str, output: Path, fields: dict[str, str], case_id: str) -> None:
@@ -58,7 +59,7 @@ def flatten_pdf(source: Path, output: Path, values: dict[str, str]) -> None:
 def render(pdf_path: Path, output_prefix: Path) -> list[str]:
     with tempfile.TemporaryDirectory() as temp_dir:
         prefix = Path(temp_dir) / "page"
-        subprocess.run(["pdftoppm", "-png", "-r", "72", str(pdf_path), str(prefix)], check=True)
+        subprocess.run(["pdftoppm", "-png", "-r", "144", str(pdf_path), str(prefix)], check=True)
         pages = sorted(Path(temp_dir).glob("page-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
         names = []
         for index, page in enumerate(pages, 1):
@@ -91,12 +92,14 @@ def main() -> None:
         amendment = directory / "amendment.pdf"
         contract_acroform = directory / "contract-acroform.pdf"
         amendment_acroform = directory / "amendment-acroform.pdf"
+        for stale_image in directory.glob("*-p??.png"):
+            stale_image.unlink()
         make_filled_pdf(case["contractForm"], contract_acroform, case["contractFields"], case["id"])
         make_filled_pdf(case["amendmentForm"], amendment_acroform, case["amendmentFields"], case["id"])
         flatten_pdf(contract_acroform, contract, case["contractFields"])
         flatten_pdf(amendment_acroform, amendment, case["amendmentFields"])
-        contract_pages = render(contract, directory / "contract")
-        amendment_pages = render(amendment, directory / "amendment")
+        contract_pages = render(contract, PUBLIC_IMAGES / case["id"] / "contract")
+        amendment_pages = render(amendment, PUBLIC_IMAGES / case["id"] / "amendment")
         expected_path = (SPEC.parent / case["expected"]).resolve().relative_to(ROOT)
         index["cases"].append({
             "id": case["id"],
@@ -111,7 +114,7 @@ def main() -> None:
     make_image_only_pdf(edge_fixture)
     index["edgeFixtures"] = {"imageOnly": "edge/image-only.pdf"}
     (OUTPUT / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-    print(f"Generated {len(index['cases'])} synthetic PDF pairs under {OUTPUT.relative_to(ROOT)}")
+    print(f"Generated {len(index['cases'])} flattened PDF pairs and 144-DPI page images under {PUBLIC_IMAGES.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

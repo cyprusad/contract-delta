@@ -56,14 +56,14 @@ The current S3 sample parses its populated cash portion ($82,500) and sales pric
 
 ## P2.2 synthetic PDF corpus (initial S1-S3 set complete)
 
-`fixtures/pdf-corpus/corpus.json` is the single deterministic fill specification. Regenerate the filled, flattened PDF pairs and 72-DPI page images with Python 3, `pypdf`, Poppler (`pdftoppm`), and Ghostscript (`gs`):
+`fixtures/pdf-corpus/corpus.json` is the single deterministic fill specification. Regenerate the filled, flattened PDF pairs and 144-DPI page images with Python 3, `pypdf`, Poppler (`pdftoppm`), and Ghostscript (`gs`):
 
 ```sh
 python3 scripts/generate_pdf_corpus.py
 node scripts/pdf-ingestion-spike.mjs
 ```
 
-The generated corpus lives under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes an AcroForm-filled PDF and a genuinely flattened PDF. Ghostscript removes the widgets; generation fails unless the flattened file has no fields and its visible text contains the filled values. Both variants have the synthetic cover and no signatures. Page PNGs are rendered from the flattened variants. No model API is involved.
+The generated PDFs live under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes an AcroForm-filled PDF and a genuinely flattened PDF. Ghostscript removes the widgets; generation fails unless the flattened file has no fields and its visible text contains the filled values. Both variants have the synthetic cover and no signatures. Page PNGs are rendered from the flattened variants at 144 DPI (1224 px wide) and committed under `public/trec-pages/` for direct static serving. No model API is involved.
 
 | Scenario | Synthetic contract + amendment | PDF.js text chars (contract / amendment) |
 | --- | --- | ---: |
@@ -79,14 +79,14 @@ The no-model regression evaluator is:
 npm run eval:pdf
 ```
 
-Current result: **94/94 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and reconciliation checks cover both injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
+Current result: **100/100 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and reconciliation checks cover both injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
 
 | Reading method | Result | What this says |
 | --- | ---: | --- |
 | AcroForm fields | 13/13 expected mapped values | Deterministic mappings for the selected 20-19 and 39-11 fields. |
 | Flattened page text | 14/14 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
 | Reconciliation | 2/2 | Injected mismatch remains unclear with both sources; a form-only value survives when the text reading has none. |
-| P01-P11 corpus checks | 63/63 | Includes mapping, flattened-reader, checkbox, blank-field, image-only, citation geometry, and rotated geometry checks. |
+| P01-P11 corpus checks | 69/69 | Includes mapping, flattened-reader, 1200px page renders, checkbox, blank-field, image-only, citation geometry, and rotated geometry checks. |
 
 ## P2.3 reader and reconciliation integration (implemented; paid-model parity not run)
 

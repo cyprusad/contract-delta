@@ -9,7 +9,7 @@ import { reconcilePdfTerms } from '@/lib/documents/extractReading';
 import { SHARED_SYSTEM_PROMPT } from '@/lib/prompts';
 import type { DealTerms } from '@/lib/types';
 
-type CorpusIndex = { cases: Array<{ id: string; documents: Array<{ id: string; file: string; acroformFile?: string }> }>; edgeFixtures?: { imageOnly: string } };
+type CorpusIndex = { cases: Array<{ id: string; documents: Array<{ id: string; file: string; acroformFile?: string; pages: string[] }> }>; edgeFixtures?: { imageOnly: string } };
 type Expected = {
   base: Partial<Record<keyof DealTerms, unknown>>;
   amendments: Array<{ changes: Array<{ fieldPath: keyof DealTerms; after: unknown }> }>;
@@ -37,6 +37,8 @@ for (const scenario of index.cases) {
     const wantedForm = document.id === 'contract' ? '20-19' : '39-11';
     check(source.formId === wantedForm, `${scenario.id}/${document.id}: recognized TREC ${wantedForm}`, failures);
     check(source.fields.length === 0 && source.pages.every((page) => page.blocks.length > 0), `P02 ${scenario.id}/${document.id}: flattened variant has no fields and visible page text`, failures);
+    const renderedPages = await Promise.all(document.pages.map((filename) => readFile(path.join(root, 'public/trec-pages', scenario.id, filename))));
+    check(renderedPages.length === source.pageCount && renderedPages.every((png) => png.toString('ascii', 1, 4) === 'PNG' && png.readUInt32BE(16) >= 1200), `P02 ${scenario.id}/${document.id}: committed page images are at least 1200px wide`, failures);
     const clauseText = toClauseText(source);
     check(clauseText.length > 1000, `${scenario.id}/${document.id}: page text is available to the text path`, failures);
     if (document.acroformFile) {

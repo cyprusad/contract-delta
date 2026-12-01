@@ -133,7 +133,7 @@ export async function runPipeline(input: RunPipelineInput): Promise<AnalysisResu
       pages: text.pages.map((page) => ({
         page: page.n,
         status: page.status,
-        imageUrl: `/api/scenarios/${encodeURIComponent(input.scenarioId)}/pdf/${encodeURIComponent(id)}/page/${page.n}`,
+        imageUrl: `/trec-pages/${encodeURIComponent(input.scenarioId)}/${id === 'amendment-1' ? 'amendment' : encodeURIComponent(id)}-p${String(page.n).padStart(2, '0')}.png`,
       })),
     }));
     analysis.coverage = {
