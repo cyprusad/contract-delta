@@ -57,7 +57,6 @@ export function PdfDiffOverlay({
   const [activePage, setActivePage] = useState(1);
   const points = useMemo(() => collectEvidence(summary, diffs, findings), [summary, diffs, findings]);
   const documents = [...summary.documents].sort((left, right) => packetDocumentOrder(left.id) - packetDocumentOrder(right.id));
-  const packetPages = documents.flatMap((document) => document.pages.map((item) => ({ document, page: item })));
   const activeDocument = documents.find((document) => document.id === activeDocumentId) ?? documents[0];
   const page = activeDocument?.pages.find((item) => item.n === activePage)
     ?? activeDocument?.pages.find((item) => points.some((point) => point.documentId === activeDocument.id && point.page === item.n))
@@ -82,12 +81,10 @@ export function PdfDiffOverlay({
   }, [onClose]);
 
   if (!activeDocument || !page) return null;
-  const currentPacketIndex = packetPages.findIndex((item) => item.document.id === activeDocument.id && item.page.n === page.n);
-  const goToPacketPage = (index: number) => {
-    const target = packetPages[index];
-    if (!target) return;
-    setActiveDocumentId(target.document.id);
-    setActivePage(target.page.n);
+  const currentPageIndex = activeDocument.pages.findIndex((item) => item.n === page.n);
+  const selectDocument = (document: PdfSummaryDocument) => {
+    setActiveDocumentId(document.id);
+    setActivePage(points.find((point) => point.documentId === document.id)?.page ?? document.pages[0]?.n ?? 1);
   };
 
   return <div className="fixed inset-0 z-50 flex items-stretch justify-end bg-slate-950/55" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -104,11 +101,23 @@ export function PdfDiffOverlay({
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
-            <div className="min-w-0 text-xs font-semibold text-slate-700"><span>{documentLabel(activeDocument.id)}{activeDocument.id === 'contract' ? ' · before' : ' · after'}</span><span className="ml-2 text-slate-500">TREC {activeDocument.formId}{activeDocument.formVersion ? ` · ${activeDocument.formVersion}` : ''}</span></div>
-            <div className="flex items-center gap-2 text-xs text-slate-600">
-              <button type="button" disabled={currentPacketIndex <= 0} onClick={() => goToPacketPage(currentPacketIndex - 1)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Previous page</button>
-              <span className="min-w-40 text-center">Page {page.n} of {activeDocument.pageCount} · packet {currentPacketIndex + 1}/{packetPages.length}</span>
-              <button type="button" disabled={currentPacketIndex < 0 || currentPacketIndex >= packetPages.length - 1} onClick={() => goToPacketPage(currentPacketIndex + 1)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Next page</button>
+            <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="tablist" aria-label="Choose a document">
+              {documents.map((document) => <button
+                key={document.id}
+                type="button"
+                role="tab"
+                aria-selected={document.id === activeDocument.id}
+                onClick={() => selectDocument(document)}
+                className={`shrink-0 border-b-2 px-3 py-2 text-sm font-semibold ${document.id === activeDocument.id ? 'border-emerald-700 text-emerald-900' : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'}`}
+              >{documentLabel(document.id)}</button>)}
+            </nav>
+            <div className="flex w-full flex-wrap items-center justify-between gap-3 text-xs text-slate-600 sm:w-auto sm:justify-end">
+              <div className="min-w-0 font-semibold text-slate-700"><span>{documentLabel(activeDocument.id)}{activeDocument.id === 'contract' ? ' · before' : ' · after'}</span><span className="ml-2 text-slate-500">TREC {activeDocument.formId}{activeDocument.formVersion ? ` · ${activeDocument.formVersion}` : ''}</span></div>
+              <div className="flex items-center gap-2">
+                <button type="button" disabled={currentPageIndex <= 0} onClick={() => setActivePage(activeDocument.pages[currentPageIndex - 1]?.n ?? page.n)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Previous page</button>
+                <span className="min-w-24 text-center">Page {page.n} of {activeDocument.pageCount}</span>
+                <button type="button" disabled={currentPageIndex < 0 || currentPageIndex >= activeDocument.pages.length - 1} onClick={() => setActivePage(activeDocument.pages[currentPageIndex + 1]?.n ?? page.n)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Next page</button>
+              </div>
             </div>
           </div>
 

@@ -54,7 +54,7 @@ The amendment's Other Modifications free-text widgets are not mapped as structur
 
 The current S3 sample parses its populated cash portion ($82,500) and sales price ($412,500) through the 20-19 mapping. The field inventory has also verified party names and property address fields, but those values are not part of the existing `DealTerms` schema and remain available in the document field list for now.
 
-## P2.2 synthetic PDF corpus (initial S1-S3 set complete)
+## P2.2 synthetic PDF corpus (S1-S7 bundled)
 
 `fixtures/pdf-corpus/corpus.json` is the single deterministic fill specification. Regenerate the filled, flattened PDF pairs and 144-DPI page images with Python 3, `pypdf`, Poppler (`pdftoppm`), and Ghostscript (`gs`):
 
@@ -71,7 +71,17 @@ The generated PDFs live under `../synthetic/corpus/`; `index.json` links each sa
 | S2 price/financing mismatch | Yes | 49,622 / 3,328 |
 | S3 option period past closing | Yes | 49,620 / 3,435 |
 
-The corpus covers the three current scenarios and listed form revisions. Field mappings and reader behavior are not yet validated across a broader document set.
+The generated corpus now covers all seven app scenarios and the listed form revisions. Each scenario has a filled AcroForm contract and amendment(s), a flattened counterpart for page-text reading, and rendered page images. S6 includes a second amendment. These are synthetic cases; corpus breadth does not establish accuracy on real transaction documents.
+
+| Scenario | PDF documents |
+| --- | --- |
+| S1 closing date | Contract + amendment |
+| S2 price/financing mismatch | Contract + amendment |
+| S3 option period past closing | Contract + amendment |
+| S4 cosmetic change | Contract + amendment |
+| S5 unmapped provision | Contract + amendment |
+| S6 reversing amendments | Contract + two amendments |
+| S7 claimed-before-conflict | Contract + amendment |
 
 The no-model regression evaluator is:
 
@@ -79,14 +89,14 @@ The no-model regression evaluator is:
 npm run eval:pdf
 ```
 
-Current result: **131/131 checks pass**, covering P01-P11 across S1-S3. The form-only path passes 13 mapped-value checks; the deterministic page-text path matches 14 expected base and amendment values; reconciliation checks cover injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
+The last recorded result was **131/131 checks** on the initial S1-S3 corpus. That count predates the S4-S7 corpus expansion and needs to be refreshed with `npm run eval:pdf` before reporting a result for all seven scenarios. The earlier run covered P01-P11, 13 form-only mapped-value checks, 14 deterministic page-text values, and reconciliation cases for injected disagreement and form-only fallback. The evaluator makes no model or network calls.
 
 | Reading method | Result | What this says |
 | --- | ---: | --- |
 | AcroForm fields | 13/13 expected mapped values | Deterministic mappings for the selected 20-19 and 39-11 fields. |
 | Flattened page text | 14/14 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
 | Reconciliation | 2/2 | Injected mismatch remains unclear with both sources; a form-only value survives when the text reading has none. |
-| P01-P11 corpus checks | 131/131 total across categories | Includes version gating, mapping, flattened-reader, page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
+| P01-P11 corpus checks | 131/131 on the initial S1-S3 corpus; refresh pending | Includes version gating, mapping, flattened-reader, page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
 
 ## P2.3 reader and reconciliation integration (implemented; paid-model parity not run)
 
@@ -94,8 +104,8 @@ Current result: **131/131 checks pass**, covering P01-P11 across S1-S3. The form
 
 ## P2.4 UI (implemented for the demo)
 
-Selecting a changed term opens the in-app annotated PDF overlay. It shows before and amendment source locations, quoted text, extraction method, and related checks with page navigation. The separate PDF coverage API reports pages parsed vs needing review, scoped terms read, fields not specified, disagreements, and populated fields outside the current mapping.
+Selecting a changed term opens the in-app annotated PDF overlay. Tabs switch directly between the contract and each amendment; page controls stay within the selected document. The overlay shows source locations, quoted text, extraction method, and related checks while preserving the before/after annotation colors. The separate PDF coverage API reports pages parsed vs needing review, scoped terms read, fields not specified, disagreements, and populated fields outside the current mapping.
 
-## P2.5 evaluation and claims (synthetic checks complete)
+## P2.5 evaluation and claims (synthetic checks present; refresh pending)
 
-P01-P11 pass in `npm run eval:pdf`. This covers the deterministic reader and synthetic edge cases; it does not establish semantic accuracy on real PDFs. The current claim is limited to the listed TREC form revisions, mapped fields, and synthetic corpus.
+The existing P01-P11 report covers the initial S1-S3 corpus. Rerun `npm run eval:pdf` to refresh deterministic results for S1-S7. The next production live run should also be recorded separately as a model-backed PDF check, including findings, citation verification, disagreements, and API cost. Neither synthetic checks nor one live run establish semantic accuracy on real PDFs. The current claim is limited to the listed TREC form revisions, mapped fields, and synthetic corpus.

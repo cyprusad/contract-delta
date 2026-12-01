@@ -38,7 +38,9 @@ python3 scripts/fill_synthetic_trec.py
 The fill pilot only demonstrates selected fields. It does not complete every
 field, represent a real transaction, or prepare a legally usable contract.
 
-The S1-S3 filled and flattened PDF corpus is generated from one explicit field
+The S1-S7 filled and flattened PDF corpus is generated from one explicit field
 specification at `fixtures/pdf-corpus/corpus.json` using
 `scripts/generate_pdf_corpus.py`. It includes page PNGs and links to the existing
-expected analysis fixtures. See [`inventory/README.md`](inventory/README.md).
+expected analysis fixtures. The same corpus is bundled with the Vercel demo; no
+PDF upload is required. See [`inventory/README.md`](inventory/README.md) for
+scenario coverage, reader mappings, and evaluation scope.

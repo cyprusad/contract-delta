@@ -1,6 +1,10 @@
 # Requirements: Ingesting Full TREC PDFs
 
-**Purpose:** Handoff for planning the next stage of Contract Impact Explorer. This document describes the PDF ingestion and verification work needed to analyze complete Texas Real Estate Commission (TREC) forms using the current application architecture. It is a requirements brief, not an implementation plan or a claim that PDF analysis already works.
+**Purpose:** Archived handoff for planning PDF ingestion in Contract Impact Explorer. This was a requirements brief, not an implementation plan.
+
+**Status:** This is an earlier requirements handoff and no longer describes the current implementation. Appendix B of [`v2-Contract Amendment Impact Explorer Build Spec.md`](../v2-Contract%20Amendment%20Impact%20Explorer%20Build%20Spec.md) supersedes it. The app now reads its bundled S1-S7 synthetic PDF corpus, maps selected fields from TREC 20-19 and 39-11, reconciles form and page-text readings, and displays PDF evidence. User PDF uploads and OCR remain out of scope.
+
+## Historical state at handoff (superseded)
 
 ## 1. Current state
 

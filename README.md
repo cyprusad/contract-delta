@@ -1,8 +1,10 @@
 # Contract Impact Explorer
 
-A local prototype for reviewing changes between Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, checks date and money relationships, and summarizes potential closing impacts.
+A prototype for reviewing changes between Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, checks date and money relationships, and summarizes potential closing impacts.
 
-The demo includes three sample scenarios and filled TREC 20-19/39-11 PDFs. Cached mode loads a saved analysis; Run live reads the bundled PDFs, reconciles form fields with page text, and shows source locations. PDF support is limited to the mapped fields and form revisions listed in the [reader inventory](docs/reference/trec/inventory/README.md). The app does not accept uploaded PDFs. Reference forms and sample files are in `docs/reference/trec/`.
+**Live demo:** <https://contract-impact-explorer.vercel.app>
+
+The demo includes seven sample scenarios and filled TREC 20-19/39-11 PDFs. Cached mode loads a saved analysis and uses the bundled PDFs for source evidence without making model calls. Run live reads the bundled PDFs, reconciles form-field values with page text, and sends the extracted text through the configured OpenRouter models. The live action requires the demo passcode and can incur API charges. PDF support is limited to the mapped fields and form revisions listed in the [reader inventory](docs/reference/trec/inventory/README.md). The app does not accept uploaded PDFs. Reference forms and sample files are in `docs/reference/trec/`.
 
 ## Run locally
 
@@ -36,7 +38,7 @@ term diffs → deterministic rules → plain-language explanations → review UI
 
 The model extracts the words and cites their clauses. Code parses money into integer cents, resolves dates, compares versions, and runs the rule checks. Missing or unclear values remain visible as missing or unclear; unmapped changes go to human review.
 
-The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, review findings, and before/after closing timelines. Selecting a changed term opens an in-app PDF overlay with before/after source boxes, quoted evidence, and related checks. It works from committed cached results when OpenRouter is unavailable.
+The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, review findings, and before/after closing timelines. Selecting a changed term opens an in-app PDF overlay with before/after source boxes, quoted evidence, and related checks. The overlay stays in the app and marks all findings on each PDF. Cached analyses remain available when OpenRouter is unavailable.
 
 ## Scenarios and evaluation
 
@@ -56,12 +58,12 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, live pipeline reconciliation, review findings for disagreements, page-image highlights, inline PDF links, coverage UI, and no-model S1–S3 checks are in place. Live runs use the existing approved-model calls on flattened PDF text and reconcile the independent form reading; cached runs remain available without model calls. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S7 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, evaluation scope, and limitations. PDF.js reads page text, AcroForm values, and source geometry; partial 20-19/39-11 mappings, live pipeline reconciliation, review findings for disagreements, page-image highlights, and coverage details are in place. The production deployment bundles the synthetic PDF corpus and parser assets. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 
 - Synthetic fixtures are few and are not representative of completed transactions.
-- No PDF upload; current AcroForm extraction is partial and OCR is detection only. No paid-model parity run has been made on the PDF path. No title commitment or survey support.
+- No PDF upload; current AcroForm extraction is partial and OCR is detection only. The model-backed PDF parity evaluation has not yet been recorded; update it after the next live production run. No title commitment or survey support.
 - Rule and day-counting behavior needs review by a Texas real-estate closing professional.
 - The in-memory rate limit and cache are per server instance; there is no database or audit log.
-- No production deployment has been made. Run and review locally before deciding whether to deploy.
+- The hosted demo uses synthetic fixtures and is not a production transaction system.
