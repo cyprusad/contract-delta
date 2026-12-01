@@ -1,0 +1,46 @@
+{
+  "scenarioId": "s3-option-past-closing",
+  "documents": [
+    {
+      "id": "contract",
+      "label": "TREC 20-19 (synthetic)",
+      "pages": [
+        "contract-p01.png",
+        "contract-p02.png",
+        "contract-p03.png",
+        "contract-p04.png",
+        "contract-p05.png",
+        "contract-p06.png",
+        "contract-p07.png",
+        "contract-p08.png",
+        "contract-p09.png",
+        "contract-p10.png",
+        "contract-p11.png",
+        "contract-p12.png",
+        "contract-p13.png"
+      ]
+    },
+    {
+      "id": "amendment-1",
+      "label": "TREC 39-11 (synthetic)",
+      "pages": [
+        "amendment-p01.png",
+        "amendment-p02.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fieldPath": "optionPeriod",
+      "docId": "amendment-1",
+      "page": 2,
+      "box": {
+        "left": 11.623,
+        "top": 57.424,
+        "width": 79.325,
+        "height": 2.911
+      },
+      "label": "Option period extension"
+    }
+  ]
+}

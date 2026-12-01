@@ -2,7 +2,7 @@
 
 A local prototype for reviewing changes between synthetic Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, runs deterministic checks for date and money relationships, and summarizes potential closing impacts.
 
-This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. Downloaded official TREC reference forms and a small, unsigned synthetic fill pilot are in `docs/reference/trec/`.
+This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes one rendered, synthetic TREC packet for S3 as visual evidence; its highlight is mapped from form field rectangles and is not automatic PDF reading. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
 
 ## Run locally
 
@@ -31,12 +31,12 @@ The key stays on the server. The live button prompts for the passcode and sends 
 ```text
 contract text → five focused extraction calls → typed terms with citations
 amendments → extracted changes → code applies changes and checks conflicts
-term diffs → deterministic rules → hedged explanations → review UI
+term diffs → deterministic rules → plain-language explanations → review UI
 ```
 
 The model extracts the words and cites their clauses. Code parses money into integer cents, resolves dates, compares versions, and runs the rule checks. Missing or unclear values remain visible as missing or unclear; unmapped changes go to human review.
 
-The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, needs-review panel, finding cards, and before/after closing timelines. It works from committed cached results when OpenRouter is unavailable.
+The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, needs-review panel, finding cards, before/after closing timelines, and a hand-mapped form evidence panel for S3. It works from committed cached results when OpenRouter is unavailable.
 
 ## Scenarios and evaluation
 
@@ -55,12 +55,12 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set and an unsigned synthetic fill pilot. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) for versions, sources, and limitations. The app itself still uses short, synthetic text examples rather than uploaded or filled PDFs. Confirm form versions, terms of use, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a rendered S3 demo packet. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) for versions, sources, and limitations. The analyzer still reads short, synthetic text examples; the PDF panel is a hand-mapped visual mock using synthetic form values. It does not extract or reconcile PDF contents. Automatic PDF reading remains the next phase described in Appendix B of the supplied v2 build spec. Confirm form versions, terms of use, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 
 - Synthetic fixtures are few and are not representative of completed transactions.
-- No PDF upload or form-field extraction in the app; the local PDF fill pilot is separate from the app. No title commitment or survey support.
+- No PDF upload, automatic form-field extraction, or PDF-to-analysis reconciliation. The S3 PDF evidence view is pre-rendered and hand-mapped. No title commitment or survey support.
 - Rule and day-counting behavior needs review by a Texas real-estate closing professional.
 - The in-memory rate limit and cache are per server instance; there is no database or audit log.
 - No production deployment has been made. Run and review locally before deciding whether to deploy.

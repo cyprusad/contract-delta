@@ -389,7 +389,7 @@
       "severity": "critical",
       "source": "rule",
       "title": "Option period ends after closing",
-      "plainLanguage": "The option period may extend to forty-five calendar days after the Effective Date, which could run past the stated Closing Date of September 14, 2026. This timing overlap may need review, as it could affect when the buyer's option rights end relative to closing. Both buyer and seller may want to confirm the intended timeline before proceeding.",
+      "plainLanguage": "The option period changed from 7 to 45 calendar days after the Effective Date. It ends September 15, 2026, one day after closing on September 14, 2026. This deadline conflict needs review.",
       "affectedParties": [
         "buyer",
         "seller"

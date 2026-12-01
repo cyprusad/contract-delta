@@ -6,6 +6,7 @@ import { ChangesTable } from '@/components/ChangesTable';
 import { ClosingTimeline } from '@/components/ClosingTimeline';
 import { DocumentView } from '@/components/DocumentView';
 import { FindingCards } from '@/components/FindingCards';
+import { FormEvidencePanel, type FormEvidence } from '@/components/FormEvidencePanel';
 import { TimelineStepper } from '@/components/TimelineStepper';
 
 type Scenario = { id: string; title: string; description: string };
@@ -26,6 +27,8 @@ export default function Home() {
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [tab, setTab] = useState<'changes' | 'documents'>('changes');
   const [progress, setProgress] = useState<AnalysisProgress | null>(null);
+  const [formEvidence, setFormEvidence] = useState<FormEvidence | null>(null);
+  const [formEvidenceField, setFormEvidenceField] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -44,7 +47,7 @@ export default function Home() {
   }, []);
 
   const loadScenario = useCallback(async (selectedId: string, selectedMode: 'cached' | 'live', key = '') => {
-    setLoading(true); setError(''); setResult(null); setDocuments(null);
+    setLoading(true); setError(''); setResult(null); setDocuments(null); setFormEvidence(null); setFormEvidenceField(null);
     setProgress(selectedMode === 'live' ? { stage: 'extracting', completed: 0, total: 5, message: 'Connecting to analysis pipeline' } : null);
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -54,10 +57,11 @@ export default function Home() {
         method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
       }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
       const documentsPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}`);
-      const [data, documentsResponse] = await Promise.all([analysisPromise, documentsPromise]);
+      const evidencePromise = fetch(`/evidence/${encodeURIComponent(selectedId)}/evidence.json`).then(async (response) => response.ok ? await response.json() as FormEvidence : null).catch(() => null);
+      const [data, documentsResponse, evidence] = await Promise.all([analysisPromise, documentsPromise, evidencePromise]);
       if (!documentsResponse.ok) throw new Error('Could not load the sample documents.');
       const docs = await documentsResponse.json() as Documents;
-      setDocuments(docs); setResult(data); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
+      setDocuments(docs); setResult(data); setFormEvidence(evidence); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
     } catch (reason) {
       setError(messageOf(reason));
     } finally {
@@ -81,12 +85,22 @@ export default function Home() {
     if (!comparison.items.length) return versionIndex === 0 ? [] : result.findings.filter((finding) => finding.relatedFields.length === 0);
     const fields = new Set(comparison.items.map((item) => item.fieldPath));
     const currentTerms = result.versions[versionIndex]?.terms;
-    return result.findings.filter((finding) => {
+    const matches = result.findings.filter((finding) => {
       if (finding.relatedFields.length === 0) return true;
       if (!finding.relatedFields.some((field) => fields.has(field)) || !currentTerms) return false;
       if (finding.source === 'model') return comparison.fromIndex === 0 && versionIndex === result.versions.length - 1;
       return finding.citations.some((citation) => finding.relatedFields.some((field) =>
         currentTerms[field].citations.some((activeCitation) => sameCitation(citation, activeCitation))));
+    });
+    const ruleFields = new Set(matches.filter((finding) => finding.source === 'rule').flatMap((finding) => finding.relatedFields));
+    const visible = matches.filter((finding) => !(finding.source === 'model' && finding.relatedFields.some((field) => ruleFields.has(field))));
+    const severityRank = { info: 0, review: 1, critical: 2 } as const;
+    return visible.map((finding) => {
+      if (finding.source !== 'model') return finding;
+      const ruleRanks = matches.filter((rule) => rule.source === 'rule' && rule.relatedFields.some((field) => finding.relatedFields.includes(field))).map((rule) => severityRank[rule.severity]);
+      const ruleCeiling = ruleRanks.length ? Math.min(...ruleRanks) : -1;
+      if (ruleCeiling < 0 || severityRank[finding.severity] <= ruleCeiling) return finding;
+      return { ...finding, severity: (['info', 'review', 'critical'] as const)[ruleCeiling] };
     });
   }, [result, comparison.items, comparison.fromIndex, versionIndex]);
   const conflictsForReview = result?.findings.filter((finding) => finding.id === 'R10' && /claimed before:/i.test(finding.suggestedAction ?? '')) ?? [];
@@ -107,7 +121,7 @@ export default function Home() {
       </div>
     </header>
 
-    <div role="note" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950">Synthetic sample documents. Not real transactions. Not legal advice.</div>
+    <div role="note" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950"><p>Synthetic sample documents. Not real transactions. Not legal advice.</p><p className="mt-1 text-xs font-normal">Prototype: reads amendments, shows what changed, flags deadline conflicts. Not legal advice.</p></div>
 
     {scenario && <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><div><h2 className="text-xl font-semibold">{scenario.title}</h2><p className="text-sm text-slate-600">{scenario.description}</p></div><span className="text-xs text-slate-500">{result ? `${result.meta.ms} ms · ${result.meta.tokens.toLocaleString()} tokens · ${result.meta.promptVersion}` : 'Sample review'}</span></div>}
 
@@ -126,10 +140,10 @@ export default function Home() {
         </aside>
 
         <section className="min-w-0"><div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-lg font-semibold">{tab === 'changes' ? 'Changes' : 'Document view'}</h2><p className="text-xs text-slate-500">{tab === 'changes' ? `${comparison.items.length} changed terms in this comparison` : 'Clauses highlighted when cited by a change'}</p></div><div className="flex rounded-lg bg-slate-100 p-1"><button onClick={() => setTab('changes')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'changes' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Changes</button><button onClick={() => setTab('documents')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'documents' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Documents</button></div></div>
-          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} onViewSource={(field) => { setSelectedField(field); setTab('documents'); }} /> : <DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} selectedField={selectedField} onSelectField={(field) => { setSelectedField(field); setTab('changes'); }} />}
+          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} onViewSource={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /> : <DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} selectedField={selectedField} onSelectField={(field) => { setSelectedField(field); setTab('changes'); }} />}
         </section>
 
-        <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('documents'); }} /></aside>
+        <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /></aside>
       </div>
       {(result.unmapped.length > 0 || conflictsForReview.length > 0 || result.warnings.length > 0) && <section className="mt-5 space-y-3" aria-label="Review items">
         {result.warnings.length > 0 && <div role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Partial results.</strong> Some analysis steps returned warnings; review them before relying on this summary.</div>}
@@ -140,6 +154,7 @@ export default function Home() {
         {result.warnings.length > 0 && <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-700">Analysis warnings · {result.warnings.length}</summary><ul className="mt-3 space-y-2 break-words text-sm text-slate-700">{result.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></details>}
       </section>}
       <footer className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-500">Prototype using synthetic Texas-style examples. Verify every cited term against the source document and confirm deadlines with the responsible professional.</footer>
+      {formEvidence && formEvidenceField && <FormEvidencePanel data={formEvidence} fieldPath={formEvidenceField} onClose={() => setFormEvidenceField(null)} />}
     </>}
   </main>;
 }

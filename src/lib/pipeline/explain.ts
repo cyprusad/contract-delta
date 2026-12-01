@@ -34,7 +34,7 @@ export async function explain(
     return { findings: [], warnings: [], meta: { model: options.model, tokens: 0, promptVersion: PROMPT_VERSION } };
   }
   const result = await callValidated({
-    system: 'You explain only the supplied rule findings and term changes. Use careful, hedged wording and never state a legal conclusion. Any added finding must cite an exact quote from a verified supplied diff. Return JSON only.',
+    system: 'You explain only the supplied rule findings and term changes. State verified facts directly and hedge only possible consequences. Never state a legal conclusion. Any added finding must cite an exact quote from a verified supplied diff and cannot be more severe than a rule finding about the same field. Return JSON only.',
     user: buildExplainPrompt(findings, diffs),
     model: options.model,
     maxTokens: options.maxTokens ?? 1400,
@@ -48,7 +48,7 @@ export async function explain(
   }
 
   const warnings: string[] = [];
-  const explanations = new Map(result.data.findings.map((item) => [item.id, hedge(item.plainLanguage)]));
+  const explanations = new Map(result.data.findings.map((item) => [item.id, item.plainLanguage]));
   const completed = findings.map((item) => ({ ...item, plainLanguage: explanations.get(item.id) ?? fallbackExplanation(item) }));
   const extras: Finding[] = [];
   for (const [index, item] of result.data.extra.entries()) {
@@ -60,10 +60,10 @@ export async function explain(
     }
     extras.push({
       id: `M${String(index + 1).padStart(2, '0')}`,
-      severity: item.severity,
+      severity: cappedSeverity(item.severity, findings, item.fieldPath),
       source: 'model',
       title: item.title,
-      plainLanguage: hedge(item.plainLanguage),
+      plainLanguage: item.plainLanguage,
       affectedParties: item.affectedParties,
       relatedFields: [item.fieldPath],
       citations: [{ ...item.citation, verified: true }],
@@ -81,9 +81,11 @@ function citationMatches(candidate: { clause: string; quote: string }, citations
   return citations.some((citation) => citation.clause === candidate.clause && citation.quote === candidate.quote);
 }
 
-function hedge(text: string): string {
-  if (/\b(may|might|could)\b/i.test(text)) return text;
-  return `This could affect closing: ${text}`;
+function cappedSeverity(severity: Finding['severity'], findings: Finding[], fieldPath: keyof DealTerms): Finding['severity'] {
+  const rank: Record<Finding['severity'], number> = { info: 0, review: 1, critical: 2 };
+  const ruleRanks = findings.filter((finding) => finding.source === 'rule' && finding.relatedFields.includes(fieldPath)).map((finding) => rank[finding.severity]);
+  const ruleMax = ruleRanks.length ? Math.min(...ruleRanks) : -1;
+  return ruleMax < 0 || rank[severity] <= ruleMax ? severity : (['info', 'review', 'critical'] as const)[ruleMax];
 }
 
 function fallbackExplanation(item: Finding): string {

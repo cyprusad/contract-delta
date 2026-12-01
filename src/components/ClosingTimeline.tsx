@@ -104,7 +104,7 @@ export function ClosingTimeline({ result, versionIndex, fromIndex }: { result: A
     </div>
 
     <div className="mt-2 flex items-center justify-between px-1 text-[11px] text-slate-500" aria-hidden="true">
-      <span>{rangeText.split(' – ')[0]}</span><span>Earlier <span className="px-1">←</span> Later</span><span>{rangeText.split(' – ').at(-1)}</span>
+      <span>{rangeText.split(' – ')[0]}</span><span>Earlier <span className="px-1">→</span> Later</span><span>{rangeText.split(' – ').at(-1)}</span>
     </div>
 
     <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
