@@ -103,7 +103,10 @@ describe('pipeline with an injected fake LLM', () => {
 
     expect(result.versions[0]?.terms.salesPriceCents).toMatchObject({ value: null, status: 'unclear', reading: 'disagree' });
     expect(result.versions[0]?.terms.salesPriceCents.citations.map((citation) => citation.source?.method).sort()).toEqual(['acroform', 'page_text']);
-    expect(result.findings.some((finding) => finding.id === 'PDF-base-salesPriceCents' && finding.severity === 'review')).toBe(true);
+    const review = result.findings.find((finding) => finding.id === 'PDF-base-salesPriceCents');
+    expect(review?.severity).toBe('review');
+    expect(review?.plainLanguage).toContain('413,000');
+    expect(review?.plainLanguage).toContain('412,500');
   });
 
   it('retains values with unverified citations and preserves missing terms as null', async () => {

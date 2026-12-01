@@ -154,7 +154,7 @@ function pdfReviewFindings(reading: NonNullable<ReturnType<typeof reconcilePdfTe
       severity: 'review',
       source: 'rule',
       title: `PDF readings disagree on ${fieldPath}`,
-      plainLanguage: 'The form field and independent page-text reading do not match.',
+      plainLanguage: term.raw ?? 'The form field and independent page-text reading do not match.',
       affectedParties: [],
       relatedFields: [fieldPath],
       citations: term.citations,
