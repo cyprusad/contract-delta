@@ -38,7 +38,7 @@ export default function Home() {
     }).then((data) => {
       if (!active) return;
       setScenarios(data.scenarios);
-      setScenarioId((current) => current || data.scenarios[0]?.id || '');
+      setScenarioId((current) => current || data.scenarios.find((item) => item.id === 's3-option-past-closing')?.id || data.scenarios[0]?.id || '');
       if (!data.scenarios.length) { setLoading(false); setError('No sample scenarios are available.'); }
     }).catch((reason: unknown) => {
       if (active) { setLoading(false); setError(messageOf(reason)); }
