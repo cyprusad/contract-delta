@@ -2,36 +2,53 @@
 
 **Live demo:** <https://contract-impact-explorer.vercel.app>
 
-**Target:** about 1:50–2:00 at a calm pace. Open **S3 — Option period past closing** and leave the mode on **Cached** for the walkthrough. Cached mode uses the saved analysis and makes no model calls. Use **Run live** separately when you want to test the current OpenRouter configuration; it asks for the demo passcode and incurs API usage.
+## Before you start
 
-## 0:00 — The hook
+- Open the app and select **S3 — Option period past closing**.
+- Use **Cached** for a fast, repeatable walkthrough. It loads the saved analysis without model calls.
+- If you want a fresh analysis, select **Run live** and enter the Vercel demo passcode before presenting. Allow time for the run to finish first.
+- Start with the **Changes** table visible. Keep the annotated PDF overlay closed until the evidence section.
 
-Closing a home sale is a chain of dates and money. An amendment can change one line and affect the rest of the timeline. This prototype helps a closer see what changed, trace it to the source form, and spot deadline conflicts.
+## Walkthrough · about two minutes
 
-## 0:15 — What changed
+### 0:00 — Why this matters
 
-This amendment extends the option period from seven to forty-five calendar days. The Changes view shows the before and after values and the source evidence. The analysis is saved, so we can focus on reviewing the result.
+**Show:** The main review screen.
 
-## 0:45 — The consequence
+**Say:** “A contract amendment can change one date, while the effect shows up somewhere else in the transaction. This prototype brings the change, its source, and the deadline impact into one review.”
 
-The option period now ends September 15, one day after the September 14 closing date. Code calculates that date relationship and flags the conflict for review.
+### 0:20 — What changed
 
-## 1:10 — The form evidence
+**Show:** The S3 changed-term row and its before/after values.
 
-Select the changed term to open the in-app PDF overlay. Tabs at the top switch directly between the contract and each amendment, so you can jump to the amendment without paging through the contract. Relevant locations stay highlighted, and all findings for the selected document appear together. Close the overlay to return to Changes.
+**Say:** “Here, the option period changes from seven to forty-five days. The change is shown alongside the source evidence, so I can see what the amendment says and what value the system read.”
 
-## 1:30 — The design principles
+### 0:45 — What it affects
 
-The reader checks form fields and page text independently. When those readings disagree, both values and their source locations stay visible for review. Code handles dates and money, and each finding points back to its document evidence.
+**Show:** The closing timeline and the related finding.
 
-## 1:50 — The close
+**Say:** “That extension moves the option deadline to September 15, one day after the September 14 closing date. The date arithmetic is handled by code, and the conflict is surfaced for review.”
 
-Where could a tool like this fit into your closing workflow, and which information is hardest to keep reliable today?
+### 1:10 — Where it came from
 
-## Follow-up answers
+**Show:** Select the changed term to open the annotated PDF overlay. Click the **Contract** and **Amendment 1** tabs at the top.
 
-- **Why not let a model compute dates?** Code gives repeatable date arithmetic that can be tested.
-- **What if extraction is wrong?** Citations are checked against source text; uncertain, conflicting, or unmapped items stay visible for review.
-- **How does PDF reading work?** The bundled corpus covers seven scenarios using TREC 20-19 contracts and 39-11 amendments. The reader maps selected form fields and page text separately, compares the readings, and preserves disagreements for review. Uploads and OCR are not part of this demo.
-- **How do you know it works?** The last recorded deterministic PDF run covered the initial S1-S3 corpus and reader edge cases. It needs a refresh for S4-S7; a model-backed production run is also the next evaluation step. Both results and API cost will be recorded separately.
-- **What would you do next?** Measure the live PDF path, review the field mappings and date rules with a closing professional, and then expand coverage based on real document workflows.
+**Say:** “I can open the source right here, without leaving the review. These tabs jump directly between the agreement and its amendment. The highlights keep the same colors: rose for the earlier value and green for the amended value. The evidence list shows the extracted text beside its location on the page.”
+
+### 1:40 — How a reviewer uses it
+
+**Show:** Close the overlay and return to Changes and the related finding.
+
+**Say:** “The goal is to make review quicker while keeping the source close. When a field is unclear or a change is outside the mapped terms, it stays visible for a person to review.”
+
+### 1:55 — Close
+
+**Say:** “Where would this fit in your closing workflow, and which changes are hardest to catch today?”
+
+## Likely questions
+
+- **How does the PDF view work?** The app reads the bundled TREC contract and amendment PDFs. It reads mapped form fields and page text as separate sources and attaches their locations to the evidence. PDF upload and OCR are not part of this demo.
+- **What happens when a change is unclear or unmapped?** It remains visible for human review instead of being silently converted into a structured value.
+- **What does Cached mean?** It displays a saved scenario analysis and makes no model calls. Run live analyzes the selected bundled PDF documents using the configured OpenRouter models.
+- **What happens to the findings if I switch documents?** The tabs switch between the agreement and each amendment; all relevant annotations for the selected document remain visible together.
+- **What would you add next?** Support more form fields and document types based on the team's actual review workflow.
