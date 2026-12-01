@@ -31,7 +31,7 @@ type PdfSummary = {
 type PdfLinks = { id: string; label: string; url: string }[];
 
 export function PdfCoveragePanel({ summary, links, result, selectedField }: { summary: PdfSummary | null; links?: PdfLinks; result: AnalysisResult; selectedField: string | null }) {
-  const [selection, setSelection] = useState<{ docId: string; page: number; term: string } | null>(null);
+  const [selection, setSelection] = useState<{ docId: string; page: number; term: string; citations: Citation[] } | null>(null);
   useEffect(() => {
     if (!summary || !selectedField) return;
     for (const document of summary.documents) {
@@ -40,9 +40,20 @@ export function PdfCoveragePanel({ summary, links, result, selectedField }: { su
       const sources = [...(document.formTerms[key]?.citations ?? []), ...(document.textTerms[key]?.citations ?? [])]
         .map((citation) => citation.source).filter((source): source is SourceRef => Boolean(source));
       const page = sources.find((source) => source.bbox)?.page ?? sources[0]?.page;
-      if (page) { setSelection({ docId: document.id, page, term: selectedField }); return; }
+      const analysisTerm = document.id === 'contract'
+        ? result.versions[0]?.terms[key]
+        : result.versions.find((version) => version.label === 'Amendment 1')?.terms[key];
+      if (page) {
+        setSelection({
+          docId: document.id,
+          page,
+          term: selectedField,
+          citations: [...(document.formTerms[key]?.citations ?? []), ...(document.textTerms[key]?.citations ?? []), ...(analysisTerm?.citations ?? [])],
+        });
+        return;
+      }
     }
-  }, [summary, selectedField]);
+  }, [summary, selectedField, result]);
   if (!summary?.documents.length) return null;
   return <section aria-label="PDF extraction coverage" className="mb-4 space-y-3">
     <div className="flex flex-wrap gap-2">{links?.map((pdf) => <a key={pdf.id} href={pdf.url} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">{pdf.label} ↗</a>)}</div>
@@ -57,9 +68,10 @@ export function PdfCoveragePanel({ summary, links, result, selectedField }: { su
           const key = fieldPath as keyof DealTerms;
           const formValue = pdf.formTerms[key]?.value;
           const textValue = pdf.textTerms[key]?.value;
-          const analysisValue = isContract
-            ? result.versions[0]?.terms[key]?.value
-            : result.diffs.find((diff) => diff.toIndex === 1)?.items.find((item) => item.fieldPath === key)?.after;
+          const analysisTerm = isContract
+            ? result.versions[0]?.terms[key]
+            : result.versions.find((version) => version.label === 'Amendment 1')?.terms[key];
+          const analysisValue = analysisTerm?.value;
           const hasForm = formValue !== null && formValue !== undefined;
           const hasPageText = textValue !== null && textValue !== undefined;
           const both = hasForm && hasPageText;
@@ -68,11 +80,35 @@ export function PdfCoveragePanel({ summary, links, result, selectedField }: { su
           const matchesAnalysis = documentValue !== null && documentValue !== undefined && analysisValue !== null && analysisValue !== undefined && sameTermValue(documentValue, analysisValue);
           const pdfUrl = links?.find((link) => link.id === pdf.id)?.url;
           const refs = [...(pdf.formTerms[key]?.citations ?? []), ...(pdf.textTerms[key]?.citations ?? [])]
+            .concat(analysisTerm?.citations ?? [])
             .map((citation) => citation.source).filter((source): source is SourceRef => Boolean(source));
           const page = refs.find((source) => source.bbox)?.page ?? refs[0]?.page;
-          const status = agree ? 'Both agree' : both ? 'Disagree' : hasForm ? 'Form only' : hasPageText ? 'Text only' : 'Not mapped';
-          const style = agree ? 'bg-emerald-50 text-emerald-800' : both ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600';
-          return <li key={fieldPath} className="flex flex-wrap items-center justify-between gap-2"><button type="button" onClick={() => page && setSelection({ docId: pdf.id, page, term: fieldPath })} className="text-left font-medium text-blue-800 underline decoration-dotted underline-offset-2">{fieldPath}: {formatValue(hasForm ? formValue : textValue)}</button><div className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 font-semibold ${style}`}>{status}</span>{pdfUrl && page && <a href={`${pdfUrl}#page=${page}`} target="_blank" rel="noreferrer" className="font-semibold text-blue-800 underline">Open PDF p. {page} ↗</a>}</div>{both && !agree && <span className="w-full text-amber-900">Form: {formatValue(formValue)} · Page text: {formatValue(textValue)}</span>}{hasPageText && <span className={`w-full ${matchesAnalysis ? 'text-slate-500' : 'text-amber-900'}`}>{matchesAnalysis ? 'Cached analysis agrees.' : `Cached analysis: ${formatValue(analysisValue)}`}</span>}</li>;
+          const analysisUnclear = analysisTerm?.status === 'unclear';
+          const status = analysisUnclear ? 'Needs review' : agree ? 'Both agree' : both ? 'Disagree' : hasForm ? 'Form only' : hasPageText ? 'Text only' : 'Not mapped';
+          const style = agree && !analysisUnclear ? 'bg-emerald-50 text-emerald-800' : both || analysisUnclear ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600';
+          return (
+            <li key={fieldPath} className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (page) setSelection({
+                    docId: pdf.id,
+                    page,
+                    term: fieldPath,
+                    citations: [...(pdf.formTerms[key]?.citations ?? []), ...(pdf.textTerms[key]?.citations ?? []), ...(analysisTerm?.citations ?? [])],
+                  });
+                }}
+                className="text-left font-medium text-blue-800 underline decoration-dotted underline-offset-2"
+              >{fieldPath}: {formatValue(hasForm ? formValue : textValue)}</button>
+              <div className="flex items-center gap-2">
+                <span className={`rounded-full px-2 py-0.5 font-semibold ${style}`}>{status}</span>
+                {pdfUrl && page && <a href={`${pdfUrl}#page=${page}`} target="_blank" rel="noreferrer" className="font-semibold text-blue-800 underline">Open PDF p. {page} ↗</a>}
+              </div>
+              {both && !agree && <span className="w-full text-amber-900">Form: {formatValue(formValue)} · Page text: {formatValue(textValue)}</span>}
+              {analysisUnclear && <span className="w-full text-amber-900">Analysis: {analysisTerm.raw ?? 'The model and form readings could not be reconciled.'}</span>}
+              {hasPageText && !analysisUnclear && <span className={`w-full ${matchesAnalysis ? 'text-slate-500' : 'text-amber-900'}`}>{matchesAnalysis ? 'Analysis agrees.' : `Analysis: ${formatValue(analysisValue)}`}</span>}
+            </li>
+          );
         })}</ul>}
         {selection?.docId === pdf.id && <PdfPageViewer document={pdf} selection={selection} onNavigate={(page) => setSelection({ ...selection, page })} pdfUrl={links?.find((link) => link.id === pdf.id)?.url} />}
         <details className="mt-2"><summary className="cursor-pointer font-medium">Show unmapped populated fields</summary><ul className="mt-2 max-h-32 space-y-1 overflow-auto">{pdf.unmappedPopulatedFields.map((field, index) => <li key={`${field.name}-${index}`} className="break-words">p. {field.page} · {field.name}: {String(field.value)}</li>)}</ul></details>
@@ -89,14 +125,13 @@ function PdfPageViewer({
   pdfUrl,
 }: {
   document: PdfSummary['documents'][number];
-  selection: { docId: string; page: number; term: string };
+  selection: { docId: string; page: number; term: string; citations: Citation[] };
   onNavigate: (page: number) => void;
   pdfUrl?: string;
 }) {
   const page = document.pages.find((item) => item.n === selection.page);
   if (!page) return null;
-  const citations = [document.formTerms[selection.term as keyof DealTerms], document.textTerms[selection.term as keyof DealTerms]]
-    .flatMap((cited) => cited?.citations ?? []) as Citation[];
+  const citations = selection.citations;
   const boxes = citations.flatMap((citation) => citation.source?.bbox ? [{ bbox: citation.source.bbox, method: citation.source.method }] : []);
   return <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

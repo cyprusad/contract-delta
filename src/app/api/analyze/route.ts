@@ -76,6 +76,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           llm,
           modelExtract,
           modelExplain,
+          pdfDocuments: pdfScenario?.documents.map((text, index) => ({ id: pdfScenario.documentIds[index], text, form: pdfScenario.formDocuments[index] }))
+            .filter((pair): pair is { id: string; text: SourceDocument; form: SourceDocument } => Boolean(pair.form)),
           onProgress,
         });
         if (pdfScenario) attachPdfSources(result, pdfScenario.documents);
@@ -90,6 +92,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       llm,
       modelExtract,
       modelExplain,
+        pdfDocuments: pdfScenario?.documents.map((text, index) => ({ id: pdfScenario.documentIds[index], text, form: pdfScenario.formDocuments[index] }))
+        .filter((pair): pair is { id: string; text: SourceDocument; form: SourceDocument } => Boolean(pair.form)),
     });
     if (pdfScenario) attachPdfSources(result, pdfScenario.documents);
     analysisCache.set(`${scenarioId}.${modelTag(modelExtract, modelExplain)}`, result);

@@ -89,7 +89,7 @@ export default function Home() {
   }, [result, versionIndex, compareOriginal]);
   const visibleFindings = useMemo(() => {
     if (!result) return [];
-    if (!comparison.items.length) return versionIndex === 0 ? [] : result.findings.filter((finding) => finding.relatedFields.length === 0);
+    if (!comparison.items.length) return result.findings.filter((finding) => finding.relatedFields.length === 0 || finding.id.startsWith('PDF-'));
     const fields = new Set(comparison.items.map((item) => item.fieldPath));
     const currentTerms = result.versions[versionIndex]?.terms;
     const matches = result.findings.filter((finding) => {
@@ -111,6 +111,7 @@ export default function Home() {
     });
   }, [result, comparison.items, comparison.fromIndex, versionIndex]);
   const conflictsForReview = result?.findings.filter((finding) => finding.id === 'R10' && /claimed before:/i.test(finding.suggestedAction ?? '')) ?? [];
+  const pdfReviewFindings = result?.findings.filter((finding) => finding.id.startsWith('PDF-')) ?? [];
 
   const runLive = () => {
     const key = passcode || window.prompt('Enter the local demo passcode (DEMO_PASSCODE):') || '';
@@ -152,11 +153,12 @@ export default function Home() {
 
         <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} milestones={result.timeline[versionIndex]?.events ?? []} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /></aside>
       </div>
-      {(result.unmapped.length > 0 || conflictsForReview.length > 0 || result.warnings.length > 0) && <section className="mt-5 space-y-3" aria-label="Review items">
+      {(result.unmapped.length > 0 || conflictsForReview.length > 0 || pdfReviewFindings.length > 0 || result.warnings.length > 0) && <section className="mt-5 space-y-3" aria-label="Review items">
         {result.warnings.length > 0 && <div role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Partial results.</strong> Some analysis steps returned warnings; review them before relying on this summary.</div>}
-        {(result.unmapped.length > 0 || conflictsForReview.length > 0) && <section aria-labelledby="human-review-title" className="rounded-xl border border-amber-300 bg-amber-50 p-4"><h2 id="human-review-title" className="font-semibold text-amber-950">Needs human review · {result.unmapped.length + conflictsForReview.length} item{result.unmapped.length + conflictsForReview.length === 1 ? '' : 's'}</h2><ul className="mt-3 space-y-3 text-sm text-amber-950">
+        {(result.unmapped.length > 0 || conflictsForReview.length > 0 || pdfReviewFindings.length > 0) && <section aria-labelledby="human-review-title" className="rounded-xl border border-amber-300 bg-amber-50 p-4"><h2 id="human-review-title" className="font-semibold text-amber-950">Needs human review · {result.unmapped.length + conflictsForReview.length + pdfReviewFindings.length} item{result.unmapped.length + conflictsForReview.length + pdfReviewFindings.length === 1 ? '' : 's'}</h2><ul className="mt-3 space-y-3 text-sm text-amber-950">
           {result.unmapped.map((item, index) => <li key={`unmapped-${item.amendmentIndex}-${index}`}><strong>Amendment {item.amendmentIndex} · Unmapped change:</strong> {item.description}<span className="block break-words text-xs">Clause {item.citation.clause}: “{item.citation.quote}”</span></li>)}
           {conflictsForReview.map((finding) => <li key={`conflict-${finding.id}`}><strong>Conflicting prior value:</strong> {finding.suggestedAction}<span className="block break-words text-xs">{finding.citations.map((citation) => `Clause ${citation.clause}: “${citation.quote}”`).join(' · ')}</span></li>)}
+          {pdfReviewFindings.map((finding) => <li key={finding.id}><strong>{finding.title}:</strong> {finding.suggestedAction}<button type="button" onClick={() => { const field = finding.relatedFields[0]; if (field) { setSelectedField(field); setTab('documents'); } }} className="ml-2 font-semibold underline">Open highlighted sources</button></li>)}
         </ul></section>}
         {result.warnings.length > 0 && <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-700">Analysis warnings · {result.warnings.length}</summary><ul className="mt-3 space-y-2 break-words text-sm text-slate-700">{result.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></details>}
       </section>}

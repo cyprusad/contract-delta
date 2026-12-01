@@ -5,7 +5,7 @@ import { mapAcroForm } from '@/lib/documents/mapAcroForm';
 import { mapPageText } from '@/lib/documents/mapPageText';
 import { toClauseText } from '@/lib/documents/toClauseText';
 import { pointsToBBox } from '@/lib/documents/geometry';
-import { reconcileReadings } from '@/lib/documents/reconcile';
+import { reconcilePdfTerms } from '@/lib/documents/extractReading';
 import { SHARED_SYSTEM_PROMPT } from '@/lib/prompts';
 import type { DealTerms } from '@/lib/types';
 
@@ -98,23 +98,30 @@ for (const scenario of index.cases) {
 }
 
 // P03: conflicting form and text readings remain unresolved with both citations.
-const firstContractPath = path.join(root, 'docs/reference/trec/synthetic/corpus', index.cases[0].id, index.cases[0].documents[0].acroformFile ?? index.cases[0].documents[0].file);
-const firstContract = await readPdf(new Uint8Array(await readFile(firstContractPath)), 'mismatch-fixture.pdf');
-const formReading = mapAcroForm(firstContract);
-const priceReading = formReading.terms.salesPriceCents;
+const firstContractEntry = index.cases[0].documents[0];
+const firstContractDirectory = path.join(root, 'docs/reference/trec/synthetic/corpus', index.cases[0].id);
+const firstContractForm = await readPdf(new Uint8Array(await readFile(path.join(firstContractDirectory, firstContractEntry.acroformFile ?? firstContractEntry.file))), 'mismatch-form.pdf');
+const firstContractFlat = await readPdf(new Uint8Array(await readFile(path.join(firstContractDirectory, firstContractEntry.file))), 'mismatch-flat.pdf');
+const formReading = mapAcroForm(firstContractForm);
+const pageReading = mapPageText(firstContractFlat);
+const priceReading = pageReading.terms.salesPriceCents;
 if (priceReading?.value !== null && priceReading?.value !== undefined) {
-  const textSource = { documentId: firstContract.id, page: 2, method: 'page_text' as const, label: 'Sales Price', bbox: priceReading.citations[0]?.source?.bbox };
-  const textReading = {
-    terms: { salesPriceCents: { ...priceReading, value: priceReading.value + 100, citations: [{ ...priceReading.citations[0], source: textSource }] } },
-    sources: { salesPriceCents: [textSource] }, warnings: [],
+  const changedTextTerms = {
+    ...pageReading.terms,
+    salesPriceCents: { ...priceReading, value: priceReading.value + 100, raw: '$412,501' },
   };
-  const reconciled = reconcileReadings(formReading, textReading);
+  const reconciled = reconcilePdfTerms(firstContractForm, firstContractFlat, changedTextTerms);
   const result = reconciled.terms.salesPriceCents;
-  check(result?.status === 'unclear' && reconciled.coverage.disagreements.includes('salesPriceCents') && result.citations.length === 2, 'P03: injected price disagreement is unclear and retains both readings', failures);
+  check(result?.status === 'unclear' && reconciled.reading.coverage.disagreements.includes('salesPriceCents')
+    && result.citations.some((citation) => citation.source?.method === 'acroform')
+    && result.citations.some((citation) => citation.source?.method === 'page_text'), 'P03: injected price disagreement is unclear and retains both reading sources', failures);
+  const formOnly = reconcilePdfTerms(firstContractForm, firstContractFlat, {});
+  check(formOnly.terms.salesPriceCents?.value === formReading.terms.salesPriceCents?.value
+    && formOnly.terms.salesPriceCents?.citations.some((citation) => citation.source?.method === 'acroform'), 'P03: a form-only value survives when the text reader has no value', failures);
 }
 
 // P04: checked, unchecked, neither, both, and non-default export values.
-const checkboxDoc = await readPdf(new Uint8Array(await readFile(firstContractPath)), 'checkbox-fixture.pdf');
+const checkboxDoc = await readPdf(new Uint8Array(await readFile(path.join(firstContractDirectory, firstContractEntry.acroformFile ?? firstContractEntry.file))), 'checkbox-fixture.pdf');
 const withHoa = (yes: boolean, no: boolean) => ({
   ...checkboxDoc,
   fields: checkboxDoc.fields.map((field) => field.name === '1Within' ? { ...field, value: yes } : field.name === '2 Within' ? { ...field, value: no } : field),

@@ -15,6 +15,18 @@ export type PdfContractExtraction = {
   model: string;
 };
 
+/** Reconcile one extracted text reading with the independently parsed AcroForm values. */
+export function reconcilePdfTerms(
+  formDocument: SourceDocument,
+  textDocument: SourceDocument,
+  textTerms: Partial<DealTerms>,
+): { terms: Partial<DealTerms>; reading: ReconciledReading } {
+  const formReading = mapAcroForm(formDocument);
+  const pageReading = attachTextSources(textDocument, textTerms, []);
+  const reading = reconcileReadings(formReading, pageReading);
+  return { terms: { ...textTerms, ...reading.terms }, reading };
+}
+
 /** Run the existing text extractor on reconstructed page text, then reconcile with the independent AcroForm path. */
 export async function extractPdfContract(
   document: SourceDocument,
@@ -43,12 +55,13 @@ export async function extractPdfContract(
   };
 }
 
-function attachTextSources(document: SourceDocument, terms: DealTerms, extractionWarnings: string[]): Reading {
+function attachTextSources(document: SourceDocument, terms: Partial<DealTerms>, extractionWarnings: string[]): Reading {
   const sources: Reading['sources'] = {};
   const warnings = [...extractionWarnings];
   const clonedTerms: Partial<DealTerms> = {};
   for (const key of Object.keys(terms) as Array<keyof DealTerms>) {
-    const cited = terms[key] as Cited<unknown>;
+    const cited = terms[key] as Cited<unknown> | undefined;
+    if (!cited) continue;
     const refs = cited.citations.flatMap((citation) => {
       const found = locatePdfTextQuote(document, citation.quote);
       if (!found) {

@@ -14,6 +14,7 @@ export type Cited<T> = {
   status: Status;
   confidence: Confidence;
   citations: Citation[];
+  reading?: 'both_agree' | 'disagree' | 'form_only' | 'text_only';
 };
 
 export type DateTerm =
@@ -84,6 +85,14 @@ export type AnalysisResult = {
     versionIndex: number;
     events: { key: string; label: string; iso: string | null; reason?: string }[];
   }[];
+  sources?: Array<{
+    documentId: string;
+    filename: string;
+    formId: string | null;
+    formVersion: string | null;
+    pages: Array<{ page: number; status: 'parsed' | 'needs_ocr' | 'unsupported'; imageUrl: string }>;
+  }>;
+  coverage?: { analyzedFields: number; totalFields: number; pagesParsed: number; pagesNeedReview: number };
   warnings: string[];
   meta: {
     modelExtract: string;

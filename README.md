@@ -56,12 +56,12 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. Appendix B PDF ingestion is in progress: PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, deterministic reconciliation, page-image highlights, PDF links, coverage UI, and no-model S1–S3 checks are in place. Live runs on these three scenarios use flattened PDF page text; cached runs remain available without model calls. The live `AnalysisResult` is not yet reconciled with AcroForm readings. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. Appendix B PDF ingestion is in progress: PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, live pipeline reconciliation, review findings for disagreements, page-image highlights, PDF links, coverage UI, and no-model S1–S3 checks are in place. Live runs use the existing approved-model calls on flattened PDF text and reconcile the independent form reading; cached runs remain available without model calls. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 
 - Synthetic fixtures are few and are not representative of completed transactions.
-- No PDF upload; current AcroForm extraction is partial, OCR is detection only, and the live analysis output is not yet reconciled with the deterministic form reading. No title commitment or survey support.
+- No PDF upload; current AcroForm extraction is partial and OCR is detection only. No paid-model parity run has been made on the PDF path. No title commitment or survey support.
 - Rule and day-counting behavior needs review by a Texas real-estate closing professional.
 - The in-memory rate limit and cache are per server instance; there is no database or audit log.
 - No production deployment has been made. Run and review locally before deciding whether to deploy.

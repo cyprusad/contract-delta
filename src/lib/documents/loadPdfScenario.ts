@@ -6,7 +6,11 @@ import type { SourceDocument } from './types';
 
 export type PdfScenario = {
   id: string;
+  /** Flattened page-text documents, in explicit corpus order. */
   documents: SourceDocument[];
+  /** Matching filled AcroForm documents, in the same explicit order. */
+  formDocuments: SourceDocument[];
+  documentIds: string[];
   text: string[];
 };
 
@@ -16,17 +20,24 @@ export async function loadPdfScenario(scenarioId: string): Promise<PdfScenario |
   const corpusRoot = path.join(process.cwd(), 'docs/reference/trec/synthetic/corpus');
   try {
     const index = JSON.parse(await readFile(path.join(corpusRoot, 'index.json'), 'utf8')) as {
-      cases: Array<{ id: string; documents: Array<{ id: string; file: string }> }>;
+      cases: Array<{ id: string; documents: Array<{ id: string; file: string; acroformFile?: string }> }>;
     };
     const scenario = index.cases.find((item) => item.id === scenarioId);
     if (!scenario) return null;
     const documents: SourceDocument[] = [];
+    const formDocuments: SourceDocument[] = [];
+    const documentIds: string[] = [];
     for (const entry of scenario.documents) {
       if (path.basename(entry.file) !== entry.file) return null;
       const bytes = new Uint8Array(await readFile(path.join(corpusRoot, scenarioId, entry.file)));
       documents.push(await readPdf(bytes, entry.file));
+      documentIds.push(entry.id);
+      const formFile = entry.acroformFile ?? entry.file;
+      if (path.basename(formFile) !== formFile) return null;
+      const formBytes = new Uint8Array(await readFile(path.join(corpusRoot, scenarioId, formFile)));
+      formDocuments.push(await readPdf(formBytes, formFile));
     }
-    return { id: scenarioId, documents, text: documents.map(toClauseText) };
+    return { id: scenarioId, documents, formDocuments, documentIds, text: documents.map(toClauseText) };
   } catch {
     return null;
   }

@@ -79,20 +79,20 @@ The no-model regression evaluator is:
 npm run eval:pdf
 ```
 
-Current result: **93/93 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and the mismatch case remained unresolved with both citations. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
+Current result: **94/94 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and reconciliation checks cover both injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
 
 | Reading method | Result | What this says |
 | --- | ---: | --- |
 | AcroForm fields | 13/13 expected mapped values | Deterministic mappings for the selected 20-19 and 39-11 fields. |
 | Flattened page text | 14/14 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
-| Reconciliation | 1/1 injected mismatch surfaced | The conflicting price remains unclear and keeps both source references. |
-| Appendix edge cases | 79/79 | P01-P11, including checkbox states, blank fields, image-only detection, citation boxes, and rotated geometry. |
+| Reconciliation | 2/2 | Injected mismatch remains unclear with both sources; a form-only value survives when the text reading has none. |
+| P01-P11 corpus checks | 63/63 | Includes mapping, flattened-reader, checkbox, blank-field, image-only, citation geometry, and rotated geometry checks. |
 
-## P2.3 reader and reconciliation foundation (implemented; model parity not run)
+## P2.3 reader and reconciliation integration (implemented; paid-model parity not run)
 
 `readPdf` now converts in-memory bytes to `SourceDocument`, while `toClauseText` reconstructs page text in visual order. For flattened PDFs, page text includes field appearances; for unflattened forms, PDF.js returns widget values separately. `extractPdfContract` sends only reconstructed text through the existing term extractor, attaches page citations, and reconciles it against the AcroForm reading. The PDF coverage API also reconciles the independent deterministic page-text and form readers. Live analysis currently sends flattened page text through the existing pipeline and attaches page citations, but does not yet reconcile AcroForm values into the returned `AnalysisResult` or downstream findings. `reconcileReadings` preserves matching citations and marks differing values as unclear for human review.
 
-Live mode uses reconstructed PDF page text with the existing extraction pipeline and attaches page references to matching citations. Cached mode remains available without a model call. Deterministic AcroForm and page-text readings reconcile field by field; disagreements remain `unclear` and preserve both references. The evaluator confirms the shared deal-term values on the synthetic set; no LLM parity run was made to conserve the remaining model balance.
+Live mode uses reconstructed PDF page text with the existing extraction pipeline, independently reads filled AcroForm fields, reconciles both paths before applying amendments and rules, and attaches source references to matching citations. A disagreement remains `unclear`, creates a review finding, and preserves both references. `AnalysisResult` includes source-page inventory and aggregate coverage. A fake-LLM pipeline test exercises the same integration without network calls; no paid-model parity run was made to conserve the remaining model balance. Cached mode remains available without a model call.
 
 ## P2.4 UI (implemented for the demo)
 

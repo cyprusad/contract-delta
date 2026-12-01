@@ -23,14 +23,27 @@ export function reconcileReadings(a: Reading, b: Reading): ReconciledReading {
     const right = b.terms[key] as Cited<unknown> | undefined;
     const sourceRefs = [...(a.sources[key] ?? []), ...(b.sources[key] ?? [])];
     if (sourceRefs.length) sources[key] = dedupeSources(sourceRefs);
+    if (left?.status === 'unclear' || right?.status === 'unclear') {
+      const citations = dedupeCitations([...(left?.citations ?? []), ...(right?.citations ?? [])]);
+      (terms as Record<string, unknown>)[key] = {
+        value: null,
+        raw: [left?.raw, right?.raw].filter(Boolean).join(' | ') || null,
+        status: 'unclear',
+        confidence: 'low',
+        reading: 'disagree',
+        citations,
+      };
+      disagreements.push(key);
+      continue;
+    }
     if (!left || left.value === null) {
       if (!right || right.value === null) { missing.push(key); continue; }
-      (terms as Record<string, unknown>)[key] = right;
+      (terms as Record<string, unknown>)[key] = { ...right, confidence: 'medium', reading: 'text_only' };
       mapped.push(key);
       continue;
     }
     if (!right || right.value === null) {
-      (terms as Record<string, unknown>)[key] = left;
+      (terms as Record<string, unknown>)[key] = { ...left, confidence: 'medium', reading: 'form_only' };
       mapped.push(key);
       continue;
     }
@@ -38,8 +51,8 @@ export function reconcileReadings(a: Reading, b: Reading): ReconciledReading {
       (terms as Record<string, unknown>)[key] = {
         ...left,
         citations: dedupeCitations([...left.citations, ...right.citations]),
-        confidence: left.confidence === 'low' || right.confidence === 'low'
-          ? 'low' : left.confidence === 'medium' || right.confidence === 'medium' ? 'medium' : 'high',
+        confidence: 'high',
+        reading: 'both_agree',
       };
       mapped.push(key);
     } else {
@@ -48,6 +61,7 @@ export function reconcileReadings(a: Reading, b: Reading): ReconciledReading {
         raw: `AcroForm: ${left.raw ?? String(left.value)} | page text: ${right.raw ?? String(right.value)}`,
         status: 'unclear',
         confidence: 'low',
+        reading: 'disagree',
         citations: dedupeCitations([...left.citations, ...right.citations]),
       };
       disagreements.push(key);

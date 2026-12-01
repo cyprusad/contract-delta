@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { LlmCall } from '@/lib/llm';
 import { runPipeline } from './run';
 import { extractTerms } from './extractTerms';
+import { loadPdfScenario } from '@/lib/documents/loadPdfScenario';
 
 const scenarios = [
   { id: 's1-closing-date', ruleIds: ['R09'], amendmentType: 'closing' },
@@ -49,6 +50,62 @@ describe('pipeline with an injected fake LLM', () => {
     });
   }
 
+  it('reconciles filled form fields with flattened PDF text through the normal pipeline', async () => {
+    const pdfScenario = await loadPdfScenario('s1-closing-date');
+    expect(pdfScenario).not.toBeNull();
+    const result = await runPipeline({
+      scenarioId: 's1-closing-date',
+      contract: pdfScenario!.text[0],
+      amendments: pdfScenario!.text.slice(1),
+      pdfDocuments: pdfScenario!.documents.map((text, index) => ({ id: pdfScenario!.documentIds[index], text, form: pdfScenario!.formDocuments[index] })),
+      llm: fakeLlm('s1-closing-date', false, true),
+      modelExtract: 'fake-extract',
+      modelExplain: 'fake-explain',
+    });
+
+    expect(result.versions).toHaveLength(2);
+    expect(result.findings.map((finding) => finding.id)).toEqual(['R09']);
+    expect(result.versions[0]?.terms.salesPriceCents.value).toBe(41_250_000);
+    expect(result.versions[0]?.terms.salesPriceCents.citations.map((citation) => citation.source?.method).sort()).toEqual(['acroform', 'page_text']);
+    expect(result.versions[0]?.terms.salesPriceCents.reading).toBe('both_agree');
+    expect(result.versions[1]?.terms.closingDate.value).toMatchObject({ kind: 'absolute', iso: '2026-09-25' });
+    expect(result.versions[1]?.terms.closingDate.citations.map((citation) => citation.source?.method).sort()).toEqual(['acroform', 'page_text']);
+    expect(result.versions[1]?.terms.closingDate.reading).toBe('both_agree');
+    expect(result.sources).toHaveLength(2);
+    expect(result.coverage).toMatchObject({ pagesParsed: 15, pagesNeedReview: 0, totalFields: 331 });
+    expect(result.warnings.some((warning) => warning.includes('disagree'))).toBe(false);
+  });
+
+  it('keeps a live-path disagreement unclear and adds a human-review finding', async () => {
+    const pdfScenario = await loadPdfScenario('s1-closing-date');
+    expect(pdfScenario).not.toBeNull();
+    const pdfDocuments = pdfScenario!.documents.map((text, index) => {
+      const form = pdfScenario!.formDocuments[index];
+      if (index !== 0) return { id: pdfScenario!.documentIds[index], text, form };
+      return {
+        id: pdfScenario!.documentIds[index],
+        text,
+        form: {
+          ...form,
+          fields: form.fields.map((field) => field.name === 'undefined_5' ? { ...field, value: '413,000' } : field),
+        },
+      };
+    });
+    const result = await runPipeline({
+      scenarioId: 's1-closing-date',
+      contract: pdfScenario!.text[0],
+      amendments: pdfScenario!.text.slice(1),
+      pdfDocuments,
+      llm: fakeLlm('s1-closing-date', false, true),
+      modelExtract: 'fake-extract',
+      modelExplain: 'fake-explain',
+    });
+
+    expect(result.versions[0]?.terms.salesPriceCents).toMatchObject({ value: null, status: 'unclear', reading: 'disagree' });
+    expect(result.versions[0]?.terms.salesPriceCents.citations.map((citation) => citation.source?.method).sort()).toEqual(['acroform', 'page_text']);
+    expect(result.findings.some((finding) => finding.id === 'PDF-base-salesPriceCents' && finding.severity === 'review')).toBe(true);
+  });
+
   it('retains values with unverified citations and preserves missing terms as null', async () => {
     const contract = await readFixture('s1-closing-date', '01-contract.txt');
     const result = await extractTerms(contract, fakeLlm('s1-closing-date', true), { model: 'fake-extract' });
@@ -61,7 +118,7 @@ describe('pipeline with an injected fake LLM', () => {
   });
 });
 
-function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall {
+function fakeLlm(scenarioId: string, invalidEffectiveCitation = false, concisePdfCitations = false): LlmCall {
   return async (request) => {
     if (request.system.startsWith('You explain')) {
       return { content: JSON.stringify({
@@ -71,11 +128,13 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
       }) };
     }
 
-    if (request.user.includes('CURRENT TERMS (JSON):')) return { content: amendmentResponse(scenarioId) };
+    if (request.user.includes('CURRENT TERMS (JSON):')) return { content: amendmentResponse(scenarioId, concisePdfCitations) };
     const isS1 = scenarioId === 's1-closing-date';
     const clause9 = isS1 ? 'Closing Date: on or before September 15, 2026.' : scenarioId === 's2-price-financing-mismatch'
       ? 'Closing Date: September 15, 2026.' : 'Closing Date: September 14, 2026.';
-    const salesQuote = 'Sales Price: $412,500.00. Cash portion: $82,500.00. Financed portion: $330,000.00.';
+    const salesQuote = '$412,500';
+    const cashQuote = '$82,500';
+    const financedQuote = '$330,000';
     const optionClause = isS1 ? '10' : '9';
     const optionQuote = 'Option period ends seven calendar days after the Effective Date.';
 
@@ -89,8 +148,8 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
     if (request.user.includes('salesPriceCents, cashPortionCents')) {
       return { content: JSON.stringify({
         salesPriceCents: cited('$412,500.00', '$412,500.00', 'clause 5', salesQuote),
-        cashPortionCents: cited('$82,500.00', '$82,500.00', 'clause 5', salesQuote),
-        financedPortionCents: cited('$330,000.00', '$330,000.00', 'clause 5', salesQuote),
+        cashPortionCents: cited('$82,500.00', '$82,500.00', 'clause 5', cashQuote),
+        financedPortionCents: cited('$330,000.00', '$330,000.00', 'clause 5', financedQuote),
         earnestMoneyCents: absent(), optionFeeCents: absent(), sellerConcessionsCents: absent(),
       }) };
     }
@@ -107,9 +166,9 @@ function fakeLlm(scenarioId: string, invalidEffectiveCitation = false): LlmCall 
   };
 }
 
-function amendmentResponse(scenarioId: string): string {
+function amendmentResponse(scenarioId: string, concisePdfCitations = false): string {
   const changes = scenarioId === 's1-closing-date'
-    ? [{ fieldPath: 'closingDate', claimedBefore: 'September 15, 2026', after: 'September 25, 2026', citation: { clause: 'clause 1', quote: 'The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.' }, confidence: 'high' }]
+    ? [{ fieldPath: 'closingDate', claimedBefore: 'September 15, 2026', after: 'September 25, 2026', citation: { clause: 'clause 1', quote: concisePdfCitations ? 'September 25' : 'The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.' }, confidence: 'high' }]
     : scenarioId === 's2-price-financing-mismatch'
       ? [{ fieldPath: 'salesPriceCents', claimedBefore: '$412,500.00', after: '$422,500.00', citation: { clause: 'clause 1', quote: 'The Sales Price is changed to $422,500.00. The cash portion and financed portion are unchanged.' }, confidence: 'high' }]
       : [{ fieldPath: 'optionPeriod', claimedBefore: 'seven calendar days after the Effective Date', after: 'forty-five calendar days after the Effective Date', citation: { clause: 'clause 1', quote: 'The option period is extended to forty-five calendar days after the Effective Date. The Closing Date remains September 14, 2026.' }, confidence: 'high' }];
