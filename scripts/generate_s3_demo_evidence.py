@@ -13,7 +13,13 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-from fill_synthetic_trec import FORMS, add_signature_labels, add_text_labels, add_visual_checkmark
+from fill_synthetic_trec import (
+    FORMS,
+    add_signature_labels,
+    add_text_labels,
+    add_visual_checkmark,
+    amendment_values_with_na,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/evidence/s3-option-past-closing"
@@ -24,8 +30,12 @@ def create_packet(source_name: str, output_name: str, fields: dict[str, str]) ->
     reader = PdfReader(str(FORMS / source_name))
     writer = PdfWriter()
     writer.append(reader)
+    values = dict(fields)
+    if output_name == "SYNTHETIC-S3-amendment.pdf":
+        values.update({"DATE OF FINAL ACCEPTANCE": "20", "20_4": "August"})
+        values = amendment_values_with_na(source_name, values)
     for page in writer.pages:
-        writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=True)
+        writer.update_page_form_field_values(page, values, auto_regenerate=True, flatten=True)
     if output_name == "SYNTHETIC-S3-resale-contract.pdf":
         writer.update_page_form_field_values(writer.pages[9], {
             "EXECUTED the": "1", "day of": "August", "20_2": "26",
@@ -33,11 +43,9 @@ def create_packet(source_name: str, output_name: str, fields: dict[str, str]) ->
         add_signature_labels(writer, 10, [(90, 465, "Jane Sample"), (330, 465, "Alex Example")])
         add_visual_checkmark(writer, 6, 354, 451)
     else:
-        writer.update_page_form_field_values(writer.pages[0], {
-            "DATE OF FINAL ACCEPTANCE": "20", "20_4": "August",
-        }, auto_regenerate=True, flatten=True)
         add_signature_labels(writer, 1, [(52, 177, "Jane Sample"), (331, 177, "Alex Example")])
         add_text_labels(writer, 1, [(411, 225, "26", 9)])
+        add_text_labels(writer, 1, [(52, 137, "N/A", 9), (331, 137, "N/A", 9)])
     writer.add_metadata({"/Title": f"Synthetic sample: {output_name}", "/Subject": "Invented demo data; not for execution"})
     target = SYNTHETIC_DIR / output_name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -129,8 +137,8 @@ def main() -> None:
         {
             "Street Address and City": address,
             "10": "/On",
-            "Text5.1": "Option period is extended to forty-five calendar days.",
-            "Text4.1": "After the Effective Date. Closing remains September 14, 2026.",
+            "Text5.1": "Option period is extended to forty-five calendar days after the Effective Date.",
+            "Text4.1": "The Closing Date remains September 14, 2026.",
         },
     )
     contract_pages = render(contract, "contract")

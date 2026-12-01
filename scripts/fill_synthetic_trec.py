@@ -71,6 +71,19 @@ def add_visual_checkmark(writer: PdfWriter, page_number: int, x: float, y: float
     page.merge_page(overlay)
 
 
+def amendment_values_with_na(source_name: str, field_values: dict[str, str]) -> dict[str, str]:
+    """Mark unused amendment text boxes N/A while preserving unchecked choices."""
+    values = dict(field_values)
+    reader = PdfReader(str(FORMS / source_name))
+    # This widget overlaps the printed broker instruction; it is not an
+    # applicable amendment data field despite its text-field type.
+    non_data_widgets = {"BROKER FILL IN THE", "Text7 1"}
+    for name, field in (reader.get_fields() or {}).items():
+        if field.get("/FT") == "/Tx" and name not in values and name not in non_data_widgets:
+            values[name] = " N/A" if name == "Text1" else "N/A"
+    return values
+
+
 def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
     source = FORMS / source_name
     reader = PdfReader(str(source))
@@ -90,6 +103,7 @@ def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
             "DATE OF FINAL ACCEPTANCE": "10",
             "20_4": "December",
         }
+        field_values = amendment_values_with_na(source_name, field_values)
     for page in writer.pages:
         writer.update_page_form_field_values(
             page,
@@ -103,6 +117,7 @@ def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
     elif output_name == "SYNTHETIC-amendment.pdf":
         add_signature_labels(writer, 1, [(52, 177, signatures[0]), (331, 177, signatures[1])])
         add_text_labels(writer, 1, [(411, 225, "26", 9)])
+        add_text_labels(writer, 1, [(52, 137, "N/A", 9), (331, 137, "N/A", 9)])
     writer.add_metadata(
         {
             "/Title": f"Synthetic sample: {output_name}",

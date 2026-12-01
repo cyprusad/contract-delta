@@ -12,7 +12,13 @@ from pypdf import PdfReader, PdfWriter
 from pypdf._page import PageObject
 from pypdf.generic import DecodedStreamObject, NameObject
 
-from fill_synthetic_trec import FORMS, add_signature_labels, add_text_labels, add_visual_checkmark
+from fill_synthetic_trec import (
+    FORMS,
+    add_signature_labels,
+    add_text_labels,
+    add_visual_checkmark,
+    amendment_values_with_na,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "fixtures/pdf-corpus/corpus.json"
@@ -37,6 +43,7 @@ def make_filled_pdf(
         add_signature_labels(writer, 1, [(52, 177, signatures[0]), (331, 177, signatures[1])])
         # The amendment form's year is printed beside an untagged blank field.
         add_text_labels(writer, 1, [(411, 225, "26", 9)])
+        add_text_labels(writer, 1, [(52, 137, "N/A", 9), (331, 137, "N/A", 9)])
     else:
         add_signature_labels(writer, 10, [(90, 465, signatures[0]), (330, 465, signatures[1])])
         add_visual_checkmark(writer, 6, 354, 451)
@@ -111,7 +118,10 @@ def main() -> None:
             for stale_image in (PUBLIC_IMAGES / case["id"]).glob(f"{prefix}-p??.png"):
                 stale_image.unlink()
         contract_fields = {**case["contractContextFields"], **case["contractFields"]}
-        amendment_fields = {**case["amendmentContextFields"], **case["amendmentFields"]}
+        amendment_fields = amendment_values_with_na(
+            case["amendmentForm"],
+            {**case["amendmentContextFields"], **case["amendmentFields"]},
+        )
         signers = case.get("signers", ["Jane Sample", "Alex Example"])
         make_filled_pdf(case["contractForm"], contract_acroform, contract_fields, case["id"], signers)
         make_filled_pdf(case["amendmentForm"], amendment_acroform, amendment_fields, case["id"], signers, amendment=True)
