@@ -1,7 +1,7 @@
 'use client';
 
 import type { TermDiff } from '@/lib/types';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { formatValue, termLabel } from './format';
 
 export function ChangesTable({
@@ -18,18 +18,18 @@ export function ChangesTable({
           <ValueCard label="After" value={formatValue(item.fieldPath, item.after)} kind="after" />
         </div>
         <SourceCitations item={item} />
-        <button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="mt-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-blue-700">Open annotated PDF</button>
+        <button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="mt-4 w-full rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-700">Open annotated PDF</button>
       </article>)}
     </div>
     <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white md:block">
     <table className="w-full min-w-[620px] border-collapse text-left text-sm">
       <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="p-4">Term</th><th className="p-4">Before</th><th className="p-4">After</th><th className="p-4">Source</th></tr></thead>
-      <tbody>{items.map((item) => <tr key={item.fieldPath} data-selected={selectedField === item.fieldPath || undefined} className={`border-t border-slate-100 align-top ${selectedField === item.fieldPath ? 'bg-amber-50 ring-2 ring-inset ring-amber-400' : ''}`}>
-        <td className="p-4"><button aria-pressed={selectedField === item.fieldPath} className="rounded font-semibold text-slate-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-700" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }}>{termLabel(item.fieldPath)}</button><div className="mt-1 text-xs capitalize text-slate-500">{item.changeType}</div><button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="mt-2 block text-xs font-semibold text-blue-800 underline underline-offset-2">Open annotated PDF</button></td>
+      <tbody>{items.map((item) => <Fragment key={item.fieldPath}><tr data-selected={selectedField === item.fieldPath || undefined} className={`border-t border-slate-100 align-top ${selectedField === item.fieldPath ? 'bg-amber-50 ring-2 ring-inset ring-amber-400' : ''}`}>
+        <td className="p-4"><button aria-pressed={selectedField === item.fieldPath} className="rounded font-semibold text-slate-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-700" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }}>{termLabel(item.fieldPath)}</button><div className="mt-1 text-xs capitalize text-slate-500">{item.changeType}</div></td>
         <td className="p-4 text-rose-800"><span aria-label="Removed or previous value">− </span><s>{formatValue(item.fieldPath, item.before)}</s></td>
         <td className="p-4 font-medium text-emerald-800"><span aria-label="Added or new value">+ </span>{formatValue(item.fieldPath, item.after)}</td>
         <td className="p-4"><SourceCitations item={item} /></td>
-      </tr>)}</tbody>
+      </tr><tr className="border-t border-slate-100"><td colSpan={4} className="px-4 pb-3"><button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="w-full rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-700">Open annotated PDF</button></td></tr></Fragment>)}</tbody>
     </table>
     </div>
   </>;

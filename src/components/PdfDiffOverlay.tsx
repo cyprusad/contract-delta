@@ -101,7 +101,7 @@ export function PdfDiffOverlay({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Source document">
               {documents.map((document) => <button key={document.id} type="button" role="tab" aria-selected={document.id === activeDocument.id} onClick={() => { setActiveDocumentId(document.id); setActivePage(points.find((point) => point.documentId === document.id)?.page ?? 1); }} className={`rounded-lg px-3 py-2 text-xs font-semibold ${document.id === activeDocument.id ? 'bg-slate-900 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}>
-                {document.id === 'contract' ? 'Contract · before' : `${document.id.replace('-', ' ')} · after`} <span className="opacity-75">TREC {document.formId}{document.formVersion ? ` · ${document.formVersion}` : ''}</span><span className="ml-1 opacity-75">{document.pagesWithText}/{document.pageCount} pages</span>
+                {document.id === 'contract' ? 'Contract · before' : 'Amendment 1 · after'} <span className="opacity-75">TREC {document.formId}{document.formVersion ? ` · ${document.formVersion}` : ''}</span><span className="ml-1 opacity-75">{document.pagesWithText}/{document.pageCount} pages</span>
               </button>)}
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-600">
@@ -114,8 +114,8 @@ export function PdfDiffOverlay({
           <div className="min-h-0 flex-1 overflow-auto p-3 sm:p-6">
             <figure className="relative mx-auto w-full max-w-[820px] border border-slate-300 bg-white shadow-lg">
               <img src={page.imageUrl} alt={`TREC ${activeDocument.formId}, page ${page.n}`} className="block h-auto w-full" />
-              {pagePoints.map((point, index) => <div key={point.id} aria-label={`${point.fieldLabel}, ${point.side} ${point.method} evidence: ${point.quote}`} title={`${point.fieldLabel} · ${point.side === 'before' ? 'Before' : 'After'} · ${point.method === 'acroform' ? 'Form field' : point.method === 'page_text' ? 'Page text' : 'Manual'} · ${point.quote}`} className={`pointer-events-none absolute ${point.fieldPath === diff.fieldPath ? 'border-[3px]' : 'border-2'} ${point.side === 'before' ? 'border-rose-600 bg-rose-300/20' : 'border-emerald-600 bg-emerald-300/20'}`} style={bboxStyle(point.bbox, page.width, page.height)}>
-                <span className={`absolute -left-2.5 -top-2.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white px-1 text-[10px] font-bold text-white shadow ${point.side === 'before' ? 'bg-rose-700' : 'bg-emerald-700'}`}>{index + 1}</span>
+              {pagePoints.map((point, index) => <div key={point.id} aria-label={`${point.fieldLabel}, ${point.side} ${point.method} evidence: ${point.quote}`} title={`${point.fieldLabel} · ${point.side === 'before' ? 'Before' : 'After'} · ${point.method === 'acroform' ? 'Form field' : point.method === 'page_text' ? 'Page text' : 'Manual'} · ${point.quote}`} className={`pointer-events-none absolute ${point.fieldPath === diff.fieldPath ? 'border-[3px]' : 'border-2'} ${point.side === 'before' ? 'border-rose-600 bg-rose-300/20' : 'border-emerald-600 bg-emerald-300/20'}`} style={bboxStyle(expandBBox(point.bbox, page.width, page.height), page.width, page.height)}>
+                <span className={`absolute -left-5 -top-2.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white px-1 text-[10px] font-bold text-white shadow ${point.side === 'before' ? 'bg-rose-700' : 'bg-emerald-700'}`}>{index + 1}</span>
               </div>)}
             </figure>
             <div className="mx-auto mt-3 flex max-w-[820px] flex-wrap gap-4 text-xs text-slate-600"><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-rose-600"/>Before values</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-emerald-600"/>Amendment values</span><span>Thicker outline marks the selected change.</span></div>
@@ -201,4 +201,14 @@ function bboxStyle(bbox: BBox, width: number, height: number): CSSProperties {
     width: `${bbox.w / width * 100}%`,
     height: `${bbox.h / height * 100}%`,
   };
+}
+
+function expandBBox(bbox: BBox, pageWidth: number, pageHeight: number): BBox {
+  const padX = bbox.w * 0.25;
+  const padY = bbox.h * 0.25;
+  const x = Math.max(0, bbox.x - padX);
+  const y = Math.max(0, bbox.y - padY);
+  const right = Math.min(pageWidth, bbox.x + bbox.w + padX);
+  const top = Math.min(pageHeight, bbox.y + bbox.h + padY);
+  return { ...bbox, x, y, w: right - x, h: top - y };
 }
