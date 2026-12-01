@@ -24,8 +24,14 @@ export function FindingCards({ findings, diffs, milestones, selectedField, onSel
       const diff = diffs.find((item) => item.fieldPath === field);
       return <button type="button" key={field} onClick={() => onSelect(field)} className="rounded-lg bg-slate-50 px-2 py-1 text-xs text-slate-700 underline decoration-slate-300 underline-offset-2 focus-visible:outline-2 focus-visible:outline-emerald-700">{termLabel(field)}{diff ? `: ${formatValue(field, diff.before)} → ${formatValue(field, diff.after)}` : ''}</button>;
     })}</div>}
-    {finding.citations.length > 0 && <details className="m-4 mt-3 border-t border-slate-100 pt-3"><summary className="cursor-pointer text-xs font-semibold text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-700">Citations ({finding.citations.length})</summary><ul className="mt-2 space-y-2">{finding.citations.map((citation, index) => <li key={`${citation.clause}-${index}`} className="break-words text-xs leading-5 text-slate-700"><span className="font-semibold">Clause {citation.clause}{citation.verified ? '' : ' · unverified'}:</span> “{citation.quote}”</li>)}</ul></details>}
+    {finding.citations.length > 0 && <details className="m-4 mt-3 border-t border-slate-100 pt-3"><summary className="cursor-pointer text-xs font-semibold text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-700">Citations ({finding.citations.length})</summary><ul className="mt-2 space-y-2">{finding.citations.map((citation, index) => <li key={`${citation.clause}-${index}`} className="break-words text-xs leading-5 text-slate-700"><span className="font-semibold">{citation.source ? `${documentLabel(citation.source.documentId)} · p. ${citation.source.page}` : citation.clause === 'PDF location unavailable' ? citation.clause : `Fixture clause ${citation.clause}`}:</span> “{citation.quote}”</li>)}</ul></details>}
   </article>)}</div>;
+}
+
+function documentLabel(documentId: string): string {
+  if (documentId === 'contract') return 'Contract';
+  const amendment = /^amendment-(\d+)$/.exec(documentId);
+  return amendment ? `Amendment ${amendment[1]}` : documentId;
 }
 
 function optionPeriodSummary(diffs: TermDiff[], milestones: { key: string; iso: string | null }[], fallback: string): string {

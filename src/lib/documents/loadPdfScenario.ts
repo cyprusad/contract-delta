@@ -30,12 +30,16 @@ export async function loadPdfScenario(scenarioId: string): Promise<PdfScenario |
     for (const entry of scenario.documents) {
       if (path.basename(entry.file) !== entry.file) return null;
       const bytes = new Uint8Array(await readFile(path.join(corpusRoot, scenarioId, entry.file)));
-      documents.push(await readPdf(bytes, entry.file));
+      const textDocument = await readPdf(bytes, entry.file);
+      textDocument.id = entry.id;
+      documents.push(textDocument);
       documentIds.push(entry.id);
       const formFile = entry.acroformFile ?? entry.file;
       if (path.basename(formFile) !== formFile) return null;
       const formBytes = new Uint8Array(await readFile(path.join(corpusRoot, scenarioId, formFile)));
-      formDocuments.push(await readPdf(formBytes, formFile));
+      const formDocument = await readPdf(formBytes, formFile);
+      formDocument.id = entry.id;
+      formDocuments.push(formDocument);
     }
     return { id: scenarioId, documents, formDocuments, documentIds, text: documents.map(toClauseText) };
   } catch {

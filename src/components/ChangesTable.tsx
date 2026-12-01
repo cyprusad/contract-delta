@@ -44,9 +44,15 @@ function ValueCard({ label, value, kind }: { label: string; value: string; kind:
 
 function SourceCitations({ item }: { item: TermDiff }) {
   return <div className="mt-3 flex flex-wrap gap-2">{item.citations.map((citation, index) => <details key={`${citation.clause}-${index}`} className="min-w-0 max-w-full">
-    <summary className={`cursor-pointer rounded-full px-2 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-emerald-700 ${citation.verified ? 'bg-slate-100 text-slate-700' : 'bg-amber-100 text-amber-950'}`}>{citation.verified ? `Clause ${citation.clause} · Source text` : `Citation unverified · Clause ${citation.clause}`}</summary>
+    <summary className={`cursor-pointer rounded-full px-2 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-emerald-700 ${citation.source ? 'bg-slate-100 text-slate-700' : 'bg-amber-100 text-amber-950'}`}>{citation.source ? `${documentLabel(citation.source.documentId)} · p. ${citation.source.page}` : citation.clause === 'PDF location unavailable' ? citation.clause : `Fixture clause ${citation.clause}`}</summary>
     <blockquote className="mt-2 break-words border-l-2 border-emerald-500 bg-emerald-50 p-3 text-xs leading-5 text-slate-700">“<HighlightedQuote quote={citation.quote} />”</blockquote>
   </details>)}</div>;
+}
+
+function documentLabel(documentId: string): string {
+  if (documentId === 'contract') return 'Contract';
+  const amendment = /^amendment-(\d+)$/.exec(documentId);
+  return amendment ? `Amendment ${amendment[1]}` : documentId;
 }
 
 function HighlightedQuote({ quote }: { quote: string }) {

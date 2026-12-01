@@ -26,8 +26,10 @@ export async function GET(
       if (path.basename(entry.file) !== entry.file) throw new Error('Invalid corpus filename.');
       const directory = path.join(corpusRoot, scenarioId);
       const textSource = await readPdf(new Uint8Array(await readFile(path.join(directory, entry.file))), entry.file);
+      textSource.id = entry.id;
       const formFile = entry.acroformFile ?? entry.file;
       const formSource = await readPdf(new Uint8Array(await readFile(path.join(directory, formFile))), formFile);
+      formSource.id = entry.id;
       const formReading = mapAcroForm(formSource);
       const textReading = mapPageText(textSource);
       const reading = reconcileReadings(formReading, textReading);

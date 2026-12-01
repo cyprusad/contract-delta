@@ -9,8 +9,13 @@ import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '@/lib/modelPolicy';
 import { runPipeline, type PipelineProgress } from '@/lib/pipeline/run';
 import { PROMPT_VERSION } from '@/lib/prompts';
 import { loadPdfScenario } from '@/lib/documents/loadPdfScenario';
-import { attachPdfTextCitation } from '@/lib/documents/extractReading';
+import { attachPdfTextCitation, locatePdfTextQuote } from '@/lib/documents/extractReading';
+import { mapAcroForm, mappedAcroFormFieldNames } from '@/lib/documents/mapAcroForm';
+import { mapPageText } from '@/lib/documents/mapPageText';
+import { reconcileReadings } from '@/lib/documents/reconcile';
 import type { SourceDocument } from '@/lib/documents/types';
+import { diffStates } from '@/lib/pipeline/diff';
+import { assembleAnalysis } from '@/lib/pipeline/assemble';
 
 export const maxDuration = 60;
 
@@ -32,7 +37,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (mode === 'cached') {
     const cached = await findCachedResult(scenarioId);
     if (!cached) return NextResponse.json({ error: 'No cached result is available for this scenario yet.' }, { status: 404 });
-    return NextResponse.json(cached);
+    const pdfScenario = await loadPdfScenario(scenarioId);
+    if (!pdfScenario) {
+      return NextResponse.json({
+        ...cached,
+        warnings: [...new Set([...cached.warnings, 'This scenario has no bundled PDF corpus yet; its cached text-fixture analysis is being shown.'])],
+      });
+    }
+    return NextResponse.json(applyPdfReadingsToCached(cached, pdfScenario));
   }
 
   const passcode = process.env.DEMO_PASSCODE;
@@ -109,7 +121,7 @@ function attachPdfSources(result: AnalysisResult, documents: SourceDocument[]): 
     if (citation.source) return citation;
     for (const document of documents) {
       const sourced = attachPdfTextCitation(document, citation);
-      if (sourced.source) return sourced;
+      if (sourced.source) return { ...sourced, clause: `Page ${sourced.source.page}` };
     }
     return citation;
   };
@@ -122,6 +134,108 @@ function attachPdfSources(result: AnalysisResult, documents: SourceDocument[]): 
   result.diffs = result.diffs.map((diff) => ({ ...diff, items: diff.items.map((item) => ({ ...item, citations: item.citations.map(attach) })) }));
   result.findings = result.findings.map((finding) => ({ ...finding, citations: finding.citations.map(attach) }));
   result.unmapped = result.unmapped.map((item) => ({ ...item, citation: attach(item.citation) }));
+}
+
+/** Keep cached explanations, but make supported values and evidence come from the bundled PDFs. */
+function applyPdfReadingsToCached(result: AnalysisResult, scenario: NonNullable<Awaited<ReturnType<typeof loadPdfScenario>>>): AnalysisResult {
+  const documents = scenario.documents.map((text, index) => {
+    const form = scenario.formDocuments[index];
+    const formReading = mapAcroForm(form);
+    const textReading = mapPageText(text);
+    return {
+      id: scenario.documentIds[index], text, form,
+      reading: reconcileReadings(formReading, textReading),
+      warnings: [...formReading.warnings, ...textReading.warnings],
+    };
+  });
+  const versions = result.versions.map((version) => ({
+    ...version,
+    terms: structuredClone(version.terms),
+  }));
+
+  for (const [documentIndex, document] of documents.entries()) {
+    const version = versions[documentIndex];
+    if (!version) continue;
+    for (const [fieldPath, term] of Object.entries(document.reading.terms)) {
+      if (term) (version.terms as Record<string, unknown>)[fieldPath] = term;
+    }
+  }
+
+  const normalized = structuredClone(result);
+  normalized.versions = versions;
+  normalized.diffs = [];
+  for (let index = 0; index < versions.length - 1; index += 1) {
+    normalized.diffs.push({ fromIndex: index, toIndex: index + 1, items: diffStates(versions[index].terms, versions[index + 1].terms) });
+  }
+  if (versions.length > 2) {
+    normalized.diffs.push({ fromIndex: 0, toIndex: versions.length - 1, items: diffStates(versions[0].terms, versions.at(-1)!.terms) });
+  }
+
+  const sourceDocuments = documents.map(({ id, text, form }) => ({ id, text, form }));
+  const attach = (citation: AnalysisResult['findings'][number]['citations'][number]) => {
+    if (citation.source && sourceDocuments.some((document) => document.id === citation.source?.documentId)) {
+      return { ...citation, clause: `Page ${citation.source.page}` };
+    }
+    for (const document of sourceDocuments) {
+      const located = locatePdfTextQuote(document.text, citation.quote);
+      if (located) return { ...citation, clause: `Page ${located.page}`, source: located };
+    }
+    return { ...citation, clause: 'PDF location unavailable', source: undefined };
+  };
+  normalized.versions = normalized.versions.map((version) => ({
+    ...version,
+    terms: Object.fromEntries(Object.entries(version.terms).map(([key, term]) => [
+      key, { ...term, citations: term.citations.map(attach) },
+    ])) as typeof version.terms,
+  }));
+  normalized.diffs = normalized.diffs.map((diff) => ({
+    ...diff,
+    items: diff.items.map((item) => ({ ...item, citations: item.citations.map(attach) })),
+  }));
+  normalized.findings = normalized.findings.map((finding) => {
+    let citations = finding.citations.map(attach);
+    if (!citations.some((citation) => citation.source)) {
+      const related = new Set(finding.relatedFields);
+      citations = normalized.diffs.flatMap((diff) => diff.items)
+        .filter((item) => related.has(item.fieldPath))
+        .flatMap((item) => item.citations)
+        .filter((citation) => Boolean(citation.source));
+    }
+    const page = citations.find((citation) => citation.source)?.source?.page;
+    const plainLanguage = finding.plainLanguage.replace(/\bclause\s+\d+[A-Za-z]?(?:\([^)]+\))?/gi, page ? `page ${page}` : 'the cited text');
+    return { ...finding, plainLanguage, citations };
+  });
+  normalized.unmapped = normalized.unmapped.map((item) => ({ ...item, citation: attach(item.citation) }));
+  normalized.warnings = [...new Set([...normalized.warnings, ...documents.flatMap((document) => document.warnings)])];
+
+  const assembled = assembleAnalysis({
+    scenarioId: normalized.scenarioId,
+    versions: normalized.versions,
+    diffs: normalized.diffs,
+    findings: normalized.findings,
+    unmapped: normalized.unmapped,
+    conflicts: [],
+    warnings: normalized.warnings,
+    meta: normalized.meta,
+  });
+  assembled.sources = documents.map(({ id, text, form }) => ({
+    documentId: id,
+    filename: text.fileName,
+    formId: form.formId === 'unknown' ? null : form.formId,
+    formVersion: form.formVersion,
+    pages: text.pages.map((page) => ({
+      page: page.n,
+      status: page.status,
+      imageUrl: `/trec-pages/${encodeURIComponent(scenario.id)}/${id === 'amendment-1' ? 'amendment' : encodeURIComponent(id)}-p${String(page.n).padStart(2, '0')}.png`,
+    })),
+  }));
+  assembled.coverage = {
+    analyzedFields: new Set(documents.flatMap(({ form }) => mappedAcroFormFieldNames(form).map((fieldName) => `${form.id}:${fieldName}`))).size,
+    totalFields: documents.reduce((sum, document) => sum + document.form.fields.length, 0),
+    pagesParsed: documents.reduce((sum, document) => sum + document.text.pages.filter((page) => page.status === 'parsed').length, 0),
+    pagesNeedReview: documents.reduce((sum, document) => sum + document.text.pages.filter((page) => page.status !== 'parsed').length, 0),
+  };
+  return assembled;
 }
 
 function createProgressResponse(run: (onProgress: (progress: PipelineProgress) => void) => Promise<AnalysisResult>): NextResponse {
