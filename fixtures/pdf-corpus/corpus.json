@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "Invented S1-S3 PDF samples for local PDF ingestion development; never for execution.",
+  "cases": [
+    {
+      "id": "s1-closing-date",
+      "contractForm": "trec-20-19-resale-effective-2026-07-01.pdf",
+      "amendmentForm": "trec-39-11-amendment-effective-2026-07-01.pdf",
+      "contractFields": {
+        "1 PARTIES The parties to this contract are": "Alex Example",
+        "Seller and": "Jane Sample",
+        "Texas known as": "123 Demo Street, Austin, TX 78701",
+        "undefined_3": "82,500",
+        "B Sum of all financing described in the attached": "/On",
+        "undefined_4": "330,000",
+        "undefined_5": "412,500",
+        "A The closing of the sale will be on or before": "September 15",
+        "20": "2026",
+        "the Title Company and Buyers lenders Check one box only": "7"
+      },
+      "amendmentFields": {
+        "Street Address and City": "123 Demo Street, Austin, TX 78701",
+        "3 The date in Paragraph 9 of the contract is changed to": "/On",
+        "date 5": "September 25",
+        "20_25": "2026"
+      },
+      "expected": "../scenarios/s1-closing-date/expected.json"
+    },
+    {
+      "id": "s2-price-financing-mismatch",
+      "contractForm": "trec-20-19-resale-effective-2026-07-01.pdf",
+      "amendmentForm": "trec-39-11-amendment-effective-2026-07-01.pdf",
+      "contractFields": {
+        "1 PARTIES The parties to this contract are": "Alex Example",
+        "Seller and": "Jane Sample",
+        "Texas known as": "456 Demo Avenue, Austin, TX 78702",
+        "undefined_3": "82,500",
+        "B Sum of all financing described in the attached": "/On",
+        "undefined_4": "330,000",
+        "undefined_5": "412,500",
+        "A The closing of the sale will be on or before": "September 15",
+        "20": "2026",
+        "the Title Company and Buyers lenders Check one box only": "7"
+      },
+      "amendmentFields": {
+        "Street Address and City": "456 Demo Avenue, Austin, TX 78702",
+        "1 The Sales Price in Paragraph 3 of the contract is": "/On",
+        "undefined": "82,500",
+        "undefined_2": "330,000",
+        "undefined_3": "422,500"
+      },
+      "expected": "../scenarios/s2-price-financing-mismatch/expected.json"
+    },
+    {
+      "id": "s3-option-past-closing",
+      "contractForm": "trec-20-19-resale-effective-2026-07-01.pdf",
+      "amendmentForm": "trec-39-11-amendment-effective-2026-07-01.pdf",
+      "contractFields": {
+        "1 PARTIES The parties to this contract are": "Alex Example",
+        "Seller and": "Jane Sample",
+        "Texas known as": "789 Sample Road, Austin, TX 78703",
+        "undefined_3": "82,500",
+        "B Sum of all financing described in the attached": "/On",
+        "undefined_4": "330,000",
+        "undefined_5": "412,500",
+        "A The closing of the sale will be on or before": "September 14",
+        "20": "2026",
+        "the Title Company and Buyers lenders Check one box only": "7"
+      },
+      "amendmentFields": {
+        "Street Address and City": "789 Sample Road, Austin, TX 78703",
+        "10": "/On",
+        "Text5.1": "Option period is extended to forty-five calendar days after the Effective Date.",
+        "Text4.1": "The Closing Date remains September 14, 2026."
+      },
+      "expected": "../scenarios/s3-option-past-closing/expected.json"
+    }
+  ]
+}

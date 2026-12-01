@@ -57,7 +57,7 @@ def main() -> None:
             for item in items:
                 box = item["bbox"]
                 x, y, w, h = box["x"], box["y"], box["w"], box["h"]
-                pdf_y = height - y - h  # dump boxes use a top-left origin; PDF drawing uses bottom-left
+                pdf_y = y  # dump boxes and PDF drawing both use bottom-left coordinates
                 if item["type"] == "checkbox":
                     commands.append(f"0 0.45 0.8 RG 1.2 w {x+1:.2f} {pdf_y+1:.2f} m {x+w-1:.2f} {pdf_y+h-1:.2f} l S {x+w-1:.2f} {pdf_y+1:.2f} m {x+1:.2f} {pdf_y+h-1:.2f} l S")
                 if item["type"] == "text":

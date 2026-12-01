@@ -26,7 +26,7 @@ def create_packet(source_name: str, output_name: str, fields: dict[str, str]) ->
     writer.append(reader)
     writer.insert_page(cover_page(writer), 0)
     for page in writer.pages[1:]:
-        writer.update_page_form_field_values(page, fields, auto_regenerate=True)
+        writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=True)
     writer.add_metadata({"/Title": f"Synthetic sample: {output_name}", "/Subject": "Invented demo data; not for execution"})
     target = SYNTHETIC_DIR / output_name
     target.parent.mkdir(parents=True, exist_ok=True)

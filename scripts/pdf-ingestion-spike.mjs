@@ -7,16 +7,30 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const examples = [
-  ['contract', 'SYNTHETIC-S3-resale-contract.pdf'],
-  ['amendment', 'SYNTHETIC-S3-amendment.pdf'],
+  ['contract', 'SYNTHETIC-S3-resale-contract.pdf', path.join(root, 'docs/reference/trec/synthetic')],
+  ['amendment', 'SYNTHETIC-S3-amendment.pdf', path.join(root, 'docs/reference/trec/synthetic')],
 ];
+const corpusIndexPath = path.join(root, 'docs/reference/trec/synthetic/corpus/index.json');
+try {
+  const corpusIndex = JSON.parse(await readFile(corpusIndexPath, 'utf8'));
+  for (const scenario of corpusIndex.cases) {
+    for (const document of scenario.documents) {
+      examples.push([`${scenario.id}-${document.id}`, document.file, path.join(root, 'docs/reference/trec/synthetic/corpus', scenario.id)]);
+    }
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 const outputDirectory = path.join(root, 'docs/reference/trec/inventory');
 
 await mkdir(outputDirectory, { recursive: true });
-for (const [kind, filename] of examples) {
-  const filenameOnDisk = path.join(root, 'docs/reference/trec/synthetic', filename);
+for (const [kind, filename, directory] of examples) {
+  const filenameOnDisk = path.join(directory, filename);
   const data = new Uint8Array(await readFile(filenameOnDisk));
-  const loadingTask = getDocument({ data, isEvalSupported: false, useSystemFonts: true });
+  const loadingTask = getDocument({
+    data, isEvalSupported: false, useSystemFonts: true,
+    standardFontDataUrl: path.join(root, 'node_modules/pdfjs-dist/standard_fonts') + path.sep,
+  });
   const pdf = await loadingTask.promise;
   const pages = [];
   const fields = [];
@@ -62,7 +76,8 @@ for (const [kind, filename] of examples) {
   await loadingTask.destroy();
 
   const dump = { source: filename, pageCount: pages.length, pages, fields, warnings: [] };
-  const output = path.join(outputDirectory, `${kind}-pdfjs-dump.json`);
+  const outputName = kind === 'contract' ? 'contract' : kind === 'amendment' ? 'amendment' : kind;
+  const output = path.join(outputDirectory, `${outputName}-pdfjs-dump.json`);
   await writeFile(output, `${JSON.stringify(dump, null, 2)}\n`);
   console.log(`${filename}: ${pages.length} pages, ${fields.length} fields, ${pages.reduce((sum, page) => sum + page.textChars, 0)} text chars`);
   console.log(`  ${output}`);

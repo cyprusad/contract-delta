@@ -2,7 +2,7 @@ import type { BBox } from './types';
 
 type Viewport = { width: number; height: number; transform: number[] };
 
-/** Convert PDF-space corners through PDF.js's viewport, yielding top-left-origin PDF points. */
+/** Convert PDF-space corners through PDF.js's viewport into bottom-left-origin PDF-point boxes. */
 export function pointsToBBox(points: Array<[number, number]>, page: number, viewport: Viewport): BBox {
   const [a, b, c, d, e, f] = viewport.transform;
   const converted = points.map(([x, y]) => {

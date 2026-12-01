@@ -1,0 +1,91 @@
+import { extractTerms, type ExtractTermsOptions } from '../pipeline/extractTerms';
+import type { LlmCall } from '../llm';
+import type { Citation, Cited, DealTerms } from '../types';
+import type { Reading, SourceDocument, SourceRef } from './types';
+import { mapAcroForm } from './mapAcroForm';
+import { reconcileReadings, type ReconciledReading } from './reconcile';
+import { toClauseText } from './toClauseText';
+
+export type PdfContractExtraction = {
+  document: SourceDocument;
+  acroForm: Reading;
+  pageText: Reading;
+  reconciled: ReconciledReading;
+  warnings: string[];
+  model: string;
+};
+
+/** Run the existing text extractor on reconstructed page text, then reconcile with the independent AcroForm path. */
+export async function extractPdfContract(
+  document: SourceDocument,
+  llm: LlmCall,
+  options: ExtractTermsOptions,
+): Promise<PdfContractExtraction> {
+  const pageText = toClauseText(document);
+  if (!pageText.trim()) {
+    const acroForm = mapAcroForm(document);
+    const empty: Reading = { terms: {}, sources: {}, warnings: ['No extractable page text is available for the independent text path.'] };
+    return {
+      document, acroForm, pageText: empty, reconciled: reconcileReadings(acroForm, empty),
+      warnings: [...acroForm.warnings, ...empty.warnings], model: options.model,
+    };
+  }
+
+  // Only page text is sent to the existing text pipeline; raw PDF bytes are never included.
+  const extracted = await extractTerms(pageText, llm, options);
+  const textReading = attachTextSources(document, extracted.terms, extracted.warnings);
+  const acroForm = mapAcroForm(document);
+  const reconciled = reconcileReadings(acroForm, textReading);
+  return {
+    document, acroForm, pageText: textReading, reconciled,
+    warnings: [...extracted.warnings, ...reconciled.warnings],
+    model: extracted.meta.model,
+  };
+}
+
+function attachTextSources(document: SourceDocument, terms: DealTerms, extractionWarnings: string[]): Reading {
+  const sources: Reading['sources'] = {};
+  const warnings = [...extractionWarnings];
+  const clonedTerms: Partial<DealTerms> = {};
+  for (const key of Object.keys(terms) as Array<keyof DealTerms>) {
+    const cited = terms[key] as Cited<unknown>;
+    const refs = cited.citations.flatMap((citation) => {
+      const found = locatePdfTextQuote(document, citation.quote);
+      if (!found) {
+        warnings.push(`Could not locate text citation for ${key} on a PDF page.`);
+        return [];
+      }
+      return [found];
+    });
+    sources[key] = refs;
+    (clonedTerms as Record<string, unknown>)[key] = {
+      ...cited,
+      citations: cited.citations.map((citation, index) => refs[index]
+        ? { ...citation, source: refs[index] }
+        : citation),
+    };
+  }
+  return { terms: clonedTerms, sources, warnings };
+}
+
+export function locatePdfTextQuote(document: SourceDocument, quote: string): SourceRef | null {
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  const target = normalize(quote);
+  if (!target) return null;
+  for (const page of document.pages) {
+    for (const block of page.blocks) {
+      const text = normalize(block.text);
+      if (text.includes(target) || target.includes(text) && text.length > 12) {
+        return { documentId: document.id, page: page.n, method: 'page_text', label: quote, bbox: block.bbox };
+      }
+    }
+    const joined = normalize(page.blocks.map((block) => block.text).join(' '));
+    if (joined.includes(target)) return { documentId: document.id, page: page.n, method: 'page_text', label: quote, bbox: page.blocks[0]?.bbox };
+  }
+  return null;
+}
+
+export function attachPdfTextCitation(document: SourceDocument, citation: Citation): Citation {
+  const source = locatePdfTextQuote(document, citation.quote);
+  return source ? { ...citation, source } : citation;
+}

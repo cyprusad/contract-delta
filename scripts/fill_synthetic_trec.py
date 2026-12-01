@@ -65,6 +65,7 @@ def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
             page,
             field_values,
             auto_regenerate=True,
+            flatten=True,
         )
     writer.add_metadata(
         {

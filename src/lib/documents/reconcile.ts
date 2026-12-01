@@ -74,7 +74,7 @@ function dedupeSources(values: SourceRef[]): SourceRef[] {
 function dedupeCitations<T extends { clause: string; quote: string; source?: SourceRef }>(values: T[]): T[] {
   const seen = new Set<string>();
   return values.filter((value) => {
-    const key = `${value.clause}|${value.quote}|${value.source?.documentId ?? ''}|${value.source?.page ?? ''}`;
+    const key = `${value.clause}|${value.quote}|${value.source?.documentId ?? ''}|${value.source?.page ?? ''}|${value.source?.method ?? ''}|${value.source?.fieldName ?? ''}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;

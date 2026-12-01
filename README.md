@@ -2,7 +2,7 @@
 
 A local prototype for reviewing changes between synthetic Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, runs deterministic checks for date and money relationships, and summarizes potential closing impacts.
 
-This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes one rendered, synthetic TREC packet for S3 as visual evidence; its highlight is mapped from form field rectangles and is not automatic PDF reading. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
+This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes a rendered synthetic TREC packet for S3 as visual evidence; its highlight is hand-mapped. A local PDF.js reader and partial field mappings are being built against the generated S1-S3 corpus. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
 
 ## Run locally
 
@@ -47,6 +47,7 @@ npm test
 npm run build
 npm run eval -- --models deepseek/deepseek-v4-flash,z-ai/glm-5.3-flash,google/gemini-3.1-flash-lite
 npm run eval:cases
+npm run eval:pdf
 ```
 
 The live eval requires `OPENROUTER_API_KEY`; it runs each scenario three times per model by default, writes raw results under `fixtures/eval-runs/`, and updates `docs/eval-results.md`. Set `EVAL_REPEATS=1` for a short diagnostic run or `EVAL_SCENARIOS=s1-closing-date` to focus on one scenario. It also checks explanation grounding, legal-conclusion wording, length, and field references deterministically; it does not use a model judge. `npm run eval:cases` runs the additional E01–E15 extraction and amendment cases once against DeepSeek V4 Flash by default and writes `docs/eval-case-results.md`; E16 is covered by the date unit tests. Calls are billable, so start with one repeat and a single scenario before running the full comparison.
@@ -55,12 +56,12 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a rendered S3 demo packet. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) for versions, sources, and limitations. Appendix B PDF ingestion is in progress: PDF.js now reads page text, AcroForm values, and source geometry locally. Its first verified mapping is being built for the 20-19 resale form; the existing analyzer and UI are not yet fully reconciled to PDF readings. Confirm form versions, terms of use, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. Appendix B PDF ingestion is in progress: PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, reconciliation, source-PDF links, coverage UI, and a no-model S1–S3 regression check are in place. Live runs on these three scenarios use reconstructed PDF page text; cached runs remain available without model calls. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 
 - Synthetic fixtures are few and are not representative of completed transactions.
-- No PDF upload, automatic form-field extraction, or PDF-to-analysis reconciliation. The S3 PDF evidence view is pre-rendered and hand-mapped. No title commitment or survey support.
+- No PDF upload or complete PDF-to-analysis pipeline. Current AcroForm extraction is partial; the S3 visual highlight remains hand-mapped. No title commitment or survey support.
 - Rule and day-counting behavior needs review by a Texas real-estate closing professional.
 - The in-memory rate limit and cache are per server instance; there is no database or audit log.
 - No production deployment has been made. Run and review locally before deciding whether to deploy.

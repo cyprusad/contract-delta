@@ -9,7 +9,8 @@
     "start": "next start",
     "test": "vitest run",
     "eval": "JITI_TSCONFIG_PATHS=true jiti scripts/eval.ts",
-    "eval:cases": "JITI_TSCONFIG_PATHS=true jiti scripts/eval-cases.ts"
+    "eval:cases": "JITI_TSCONFIG_PATHS=true jiti scripts/eval-cases.ts",
+    "eval:pdf": "JITI_TSCONFIG_PATHS=true jiti scripts/eval-pdf-corpus.ts"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

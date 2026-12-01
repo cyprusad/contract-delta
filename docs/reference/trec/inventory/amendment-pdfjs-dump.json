@@ -57,7 +57,7 @@
       "width": 612,
       "height": 792,
       "rotation": 0,
-      "textChars": 2734,
+      "textChars": 2883,
       "status": "parsed",
       "blocks": [
         {
@@ -1768,6 +1768,46 @@
             "y": 679.54,
             "w": 103.01,
             "h": 8.04
+          }
+        },
+        {
+          "text": "789 Sample Road, Austin, TX 78703",
+          "bbox": {
+            "page": 2,
+            "x": 231.852,
+            "y": 691.316,
+            "w": 147.019,
+            "h": 9
+          }
+        },
+        {
+          "text": "4",
+          "bbox": {
+            "page": 2,
+            "x": 37.469,
+            "y": 340.644,
+            "w": 8.46,
+            "h": 10
+          }
+        },
+        {
+          "text": "Option period is extended to forty-five calendar days.",
+          "bbox": {
+            "page": 2,
+            "x": 73.382,
+            "y": 328.826,
+            "w": 211.916,
+            "h": 9
+          }
+        },
+        {
+          "text": "After the Effective Date. Closing remains September 14, 2026.",
+          "bbox": {
+            "page": 2,
+            "x": 73.135,
+            "y": 318.106,
+            "w": 250.12,
+            "h": 9
           }
         }
       ]

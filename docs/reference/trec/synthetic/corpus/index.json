@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "s1-closing-date",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png",
+            "contract-p13.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png",
+            "amendment-p02.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s1-closing-date/expected.json"
+    },
+    {
+      "id": "s2-price-financing-mismatch",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png",
+            "contract-p13.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png",
+            "amendment-p02.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s2-price-financing-mismatch/expected.json"
+    },
+    {
+      "id": "s3-option-past-closing",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png",
+            "contract-p13.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png",
+            "amendment-p02.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s3-option-past-closing/expected.json"
+    }
+  ],
+  "edgeFixtures": {
+    "imageOnly": "edge/image-only.pdf"
+  }
+}

@@ -1,16 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { AnalysisResult } from '@/lib/types';
+import type { AnalysisResult, DealTerms } from '@/lib/types';
 import { ChangesTable } from '@/components/ChangesTable';
 import { ClosingTimeline } from '@/components/ClosingTimeline';
 import { DocumentView } from '@/components/DocumentView';
 import { FindingCards } from '@/components/FindingCards';
 import { FormEvidencePanel, type FormEvidence } from '@/components/FormEvidencePanel';
+import { PdfCoveragePanel } from '@/components/PdfCoveragePanel';
 import { TimelineStepper } from '@/components/TimelineStepper';
 
 type Scenario = { id: string; title: string; description: string };
-type Documents = { contract: string; amendments: string[] };
+type Documents = { contract: string; amendments: string[]; pdfs?: { id: string; label: string; url: string }[] };
+type PdfSummary = { documents: Array<{ id: string; formId: string; formVersion: string | null; pageCount: number; fieldCount: number; pagesWithText: number; pagesNeedingReview: number[]; supportedTerms: string[]; notSpecifiedTerms: string[]; mappedTerms: string[]; formTerms: Partial<DealTerms>; textTerms: Partial<DealTerms>; disagreements: string[]; populatedFieldCount: number; unmappedPopulatedCount: number; unmappedPopulatedFields: Array<{ name: string; value: string | boolean; page: number }>; warnings: string[] }> };
 type AnalysisProgress = { stage: 'extracting' | 'amending' | 'explaining'; completed: number; total: number; message: string };
 
 export default function Home() {
@@ -18,6 +20,7 @@ export default function Home() {
   const [scenarioId, setScenarioId] = useState('');
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [documents, setDocuments] = useState<Documents | null>(null);
+  const [pdfSummary, setPdfSummary] = useState<PdfSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [mode, setMode] = useState<'cached' | 'live'>('cached');
@@ -47,7 +50,7 @@ export default function Home() {
   }, []);
 
   const loadScenario = useCallback(async (selectedId: string, selectedMode: 'cached' | 'live', key = '') => {
-    setLoading(true); setError(''); setResult(null); setDocuments(null); setFormEvidence(null); setFormEvidenceField(null);
+    setLoading(true); setError(''); setResult(null); setDocuments(null); setPdfSummary(null); setFormEvidence(null); setFormEvidenceField(null);
     setProgress(selectedMode === 'live' ? { stage: 'extracting', completed: 0, total: 5, message: 'Connecting to analysis pipeline' } : null);
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -56,12 +59,16 @@ export default function Home() {
       const analysisPromise = fetch('/api/analyze', {
         method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
       }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
-      const documentsPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}`);
+      const documentsPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}${selectedMode === 'live' ? '?source=pdf' : ''}`);
+      const pdfSummaryPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`).then(async (response) => response.ok ? await response.json() as PdfSummary : null).catch(() => null);
       const evidencePromise = fetch(`/evidence/${encodeURIComponent(selectedId)}/evidence.json`).then(async (response) => response.ok ? await response.json() as FormEvidence : null).catch(() => null);
-      const [data, documentsResponse, evidence] = await Promise.all([analysisPromise, documentsPromise, evidencePromise]);
+      const [data, documentsResponse, evidence, pdfReadings] = await Promise.all([analysisPromise, documentsPromise, evidencePromise, pdfSummaryPromise]);
       if (!documentsResponse.ok) throw new Error('Could not load the sample documents.');
       const docs = await documentsResponse.json() as Documents;
-      setDocuments(docs); setResult(data); setFormEvidence(evidence); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
+      if (evidence) {
+        for (const document of evidence.documents) document.pdfUrl = `/api/scenarios/${encodeURIComponent(selectedId)}/pdf/${encodeURIComponent(document.id)}`;
+      }
+      setDocuments(docs); setPdfSummary(pdfReadings); setResult(data); setFormEvidence(evidence); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
     } catch (reason) {
       setError(messageOf(reason));
     } finally {
@@ -140,7 +147,7 @@ export default function Home() {
         </aside>
 
         <section className="min-w-0"><div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-lg font-semibold">{tab === 'changes' ? 'Changes' : 'Document view'}</h2><p className="text-xs text-slate-500">{tab === 'changes' ? `${comparison.items.length} changed terms in this comparison` : 'Clauses highlighted when cited by a change'}</p></div><div className="flex rounded-lg bg-slate-100 p-1"><button onClick={() => setTab('changes')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'changes' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Changes</button><button onClick={() => setTab('documents')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === 'documents' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>Documents</button></div></div>
-          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} onViewSource={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /> : <DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} selectedField={selectedField} onSelectField={(field) => { setSelectedField(field); setTab('changes'); }} />}
+          {tab === 'changes' ? <ChangesTable items={comparison.items} selectedField={selectedField} onSelect={setSelectedField} onViewSource={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /> : <><PdfCoveragePanel summary={pdfSummary} links={documents.pdfs} result={result} /><DocumentView contract={documents.contract} amendments={documents.amendments} result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} selectedField={selectedField} onSelectField={(field) => { setSelectedField(field); setTab('changes'); }} /></>}
         </section>
 
         <aside><h2 className="mb-3 text-lg font-semibold">What this means</h2><FindingCards findings={visibleFindings} diffs={comparison.items} milestones={result.timeline[versionIndex]?.events ?? []} selectedField={selectedField} onSelect={(field) => { setSelectedField(field); setTab('documents'); }} hasFormEvidence={(field) => Boolean(formEvidence?.evidence.some((item) => item.fieldPath === field))} onViewForm={setFormEvidenceField} /></aside>

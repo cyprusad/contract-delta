@@ -8,6 +8,9 @@ import { createOpenRouterLlm } from '@/lib/llm';
 import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '@/lib/modelPolicy';
 import { runPipeline, type PipelineProgress } from '@/lib/pipeline/run';
 import { PROMPT_VERSION } from '@/lib/prompts';
+import { loadPdfScenario } from '@/lib/documents/loadPdfScenario';
+import { attachPdfTextCitation } from '@/lib/documents/extractReading';
+import type { SourceDocument } from '@/lib/documents/types';
 
 export const maxDuration = 60;
 
@@ -54,7 +57,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   try {
-    const scenario = await readScenario(scenarioId);
+    const pdfScenario = await loadPdfScenario(scenarioId);
+    const scenario = pdfScenario
+      ? { contract: pdfScenario.text[0] ?? '', amendments: pdfScenario.text.slice(1) }
+      : await readScenario(scenarioId);
     if (!scenario) return NextResponse.json({ error: 'Scenario not found.' }, { status: 404 });
     const llm = createOpenRouterLlm({
       apiKey,
@@ -72,6 +78,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           modelExplain,
           onProgress,
         });
+        if (pdfScenario) attachPdfSources(result, pdfScenario.documents);
         analysisCache.set(`${scenarioId}.${modelTag(modelExtract, modelExplain)}`, result);
         return result;
       });
@@ -84,12 +91,33 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       modelExtract,
       modelExplain,
     });
+    if (pdfScenario) attachPdfSources(result, pdfScenario.documents);
     analysisCache.set(`${scenarioId}.${modelTag(modelExtract, modelExplain)}`, result);
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Analysis failed unexpectedly.';
     return NextResponse.json({ error: message }, { status: 500 });
   }
+}
+
+function attachPdfSources(result: AnalysisResult, documents: SourceDocument[]): void {
+  const attach = (citation: AnalysisResult['findings'][number]['citations'][number]) => {
+    if (citation.source) return citation;
+    for (const document of documents) {
+      const sourced = attachPdfTextCitation(document, citation);
+      if (sourced.source) return sourced;
+    }
+    return citation;
+  };
+  result.versions = result.versions.map((version) => ({
+    ...version,
+    terms: Object.fromEntries(Object.entries(version.terms).map(([key, term]) => [
+      key, { ...term, citations: term.citations.map(attach) },
+    ])) as typeof version.terms,
+  }));
+  result.diffs = result.diffs.map((diff) => ({ ...diff, items: diff.items.map((item) => ({ ...item, citations: item.citations.map(attach) })) }));
+  result.findings = result.findings.map((finding) => ({ ...finding, citations: finding.citations.map(attach) }));
+  result.unmapped = result.unmapped.map((item) => ({ ...item, citation: attach(item.citation) }));
 }
 
 function createProgressResponse(run: (onProgress: (progress: PipelineProgress) => void) => Promise<AnalysisResult>): NextResponse {
