@@ -28,7 +28,7 @@ export type PdfSummaryData = { documents: PdfSummaryDocument[] };
 
 type EvidencePoint = {
   id: string;
-  fieldPath: keyof DealTerms;
+  fieldPath: keyof DealTerms | 'finding';
   fieldLabel: string;
   documentId: string;
   documentLabel: string;
@@ -55,16 +55,16 @@ export function PdfDiffOverlay({
 }) {
   const [activeDocumentId, setActiveDocumentId] = useState('');
   const [activePage, setActivePage] = useState(1);
-  const points = useMemo(() => collectEvidence(summary, diffs), [summary, diffs]);
-  const documents = summary.documents
-    .filter((document) => points.some((point) => point.documentId === document.id))
-    .sort((left, right) => Number(left.id === 'contract') - Number(right.id === 'contract'));
+  const points = useMemo(() => collectEvidence(summary, diffs, findings), [summary, diffs, findings]);
+  const documents = [...summary.documents].sort((left, right) => packetDocumentOrder(left.id) - packetDocumentOrder(right.id));
+  const packetPages = documents.flatMap((document) => document.pages.map((item) => ({ document, page: item })));
   const activeDocument = documents.find((document) => document.id === activeDocumentId) ?? documents[0];
   const page = activeDocument?.pages.find((item) => item.n === activePage)
     ?? activeDocument?.pages.find((item) => points.some((point) => point.documentId === activeDocument.id && point.page === item.n))
     ?? activeDocument?.pages[0];
   const pagePoints = points.filter((point) => point.documentId === activeDocument?.id && point.page === page?.n);
-  const relatedFindings = findings.filter((finding) => finding.relatedFields.includes(diff.fieldPath));
+  const relatedFindings = findings.filter((finding) => finding.relatedFields.includes(diff.fieldPath)
+    || finding.citations.some((citation) => citation.source?.documentId === activeDocument?.id && citation.source.page === page?.n));
   const before = formatValue(diff.fieldPath, diff.before);
   const after = formatValue(diff.fieldPath, diff.after);
 
@@ -82,15 +82,20 @@ export function PdfDiffOverlay({
   }, [onClose]);
 
   if (!activeDocument || !page) return null;
-  const pageNumbers = activeDocument.pages.map((item) => item.n);
-  const currentPageIndex = pageNumbers.indexOf(page.n);
+  const currentPacketIndex = packetPages.findIndex((item) => item.document.id === activeDocument.id && item.page.n === page.n);
+  const goToPacketPage = (index: number) => {
+    const target = packetPages[index];
+    if (!target) return;
+    setActiveDocumentId(target.document.id);
+    setActivePage(target.page.n);
+  };
 
   return <div className="fixed inset-0 z-50 flex items-stretch justify-end bg-slate-950/55" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section role="dialog" aria-modal="true" aria-labelledby="pdf-diff-title" className="flex h-full w-full max-w-[1180px] flex-col overflow-hidden bg-slate-50 shadow-2xl">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">PDF change review</p>
-          <h2 id="pdf-diff-title" className="mt-1 text-xl font-semibold text-slate-900">{termLabel(diff.fieldPath)}</h2>
+          <h2 id="pdf-diff-title" className="mt-1 text-xl font-semibold text-slate-900">All PDF evidence · {diffs.length} changes · {findings.length} findings</h2>
           <p className="mt-1 break-words text-sm"><span className="font-medium text-rose-800">Before: {before}</span><span className="px-2 text-slate-400" aria-hidden="true">→</span><span className="font-medium text-emerald-800">After: {after}</span></p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close PDF change review" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-emerald-700">Close <span aria-hidden="true">×</span></button>
@@ -99,15 +104,11 @@ export function PdfDiffOverlay({
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Source document">
-              {documents.map((document) => <button key={document.id} type="button" role="tab" aria-selected={document.id === activeDocument.id} onClick={() => { setActiveDocumentId(document.id); setActivePage(points.find((point) => point.documentId === document.id)?.page ?? 1); }} className={`rounded-lg px-3 py-2 text-xs font-semibold ${document.id === activeDocument.id ? 'bg-slate-900 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}>
-                {document.id === 'contract' ? 'Contract · before' : 'Amendment 1 · after'} <span className="opacity-75">TREC {document.formId}{document.formVersion ? ` · ${document.formVersion}` : ''}</span><span className="ml-1 opacity-75">{document.pagesWithText}/{document.pageCount} pages</span>
-              </button>)}
-            </div>
+            <div className="min-w-0 text-xs font-semibold text-slate-700"><span>{documentLabel(activeDocument.id)}{activeDocument.id === 'contract' ? ' · before' : ' · after'}</span><span className="ml-2 text-slate-500">TREC {activeDocument.formId}{activeDocument.formVersion ? ` · ${activeDocument.formVersion}` : ''}</span></div>
             <div className="flex items-center gap-2 text-xs text-slate-600">
-              <button type="button" disabled={currentPageIndex <= 0} onClick={() => setActivePage(pageNumbers[currentPageIndex - 1] ?? page.n)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Previous page</button>
-              <span className="min-w-20 text-center">Page {page.n} of {activeDocument.pageCount}</span>
-              <button type="button" disabled={currentPageIndex < 0 || currentPageIndex >= pageNumbers.length - 1} onClick={() => setActivePage(pageNumbers[currentPageIndex + 1] ?? page.n)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Next page</button>
+              <button type="button" disabled={currentPacketIndex <= 0} onClick={() => goToPacketPage(currentPacketIndex - 1)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Previous page</button>
+              <span className="min-w-40 text-center">Page {page.n} of {activeDocument.pageCount} · packet {currentPacketIndex + 1}/{packetPages.length}</span>
+              <button type="button" disabled={currentPacketIndex < 0 || currentPacketIndex >= packetPages.length - 1} onClick={() => goToPacketPage(currentPacketIndex + 1)} className="rounded-md border border-slate-300 px-3 py-2 font-semibold disabled:opacity-40">Next page</button>
             </div>
           </div>
 
@@ -141,7 +142,7 @@ export function PdfDiffOverlay({
   </div>;
 }
 
-function collectEvidence(summary: PdfSummaryData, diffs: TermDiff[]): EvidencePoint[] {
+function collectEvidence(summary: PdfSummaryData, diffs: TermDiff[], findings: Finding[]): EvidencePoint[] {
   const result: EvidencePoint[] = [];
   for (const diff of diffs) {
     for (const document of summary.documents) {
@@ -159,6 +160,28 @@ function collectEvidence(summary: PdfSummaryData, diffs: TermDiff[]): EvidencePo
     }
   }
 
+  for (const finding of findings) {
+    const fieldPath = finding.relatedFields[0] ?? 'finding';
+    for (const citation of finding.citations) {
+      const source = citation.source;
+      if (!source?.bbox) continue;
+      const document = summary.documents.find((item) => item.id === source.documentId);
+      if (!document) continue;
+      const side = document.id === 'contract' ? 'before' : 'after';
+      result.push(toPoint(
+        fieldPath,
+        finding.relatedFields.length ? `${termLabel(fieldPath as keyof DealTerms)} · ${finding.title}` : finding.title,
+        document.id,
+        `${documentLabel(document.id)} · TREC ${document.formId}`,
+        side,
+        source,
+        citation,
+        undefined,
+        result.length,
+      ));
+    }
+  }
+
   const unique = new Map<string, EvidencePoint>();
   for (const point of result) {
     const box = point.bbox;
@@ -168,8 +191,20 @@ function collectEvidence(summary: PdfSummaryData, diffs: TermDiff[]): EvidencePo
   return [...unique.values()];
 }
 
+function documentLabel(documentId: string): string {
+  if (documentId === 'contract') return 'Contract';
+  const amendment = /^amendment-(\d+)$/.exec(documentId);
+  return amendment ? `Amendment ${amendment[1]}` : documentId;
+}
+
+function packetDocumentOrder(documentId: string): number {
+  if (documentId === 'contract') return 0;
+  const amendment = /^amendment-(\d+)$/.exec(documentId);
+  return amendment ? Number(amendment[1]) : Number.MAX_SAFE_INTEGER;
+}
+
 function toPoint(
-  fieldPath: keyof DealTerms,
+  fieldPath: keyof DealTerms | 'finding',
   fieldLabel: string,
   documentId: string,
   documentLabel: string,

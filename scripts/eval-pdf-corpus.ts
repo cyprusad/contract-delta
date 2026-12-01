@@ -55,13 +55,11 @@ for (const scenario of index.cases) {
   }
 
   const contract = parsed.get('contract');
-  const amendment = parsed.get('amendment-1');
-  if (!contract || !amendment) {
-    failures.push(`${scenario.id}: missing contract or amendment PDF`);
+  if (!contract) {
+    failures.push(`${scenario.id}: missing contract PDF`);
     continue;
   }
   const contractForm = acroformParsed.get('contract')!;
-  const amendmentForm = acroformParsed.get('amendment-1')!;
   const baseReading = mapAcroForm(contractForm);
   const baseTextReading = mapPageText(contract);
   for (const [fieldPath, expectedValue] of Object.entries(expected.base) as Array<[keyof DealTerms, unknown]>) {
@@ -72,17 +70,28 @@ for (const scenario of index.cases) {
     const fromText = baseTextReading.terms[fieldPath]?.value;
     check(fromText !== undefined && equal(fromText, expectedValue), `TEXT ${scenario.id}: base ${fieldPath} matches expected value from page text`, failures);
   }
-  const amendmentReading = mapAcroForm(amendmentForm);
-  const amendmentTextReading = mapPageText(amendment);
-  for (const change of expected.amendments[0]?.changes ?? []) {
-    const actual = amendmentReading.terms[change.fieldPath]?.value;
-    if (actual === undefined) { notCovered += 1; uncovered.push(`${scenario.id}: amendment ${change.fieldPath}`); }
-    else check(equal(actual, change.after), `P01 ${scenario.id}: amendment ${change.fieldPath} matches expected value`, failures);
-    const fromText = amendmentTextReading.terms[change.fieldPath]?.value;
-    check(fromText !== undefined && equal(fromText, change.after), `TEXT ${scenario.id}: amendment ${change.fieldPath} matches expected value from page text`, failures);
+  const amendmentReadings: Array<{ form: Awaited<ReturnType<typeof readPdf>>; flat: Awaited<ReturnType<typeof readPdf>>; formReading: ReturnType<typeof mapAcroForm>; textReading: ReturnType<typeof mapPageText> }> = [];
+  for (const [amendmentIndex, amendmentExpected] of expected.amendments.entries()) {
+    const id = `amendment-${amendmentIndex + 1}`;
+    const flat = parsed.get(id);
+    const form = acroformParsed.get(id);
+    if (!flat || !form) {
+      failures.push(`${scenario.id}: missing ${id} PDF`);
+      continue;
+    }
+    const formReading = mapAcroForm(form);
+    const textReading = mapPageText(flat);
+    amendmentReadings.push({ form, flat, formReading, textReading });
+    for (const change of amendmentExpected.changes) {
+      const actual = formReading.terms[change.fieldPath]?.value;
+      if (actual === undefined) { notCovered += 1; uncovered.push(`${scenario.id}: ${id} ${change.fieldPath}`); }
+      else check(equal(actual, change.after), `P01 ${scenario.id}: ${id} ${change.fieldPath} matches expected value`, failures);
+      const fromText = textReading.terms[change.fieldPath]?.value;
+      check(fromText !== undefined && equal(fromText, change.after), `TEXT ${scenario.id}: ${id} ${change.fieldPath} matches expected value from page text`, failures);
+    }
   }
   const baseRefs = Object.values(baseReading.sources).flat();
-  const amendmentRefs = Object.values(amendmentReading.sources).flat();
+  const amendmentRefs = amendmentReadings.flatMap(({ formReading }) => Object.values(formReading.sources).flat());
   check(baseRefs.some((source) => source.bbox && source.page > 0), `${scenario.id}: mapped terms have page citation geometry (${baseRefs.length} refs; ${Object.keys(baseReading.terms).join(', ')})`, failures);
   if (amendmentRefs.length) check(amendmentRefs.some((source) => source.bbox && source.page > 0), `${scenario.id}: mapped amendments have page citation geometry`, failures);
 
@@ -98,7 +107,11 @@ for (const scenario of index.cases) {
     const field = contract.fields.find((candidate) => candidate.name === ref.fieldName && candidate.bbox.page === ref.page);
     check(Boolean(page && box && box.x >= 0 && box.y >= 0 && box.x + box.w <= page.width + 0.01 && box.y + box.h <= page.height + 0.01 && (!field || boxesOverlap(box, field.bbox))), `P09 ${scenario.id}: ${ref.fieldName} citation box is on-page and matches its widget`, failures);
   }
-  for (const [source, references] of [[contract, Object.values(baseTextReading.sources).flat()], [amendment, Object.values(amendmentTextReading.sources).flat()]] as const) {
+  const pageTextReadings = [
+    [contract, Object.values(baseTextReading.sources).flat()] as const,
+    ...amendmentReadings.map(({ flat, textReading }) => [flat, Object.values(textReading.sources).flat()] as const),
+  ];
+  for (const [source, references] of pageTextReadings) {
     for (const ref of references) {
       const page = source.pages.find((candidate) => candidate.n === ref.page);
       const box = ref.bbox;

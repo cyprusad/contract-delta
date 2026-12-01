@@ -10,7 +10,7 @@ export async function GET(
   context: { params: Promise<{ scenarioId: string; docId: string }> },
 ): Promise<Response> {
   const { scenarioId, docId } = await context.params;
-  if (!SAFE_ID.test(scenarioId) || !['contract', 'amendment-1'].includes(docId)) {
+  if (!SAFE_ID.test(scenarioId) || !(docId === 'contract' || /^amendment-\d+$/.test(docId))) {
     return NextResponse.json({ error: 'PDF not found.' }, { status: 404 });
   }
   try {

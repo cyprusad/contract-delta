@@ -9,7 +9,7 @@ import { APPROVED_MODELS_MESSAGE, isApprovedModel } from '@/lib/modelPolicy';
 import { runPipeline, type PipelineProgress } from '@/lib/pipeline/run';
 import { PROMPT_VERSION } from '@/lib/prompts';
 import { loadPdfScenario } from '@/lib/documents/loadPdfScenario';
-import { attachPdfTextCitation, locatePdfTextQuote } from '@/lib/documents/extractReading';
+import { attachPdfTextCitation, locatePdfTextQuote, refineAcroFormValueBoxes } from '@/lib/documents/extractReading';
 import { mapAcroForm, mappedAcroFormFieldNames } from '@/lib/documents/mapAcroForm';
 import { mapPageText } from '@/lib/documents/mapPageText';
 import { reconcileReadings } from '@/lib/documents/reconcile';
@@ -140,7 +140,7 @@ function attachPdfSources(result: AnalysisResult, documents: SourceDocument[]): 
 function applyPdfReadingsToCached(result: AnalysisResult, scenario: NonNullable<Awaited<ReturnType<typeof loadPdfScenario>>>): AnalysisResult {
   const documents = scenario.documents.map((text, index) => {
     const form = scenario.formDocuments[index];
-    const formReading = mapAcroForm(form);
+    const formReading = refineAcroFormValueBoxes(mapAcroForm(form), text);
     const textReading = mapPageText(text);
     return {
       id: scenario.documentIds[index], text, form,

@@ -18,7 +18,6 @@ export function ChangesTable({
           <ValueCard label="After" value={formatValue(item.fieldPath, item.after)} kind="after" />
         </div>
         <SourceCitations item={item} />
-        <button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="mt-4 w-full rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-700">Open annotated PDF</button>
       </article>)}
     </div>
     <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white md:block">
@@ -29,8 +28,13 @@ export function ChangesTable({
         <td className="p-4 text-rose-800"><span aria-label="Removed or previous value">− </span><s>{formatValue(item.fieldPath, item.before)}</s></td>
         <td className="p-4 font-medium text-emerald-800"><span aria-label="Added or new value">+ </span>{formatValue(item.fieldPath, item.after)}</td>
         <td className="p-4"><SourceCitations item={item} /></td>
-      </tr><tr className="border-t border-slate-100"><td colSpan={4} className="px-4 pb-3"><button type="button" onClick={() => { onSelect(item.fieldPath); onOpenPdf(item.fieldPath); }} className="w-full rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-700">Open annotated PDF</button></td></tr></Fragment>)}</tbody>
+      </tr></Fragment>)}</tbody>
     </table>
+    </div>
+    <div className="mt-5 flex justify-center">
+      <button type="button" onClick={() => { const field = (selectedField && items.some((item) => item.fieldPath === selectedField) ? selectedField : items[0].fieldPath) as keyof import('@/lib/types').DealTerms; onSelect(field); onOpenPdf(field); }} className="flex w-full max-w-md flex-col items-center justify-center rounded-xl border border-slate-300 bg-slate-200 px-5 py-3.5 text-center text-sm font-semibold text-slate-900 shadow-sm hover:border-slate-400 hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-blue-700">
+        <span>Open annotated PDF</span><span className="mt-0.5 text-xs font-normal text-slate-600">All changes and findings in one review</span>
+      </button>
     </div>
   </>;
 }

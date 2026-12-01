@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Invented S1-S3 PDF samples for local PDF ingestion development; never for execution.",
+  "description": "Invented S1-S7 PDF samples for local PDF ingestion development; never for execution.",
   "cases": [
     {
       "id": "s1-closing-date",
@@ -359,6 +359,82 @@
       "signers": [
         "Jane Sample",
         "Alex Example"
+      ]
+    },
+    {
+      "id": "s4-cosmetic-change",
+      "baseCase": "s1-closing-date",
+      "propertyAddress": "321 Example Court, Austin, TX 78704",
+      "expected": "../scenarios/s4-cosmetic-change/expected.json",
+      "amendments": [
+        {
+          "fields": {
+            "10": "/On",
+            "Text5.1": "The buyer's name is corrected from Jane Sample to Jane Sampl.",
+            "Text4.1": "All other terms remain unchanged."
+          },
+          "contextFields": { "DATE OF FINAL ACCEPTANCE": "10", "20_4": "August" }
+        }
+      ]
+    },
+    {
+      "id": "s5-unmapped-provision",
+      "baseCase": "s1-closing-date",
+      "propertyAddress": "654 Example Trail, Austin, TX 78705",
+      "expected": "../scenarios/s5-unmapped-provision/expected.json",
+      "amendments": [
+        {
+          "fields": {
+            "10": "/On",
+            "Text5.1": "The parties agree to share maintenance of the private driveway",
+            "Text4.1": "serving the property equally. All other terms remain unchanged."
+          },
+          "contextFields": { "DATE OF FINAL ACCEPTANCE": "10", "20_4": "August" }
+        }
+      ]
+    },
+    {
+      "id": "s6-reversing-amendments",
+      "baseCase": "s1-closing-date",
+      "propertyAddress": "987 Example Park, Austin, TX 78706",
+      "expected": "../scenarios/s6-reversing-amendments/expected.json",
+      "amendments": [
+        {
+          "fields": {
+            "3 The date in Paragraph 9 of the contract is changed to": "/On",
+            "date 5": "September 25",
+            "20_25": "26"
+          },
+          "contextFields": { "DATE OF FINAL ACCEPTANCE": "10", "20_4": "August" }
+        },
+        {
+          "fields": {
+            "3 The date in Paragraph 9 of the contract is changed to": "/On",
+            "date 5": "September 20",
+            "20_25": "26"
+          },
+          "contextFields": { "DATE OF FINAL ACCEPTANCE": "15", "20_4": "August" }
+        }
+      ]
+    },
+    {
+      "id": "s7-claimed-before-conflict",
+      "baseCase": "s1-closing-date",
+      "propertyAddress": "147 Example Ridge, Austin, TX 78707",
+      "expected": "../scenarios/s7-claimed-before-conflict/expected.json",
+      "amendments": [
+        {
+          "fields": {
+            "1 The Sales Price in Paragraph 3 of the contract is": "/On",
+            "undefined": "82,500",
+            "undefined_2": "330,000",
+            "undefined_3": "420,000",
+            "10": "/On",
+            "Text5.1": "The Sales Price is changed from $400,000.00 to",
+            "Text4.1": "$420,000.00. The cash portion and financed portion are unchanged."
+          },
+          "contextFields": { "DATE OF FINAL ACCEPTANCE": "10", "20_4": "August" }
+        }
       ]
     }
   ]

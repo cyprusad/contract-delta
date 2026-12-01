@@ -99,6 +99,146 @@
         }
       ],
       "expected": "fixtures/scenarios/s3-option-past-closing/expected.json"
+    },
+    {
+      "id": "s4-cosmetic-change",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s4-cosmetic-change/expected.json"
+    },
+    {
+      "id": "s5-unmapped-provision",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s5-unmapped-provision/expected.json"
+    },
+    {
+      "id": "s6-reversing-amendments",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png"
+          ]
+        },
+        {
+          "id": "amendment-2",
+          "file": "amendment-2.pdf",
+          "acroformFile": "amendment-2-acroform.pdf",
+          "pages": [
+            "amendment-2-p01.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s6-reversing-amendments/expected.json"
+    },
+    {
+      "id": "s7-claimed-before-conflict",
+      "documents": [
+        {
+          "id": "contract",
+          "file": "contract.pdf",
+          "acroformFile": "contract-acroform.pdf",
+          "pages": [
+            "contract-p01.png",
+            "contract-p02.png",
+            "contract-p03.png",
+            "contract-p04.png",
+            "contract-p05.png",
+            "contract-p06.png",
+            "contract-p07.png",
+            "contract-p08.png",
+            "contract-p09.png",
+            "contract-p10.png",
+            "contract-p11.png",
+            "contract-p12.png"
+          ]
+        },
+        {
+          "id": "amendment-1",
+          "file": "amendment.pdf",
+          "acroformFile": "amendment-acroform.pdf",
+          "pages": [
+            "amendment-p01.png"
+          ]
+        }
+      ],
+      "expected": "fixtures/scenarios/s7-claimed-before-conflict/expected.json"
     }
   ],
   "edgeFixtures": {

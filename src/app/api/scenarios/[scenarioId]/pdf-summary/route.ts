@@ -5,6 +5,7 @@ import { mapAcroForm, mappedAcroFormFieldNames } from '@/lib/documents/mapAcroFo
 import { mapPageText } from '@/lib/documents/mapPageText';
 import { reconcileReadings } from '@/lib/documents/reconcile';
 import { readPdf } from '@/lib/documents/readPdf';
+import { refineAcroFormValueBoxes } from '@/lib/documents/extractReading';
 
 const SAFE_ID = /^[a-z0-9-]+$/;
 
@@ -30,7 +31,7 @@ export async function GET(
       const formFile = entry.acroformFile ?? entry.file;
       const formSource = await readPdf(new Uint8Array(await readFile(path.join(directory, formFile))), formFile);
       formSource.id = entry.id;
-      const formReading = mapAcroForm(formSource);
+      const formReading = refineAcroFormValueBoxes(mapAcroForm(formSource), textSource);
       const textReading = mapPageText(textSource);
       const reading = reconcileReadings(formReading, textReading);
       const mappedFields = new Set(mappedAcroFormFieldNames(formSource));

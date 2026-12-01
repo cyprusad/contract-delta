@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generate flattened S1-S3 PDF fixtures from one JSON spec. No network/API calls."""
+"""Generate flattened S1-S7 PDF fixtures from one JSON spec. No network/API calls."""
 
 import json
 import re
 import shutil
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -105,37 +106,49 @@ def make_image_only_pdf(output: Path) -> None:
 
 def main() -> None:
     spec = json.loads(SPEC.read_text())
+    cases_by_id = {case["id"]: case for case in spec["cases"]}
     index = {"version": spec["version"], "cases": []}
-    for case in spec["cases"]:
+    for raw_case in spec["cases"]:
+        case = resolve_case(raw_case, cases_by_id)
         directory = OUTPUT / case["id"]
         contract = directory / "contract.pdf"
-        amendment = directory / "amendment.pdf"
         contract_acroform = directory / "contract-acroform.pdf"
-        amendment_acroform = directory / "amendment-acroform.pdf"
         for stale_image in directory.glob("*-p??.png"):
             stale_image.unlink()
-        for prefix in ("contract", "amendment"):
-            for stale_image in (PUBLIC_IMAGES / case["id"]).glob(f"{prefix}-p??.png"):
-                stale_image.unlink()
+        for stale_image in (PUBLIC_IMAGES / case["id"]).glob("*-p??.png"):
+            stale_image.unlink()
         contract_fields = {**case["contractContextFields"], **case["contractFields"]}
-        amendment_fields = amendment_values_with_na(
-            case["amendmentForm"],
-            {**case["amendmentContextFields"], **case["amendmentFields"]},
-        )
         signers = case.get("signers", ["Jane Sample", "Alex Example"])
         make_filled_pdf(case["contractForm"], contract_acroform, contract_fields, case["id"], signers)
-        make_filled_pdf(case["amendmentForm"], amendment_acroform, amendment_fields, case["id"], signers, amendment=True)
         flatten_pdf(contract_acroform, contract, contract_fields)
-        flatten_pdf(amendment_acroform, amendment, amendment_fields)
         contract_pages = render(contract, PUBLIC_IMAGES / case["id"] / "contract")
-        amendment_pages = render(amendment, PUBLIC_IMAGES / case["id"] / "amendment")
         expected_path = (SPEC.parent / case["expected"]).resolve().relative_to(ROOT)
+        documents = [{"id": "contract", "file": "contract.pdf", "acroformFile": "contract-acroform.pdf", "pages": contract_pages}]
+        amendments = case.get("amendments") or [{
+            "fields": case.get("amendmentFields", {}),
+            "contextFields": case.get("amendmentContextFields", {}),
+        }]
+        for amendment_index, amendment_spec in enumerate(amendments, 1):
+            prefix = "amendment" if amendment_index == 1 else f"amendment-{amendment_index}"
+            amendment = directory / f"{prefix}.pdf"
+            amendment_acroform = directory / f"{prefix}-acroform.pdf"
+            amendment_fields = amendment_values_with_na(
+                case["amendmentForm"],
+                {**amendment_spec.get("contextFields", {}), **amendment_spec.get("fields", {})},
+            )
+            amendment_fields["Street Address and City"] = case["contractFields"]["Texas known as"]
+            make_filled_pdf(case["amendmentForm"], amendment_acroform, amendment_fields, case["id"], signers, amendment=True)
+            flatten_pdf(amendment_acroform, amendment, amendment_fields)
+            amendment_pages = render(amendment, PUBLIC_IMAGES / case["id"] / prefix)
+            documents.append({
+                "id": f"amendment-{amendment_index}",
+                "file": amendment.name,
+                "acroformFile": amendment_acroform.name,
+                "pages": amendment_pages,
+            })
         index["cases"].append({
             "id": case["id"],
-            "documents": [
-                {"id": "contract", "file": "contract.pdf", "acroformFile": "contract-acroform.pdf", "pages": contract_pages},
-                {"id": "amendment-1", "file": "amendment.pdf", "acroformFile": "amendment-acroform.pdf", "pages": amendment_pages},
-            ],
+            "documents": documents,
             "expected": expected_path.as_posix(),
         })
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -143,7 +156,25 @@ def main() -> None:
     make_image_only_pdf(edge_fixture)
     index["edgeFixtures"] = {"imageOnly": "edge/image-only.pdf"}
     (OUTPUT / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-    print(f"Generated {len(index['cases'])} flattened PDF pairs and 144-DPI page images under {PUBLIC_IMAGES.relative_to(ROOT)}")
+    print(f"Generated {len(index['cases'])} PDF packets and 144-DPI page images under {PUBLIC_IMAGES.relative_to(ROOT)}")
+
+
+def resolve_case(raw_case: dict, cases_by_id: dict[str, dict]) -> dict:
+    """Allow later scenarios to reuse the fully populated, consistent contract data."""
+    case = deepcopy(cases_by_id[raw_case["baseCase"]]) if raw_case.get("baseCase") else {}
+    case.update({key: deepcopy(value) for key, value in raw_case.items() if key != "baseCase"})
+    old_address = cases_by_id[raw_case["baseCase"]]["contractFields"]["Texas known as"] if raw_case.get("baseCase") else None
+    new_address = case.get("propertyAddress")
+    if old_address and new_address:
+        def replace_address(value):
+            if isinstance(value, str): return value.replace(old_address, new_address)
+            if isinstance(value, dict): return {key: replace_address(item) for key, item in value.items()}
+            if isinstance(value, list): return [replace_address(item) for item in value]
+            return value
+        case = replace_address(case)
+    case.pop("propertyAddress", None)
+    case.pop("baseCase", None)
+    return case
 
 
 if __name__ == "__main__":

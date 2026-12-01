@@ -21,10 +21,45 @@ export function reconcilePdfTerms(
   textDocument: SourceDocument,
   textTerms: Partial<DealTerms>,
 ): { terms: Partial<DealTerms>; reading: ReconciledReading } {
-  const formReading = mapAcroForm(formDocument);
+  const formReading = refineAcroFormValueBoxes(mapAcroForm(formDocument), textDocument);
   const pageReading = attachTextSources(textDocument, textTerms, []);
   const reading = reconcileReadings(formReading, pageReading);
   return { terms: { ...textTerms, ...reading.terms }, reading };
+}
+
+/** Keep AcroForm values authoritative while tightening their boxes to the visible value text. */
+export function refineAcroFormValueBoxes(reading: Reading, textDocument: SourceDocument): Reading {
+  const terms: Partial<DealTerms> = {};
+  const sources: Reading['sources'] = {};
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  for (const key of Object.keys(reading.terms) as Array<keyof DealTerms>) {
+    const term = reading.terms[key] as Cited<unknown> | undefined;
+    if (!term) continue;
+    const citations = term.citations.map((citation) => {
+      const source = citation.source;
+      if ((key !== 'earnestMoneyCents' && key !== 'optionFeeCents') || !source || source.method !== 'acroform' || !source.bbox) return citation;
+      const target = normalize(citation.quote);
+      const page = textDocument.pages.find((item) => item.n === source.page);
+      if (!target || !page) return citation;
+      const candidates = page.blocks.filter((block) => {
+        const text = normalize(block.text);
+        return text === target;
+      });
+      if (!candidates.length) return citation;
+      const center = { x: source.bbox.x + source.bbox.w / 2, y: source.bbox.y + source.bbox.h / 2 };
+      candidates.sort((left, right) => {
+        const distance = (block: typeof left) => Math.hypot(
+          block.bbox.x + block.bbox.w / 2 - center.x,
+          block.bbox.y + block.bbox.h / 2 - center.y,
+        );
+        return distance(left) - distance(right);
+      });
+      return { ...citation, source: { ...source, bbox: candidates[0].bbox } };
+    });
+    (terms as Record<string, unknown>)[key] = { ...term, citations };
+    sources[key] = citations.flatMap((citation) => citation.source ? [citation.source] : []);
+  }
+  return { ...reading, terms, sources };
 }
 
 /** Run the existing text extractor on reconstructed page text, then reconcile with the independent AcroForm path. */
