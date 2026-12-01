@@ -2,7 +2,9 @@ const MONEY_PATTERN = /^\s*\$?\s*((?:\d{1,3}(?:,\d{3})+|\d+))(?:\.(\d{1,2}))?\s*
 
 /** Convert a written dollar amount to integer cents. This deliberately rejects ambiguous text. */
 export function parseMoneyToCents(raw: string): number | null {
-  const match = MONEY_PATTERN.exec(raw);
+  // A single final period is common when the extracted value includes the
+  // sentence-ending punctuation from its source clause.
+  const match = MONEY_PATTERN.exec(raw.trim().replace(/\.$/, ''));
   if (!match) return null;
 
   const wholeDigits = match[1].replaceAll(',', '');

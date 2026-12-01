@@ -1,4 +1,5 @@
 import type { AnalysisResult, DealTerms, TermDiff } from '@/lib/types';
+import { scoreExplanations } from '@/lib/explanationScoring';
 
 export type FieldOutcome = 'correct' | 'wrong' | 'missed' | 'hallucinated';
 export type ExpectedScenario = {
@@ -22,7 +23,7 @@ export function valueEquals(expected: unknown, actual: unknown): boolean {
   if (isRecord(expected) || isRecord(actual)) {
     if (!isRecord(expected) || !isRecord(actual)) return false;
     const keys = Object.keys(expected);
-    return keys.length === Object.keys(actual).length && keys.every((key) => valueEquals(expected[key], actual[key]));
+    return keys.every((key) => Object.hasOwn(actual, key) && valueEquals(expected[key], actual[key]));
   }
   return expected === actual;
 }
@@ -82,6 +83,7 @@ export function scoreScenario(result: AnalysisResult, expected: ExpectedScenario
   const noSubstantiveChangePassed = expected.amendments.filter((item) => item.noSubstantiveChange).every((amendment) =>
     !result.diffs.some((diff) => diff.toIndex === amendment.index && diff.items.length > 0)
       && !result.unmapped.some((item) => item.amendmentIndex === amendment.index));
+  const explanationChecks = scoreExplanations(result.findings, result.diffs.flatMap((diff) => diff.items));
 
   return {
     scenarioId: expected.scenarioId,
@@ -89,6 +91,7 @@ export function scoreScenario(result: AnalysisResult, expected: ExpectedScenario
     changes: { truePositives, falsePositives, falseNegatives, valueAccuracy: truePositives ? correctAmendedValues / truePositives : 1 },
     unmappedPrecision: Math.max(0, Math.min(1, unmappedPrecision)),
     noSubstantiveChangePassed,
+    explanationChecks,
     citationValidity,
     mustCitePassed: mustCite.every(Boolean),
     mustCiteCount: mustCite.length,

@@ -59,7 +59,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const llm = createOpenRouterLlm({
       apiKey,
       title: 'Contract Impact Explorer',
-      supportsStructuredOutput: (model) => /^google\/gemini-2\.5-flash-lite(?::|$)/i.test(model),
+      supportsStructuredOutput: (model) => /^google\/gemini-(?:2\.5|3\.1)-flash-lite(?::|$)/i.test(model),
     });
     if (request.headers.get('accept')?.includes('text/event-stream')) {
       return createProgressResponse(async (onProgress) => {

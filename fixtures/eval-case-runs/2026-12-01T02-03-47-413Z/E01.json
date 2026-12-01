@@ -1,0 +1,236 @@
+{
+  "case": {
+    "id": "E01",
+    "name": "Money formats",
+    "contract": "1. MONEY TERMS\nSales Price: $412,500. Cash portion: 412,500.00 dollars. Option fee: $1,234.50.",
+    "fields": [
+      {
+        "field": "salesPriceCents",
+        "status": "specified",
+        "value": 41250000
+      },
+      {
+        "field": "cashPortionCents",
+        "status": "specified",
+        "value": 41250000
+      },
+      {
+        "field": "optionFeeCents",
+        "status": "specified",
+        "value": 123450
+      }
+    ]
+  },
+  "result": {
+    "scenarioId": "e01",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "Sales Price: $412,500.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Sales Price: $412,500.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 41250000,
+            "raw": "Cash portion: 412,500.00 dollars.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Cash portion: 412,500.00 dollars.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": 123450,
+            "raw": "Option fee: $1,234.50.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Option fee: $1,234.50.",
+                "verified": true
+              }
+            ]
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": "cash",
+            "raw": "Cash portion: 412,500.00 dollars.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Cash portion: 412,500.00 dollars.",
+                "verified": true
+              }
+            ]
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [],
+    "findings": [],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "meta": {
+      "modelExtract": "deepseek/deepseek-v4-flash",
+      "modelExplain": "deepseek/deepseek-v4-flash",
+      "tokens": 2721,
+      "costUsd": 0.000249154,
+      "ms": 3205,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "id": "E01",
+    "name": "Money formats",
+    "passed": true,
+    "costUsd": 0.000249154,
+    "latencyMs": 3205,
+    "checks": {
+      "salesPriceCents.status": true,
+      "salesPriceCents.value": true,
+      "cashPortionCents.status": true,
+      "cashPortionCents.value": true,
+      "optionFeeCents.status": true,
+      "optionFeeCents.value": true
+    },
+    "warnings": []
+  }
+}

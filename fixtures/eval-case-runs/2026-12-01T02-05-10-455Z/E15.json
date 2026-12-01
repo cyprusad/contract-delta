@@ -1,0 +1,384 @@
+{
+  "case": {
+    "id": "E15",
+    "name": "Unmappable shared driveway term",
+    "contract": "1. PROPERTY\nProperty: 123 Sample Street, Austin, Texas.",
+    "amendments": [
+      "1. ADDITIONAL TERM\nBuyer and Seller will share maintenance of the common driveway."
+    ],
+    "unmappedContains": "driveway"
+  },
+  "result": {
+    "scenarioId": "e15",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": []
+      }
+    ],
+    "findings": [
+      {
+        "id": "R10",
+        "severity": "review",
+        "source": "rule",
+        "title": "Amendment contains changes that need human review",
+        "plainLanguage": "The amendment may include a new shared maintenance obligation for the common driveway that was not previously mapped in the system. This change could require a human to review and decide whether a new field is needed in the schema.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "Buyer and Seller will share maintenance of the common driveway.",
+            "verified": true
+          }
+        ],
+        "suggestedAction": "Review the unmapped amendment language and decide whether the schema needs a new field."
+      }
+    ],
+    "unmapped": [
+      {
+        "description": "Buyer and Seller will share maintenance of the common driveway.",
+        "citation": {
+          "clause": "1",
+          "quote": "Buyer and Seller will share maintenance of the common driveway.",
+          "verified": true
+        },
+        "amendmentIndex": 1
+      }
+    ],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "meta": {
+      "modelExtract": "deepseek/deepseek-v4-flash",
+      "modelExplain": "deepseek/deepseek-v4-flash",
+      "tokens": 3796,
+      "costUsd": 0.00029778400000000005,
+      "ms": 2573,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "id": "E15",
+    "name": "Unmappable shared driveway term",
+    "passed": true,
+    "costUsd": 0.00029778400000000005,
+    "latencyMs": 2573,
+    "checks": {
+      "unmappedPreserved": true
+    },
+    "warnings": []
+  }
+}

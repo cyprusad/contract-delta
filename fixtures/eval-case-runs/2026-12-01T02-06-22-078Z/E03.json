@@ -1,0 +1,207 @@
+{
+  "case": {
+    "id": "E03",
+    "name": "Disagreeing words and numerals",
+    "contract": "1. SALES PRICE\nSales Price: $400,000 (Four Hundred Fifty Thousand Dollars).",
+    "fields": [
+      {
+        "field": "salesPriceCents",
+        "status": "unclear"
+      }
+    ]
+  },
+  "result": {
+    "scenarioId": "e03",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": "Sales Price: $400,000 (Four Hundred Fifty Thousand Dollars).",
+            "status": "unclear",
+            "confidence": "low",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Sales Price: $400,000 (Four Hundred Fifty Thousand Dollars).",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [],
+    "findings": [],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Could not parse salesPriceCents money expression; original text and citations were retained."
+    ],
+    "meta": {
+      "modelExtract": "deepseek/deepseek-v4-flash",
+      "modelExplain": "deepseek/deepseek-v4-flash",
+      "tokens": 2528,
+      "costUsd": 0.000218544,
+      "ms": 1552,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "id": "E03",
+    "name": "Disagreeing words and numerals",
+    "passed": true,
+    "costUsd": 0.000218544,
+    "latencyMs": 1552,
+    "checks": {
+      "salesPriceCents.status": true,
+      "salesPriceCents.noConfidentValue": true
+    },
+    "warnings": [
+      "Could not parse salesPriceCents money expression; original text and citations were retained."
+    ]
+  }
+}

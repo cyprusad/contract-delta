@@ -1,0 +1,487 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "run": 1,
+  "result": {
+    "scenarioId": "s3-option-past-closing",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-14"
+            },
+            "raw": "September 14, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 14, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": "seven calendar days",
+            "status": "unclear",
+            "confidence": "low",
+            "citations": [
+              {
+                "clause": "OPTION PERIOD",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": false
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-14"
+            },
+            "raw": "September 14, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: September 14, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": "seven calendar days",
+            "status": "unclear",
+            "confidence": "low",
+            "citations": [
+              {
+                "clause": "OPTION PERIOD",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": false
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": []
+      }
+    ],
+    "findings": [
+      {
+        "id": "R10",
+        "severity": "review",
+        "source": "rule",
+        "title": "Amendment contains changes that need human review",
+        "plainLanguage": "The amendment modifies the option period to forty-five calendar days following the Effective Date. This change may require verification to ensure it aligns with the overall transaction timeline.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "OPTION PERIOD AMENDMENT The option period is extended to forty-five calendar days after the Effective Date. The Closing Date remains September 14, 2026.",
+            "verified": true
+          }
+        ],
+        "suggestedAction": "Review the unmapped amendment language and decide whether the schema needs a new field."
+      }
+    ],
+    "unmapped": [
+      {
+        "description": "Amendment extraction failed; the document requires human review.",
+        "citation": {
+          "clause": "1",
+          "quote": "OPTION PERIOD AMENDMENT The option period is extended to forty-five calendar days after the Effective Date. The Closing Date remains September 14, 2026.",
+          "verified": true
+        },
+        "amendmentIndex": 1
+      }
+    ],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-14"
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-14"
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Unverified citation for clause OPTION PERIOD.",
+      "Could not parse optionPeriod date expression; original text and citations were retained.",
+      "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+    ],
+    "meta": {
+      "modelExtract": "google/gemini-3.1-flash-lite",
+      "modelExplain": "google/gemini-3.1-flash-lite",
+      "tokens": 17354,
+      "costUsd": 0.0062822500000000005,
+      "ms": 5776,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s3-option-past-closing",
+    "base": {
+      "correct": 3,
+      "wrong": 0,
+      "missed": 1,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 0,
+      "falsePositives": 1,
+      "falseNegatives": 1,
+      "valueAccuracy": 1
+    },
+    "unmappedPrecision": 0,
+    "noSubstantiveChangePassed": true,
+    "explanationChecks": {
+      "findingCount": 1,
+      "checkedFindingCount": 1,
+      "ungroundedNumbers": 0,
+      "legalConclusionFindings": 0,
+      "overLengthFindings": 0,
+      "missingRelatedFieldFindings": 1,
+      "passed": false
+    },
+    "citationValidity": 0.8571428571428571,
+    "mustCitePassed": false,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": false,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": false,
+    "failedStages": 1,
+    "validRun": false,
+    "latencyMs": 5776,
+    "tokens": 17354,
+    "costUsd": 0.0062822500000000005,
+    "warnings": [
+      "Unverified citation for clause OPTION PERIOD.",
+      "Could not parse optionPeriod date expression; original text and citations were retained.",
+      "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+    ],
+    "sourceDocumentCount": 2
+  }
+}

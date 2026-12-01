@@ -80,7 +80,7 @@ const schemas = {
       if (typeof value === 'string' && value.trim().toLowerCase() === 'no') return false;
       return value;
     }, z.boolean())),
-    specialProvisions: citedSchema(z.array(z.string())),
+    specialProvisions: z.preprocess(normalizeSpecialProvisionsEntry, citedSchema(z.array(z.string()))),
   }),
 } as const;
 
@@ -182,7 +182,7 @@ function mergeSection(
     case 'E':
       terms.titlePolicyPaidBy = verify(data.titlePolicyPaidBy as RawCited<NonNullable<DealTerms['titlePolicyPaidBy']['value']>>, clauses, warnings);
       terms.surveyPaidBy = verify(data.surveyPaidBy as RawCited<NonNullable<DealTerms['surveyPaidBy']['value']>>, clauses, warnings);
-      terms.hasHoa = verify(data.hasHoa as RawCited<boolean>, clauses, warnings);
+      terms.hasHoa = normalizeHoaCheckbox(verify(data.hasHoa as RawCited<boolean>, clauses, warnings));
       terms.specialProvisions = verify(data.specialProvisions as RawCited<string[]>, clauses, warnings);
   }
 }
@@ -197,9 +197,13 @@ function convertStringDate(entry: unknown, clauses: Clause[], warnings: string[]
 function convertDateTerm(entry: unknown, clauses: Clause[], warnings: string[], field: string): Cited<DateTerm> {
   const normalized = verify(entry as RawCited<string>, clauses, warnings);
   if (normalized.status === 'not_specified') return { ...normalized, value: null };
-  const source = normalized.raw ?? normalized.value ?? '';
+  const sources = [normalized.raw, normalized.value, ...normalized.citations.filter((citation) => citation.verified).map((citation) => citation.quote)]
+    .filter((source): source is string => Boolean(source));
   let value: DateTerm | null = null;
-  try { value = parseDateTermExpression(source); } catch { value = null; }
+  for (const source of sources) {
+    try { value = parseDateTermExpression(source); } catch { value = null; }
+    if (value) break;
+  }
   if (value === null) {
     warnings.push(`Could not parse ${field} date expression; original text and citations were retained.`);
     return { ...normalized, value: null, status: 'unclear', confidence: 'low' };
@@ -211,7 +215,7 @@ function convertMoney(entry: unknown, clauses: Clause[], warnings: string[], fie
   const normalized = verify(entry as RawCited<string>, clauses, warnings);
   if (normalized.status === 'not_specified') return { ...normalized, value: null };
   const source = normalized.raw ?? normalized.value ?? '';
-  const cents = parseMoneyToCents(source);
+  const cents = parseMoneyForField(source, field as keyof DealTerms);
   if (cents === null) {
     warnings.push(`Could not parse ${field} money expression; original text and citations were retained.`);
     return { ...normalized, value: null, status: 'unclear', confidence: 'low' };
@@ -219,13 +223,113 @@ function convertMoney(entry: unknown, clauses: Clause[], warnings: string[], fie
   return { ...normalized, value: cents, ...(normalized.status === 'unclear' ? { confidence: 'low' as const } : {}) };
 }
 
+const moneyLabels: Partial<Record<keyof DealTerms, string[]>> = {
+  salesPriceCents: ['sales price', 'purchase price'],
+  cashPortionCents: ['cash portion', 'cash amount'],
+  financedPortionCents: ['financed portion', 'financed amount'],
+  earnestMoneyCents: ['earnest money'],
+  optionFeeCents: ['option fee'],
+  sellerConcessionsCents: ['seller concessions', 'seller contribution'],
+  repairCapCents: ['repair cap'],
+};
+
+export function parseMoneyForField(source: string, field: keyof DealTerms): number | null {
+  const exact = parseMoneyToCents(source);
+  if (exact !== null) return wordsAgreeWithNumericAmount(source, exact) ? exact : null;
+  const labels = moneyLabels[field as keyof DealTerms];
+  if (!labels) return null;
+  const labelPattern = labels.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const match = new RegExp(`(?:${labelPattern})(?:\\s+(?:is|of))?\\s*[:=]?\\s*(\\$?\\s*(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d{1,2})?\\s*(?:dollars?)?)`, 'i').exec(source);
+  if (!match) return null;
+  const cents = parseMoneyToCents(match[1]);
+  return cents !== null && wordsAgreeWithNumericAmount(source, cents) ? cents : null;
+}
+
+export function normalizeHoaCheckbox(entry: Cited<boolean>): Cited<boolean> {
+  const source = entry.citations.find((citation) => citation.verified)?.quote ?? entry.raw ?? '';
+  const yes = /\[\s*x\s*\]\s*yes\b/i.test(source);
+  const no = /\[\s*x\s*\]\s*no\b/i.test(source);
+  const yesUnchecked = /\[\s*\]\s*yes\b/i.test(source);
+  const noUnchecked = /\[\s*\]\s*no\b/i.test(source);
+  if ((yes || yesUnchecked) && (no || noUnchecked)) {
+    if (yes && no) return { ...entry, value: null, status: 'unclear', confidence: 'low' };
+    if (!yes && !no) return { ...entry, value: null, status: 'not_specified', confidence: 'low' };
+    return { ...entry, value: yes, status: 'specified' };
+  }
+  return entry;
+}
+
+export function normalizeSpecialProvisions(value: unknown): unknown {
+  const entries = typeof value === 'string' ? [value] : Array.isArray(value) ? value : value;
+  if (!Array.isArray(entries) || !entries.every((entry) => typeof entry === 'string')) return value;
+  return entries.flatMap((entry) => {
+    const marker = /(?:^|\s)(?:\(([a-z])\)|(\d+)[.)])\s*/gi;
+    const matches = [...entry.matchAll(marker)];
+    if (matches.length < 2) return [entry];
+    return matches.map((match, index) => {
+      const start = (match.index ?? 0) + match[0].length;
+      const end = index + 1 < matches.length ? matches[index + 1].index ?? entry.length : entry.length;
+      const provision = entry.slice(start, end).trim();
+      return provision.replace(/^SPECIAL PROVISIONS\s*:?\s*/i, '').trim();
+    }).filter(Boolean);
+  });
+}
+
+export function normalizeSpecialProvisionsEntry(input: unknown): unknown {
+  if (!isRecord(input)) return input;
+  const direct = normalizeSpecialProvisions(input.value);
+  if (Array.isArray(direct) && direct.length > 1) return { ...input, value: direct };
+  const evidence = [input.raw, ...(Array.isArray(input.citations) ? input.citations.flatMap((citation) => isRecord(citation) && typeof citation.quote === 'string' ? [citation.quote] : []) : [])]
+    .filter((entry): entry is string => typeof entry === 'string');
+  for (const source of evidence) {
+    const sourceParts = normalizeSpecialProvisions(source);
+    if (Array.isArray(sourceParts) && sourceParts.length > 1) return { ...input, value: sourceParts };
+  }
+  return { ...input, value: direct };
+}
+
+function wordsAgreeWithNumericAmount(source: string, cents: number): boolean {
+  const parentheticals = [...source.matchAll(/\(([^)]*)\)/g)].map((match) => match[1]);
+  for (const phrase of parentheticals) {
+    if (!/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)\b/i.test(phrase)) continue;
+    const wordsCents = parseWrittenDollarAmount(phrase);
+    if (wordsCents === null || wordsCents !== cents) return false;
+  }
+  return true;
+}
+
+function parseWrittenDollarAmount(phrase: string): number | null {
+  const small: Record<string, number> = {
+    zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+    ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
+    seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50,
+    sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+  };
+  const words = phrase.toLocaleLowerCase('en-US').match(/[a-z]+/g) ?? [];
+  let total = 0;
+  let current = 0;
+  for (const word of words) {
+    if (word === 'and' || word === 'dollar' || word === 'dollars') continue;
+    if (Object.hasOwn(small, word)) current += small[word];
+    else if (word === 'hundred') current = (current || 1) * 100;
+    else if (word === 'thousand' || word === 'million') {
+      total += (current || 1) * (word === 'thousand' ? 1_000 : 1_000_000);
+      current = 0;
+    } else return null;
+  }
+  const cents = (total + current) * 100;
+  return Number.isSafeInteger(cents) ? cents : null;
+}
+
 function verify<T>(entry: RawCited<T>, clauses: Clause[], warnings: string[]): Cited<T> {
   const citations = entry.citations.map((citation) => {
     const clauseId = normalizeClauseId(citation.clause);
-    const clause = clauses.find((candidate) => candidate.id === clauseId);
-    const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(citation.quote));
+    const matches = clauses.filter((candidate) => normalizeQuote(`${candidate.heading}\n${candidate.text}`).includes(normalizeQuote(citation.quote)));
+    const clause = clauses.find((candidate) => candidate.id === clauseId && matches.some((match) => match.id === candidate.id))
+      ?? (matches.length === 1 ? matches[0] : undefined);
+    const verified = clause !== undefined;
     if (!verified) warnings.push(`Unverified citation for clause ${citation.clause}.`);
-    return { ...citation, clause: clauseId, verified };
+    return { ...citation, clause: clause?.id ?? clauseId, verified };
   });
   const confidence: Confidence = citations.some((citation) => !citation.verified) ? lowerConfidence(entry.confidence) : entry.confidence;
   return { ...entry, citations, confidence };
@@ -267,4 +371,8 @@ function sumUsage(usages: LlmUsage[]): { promptTokens: number; completionTokens:
     costUsd: result.costUsd + (usage.costUsd ?? 0),
   }), { promptTokens: 0, completionTokens: 0, costUsd: 0 });
   return { ...totals, costUsd: totals.costUsd || undefined };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

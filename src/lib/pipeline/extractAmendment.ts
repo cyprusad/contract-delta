@@ -105,7 +105,9 @@ export async function extractAmendment(
 }
 
 function describesUnchangedTerms(description: string): boolean {
-  return /\b(unchanged|remain(?:s)? the same|no change|not changed)\b/i.test(description);
+  return /\b(unchanged|remain(?:s)? the same|no change|not changed)\b/i.test(description)
+    || /\b(?:correct|fix)(?:ing)?\s+the\s+spelling\b/i.test(description)
+    || /\b(?:typo|typographical error|misspelling)\b/i.test(description);
 }
 
 function validAfterValue(field: keyof DealTerms, value: unknown): boolean {
@@ -151,15 +153,16 @@ function failedReviewRecord(clauses: Clause[]): { description: string; citation:
 
 function verifyCitation(raw: { clause: string; quote: string }, clauses: Clause[], warnings: string[]): Citation {
   const clauseId = normalizeClauseId(raw.clause);
-  const clause = clauses.find((candidate) => candidate.id === clauseId);
-  const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(raw.quote));
+  const matches = clauses.filter((candidate) => normalizeQuote(`${candidate.heading}\n${candidate.text}`).includes(normalizeQuote(raw.quote)));
+  const clause = clauses.find((candidate) => candidate.id === clauseId && matches.some((match) => match.id === candidate.id))
+    ?? (matches.length === 1 ? matches[0] : undefined);
+  const verified = clause !== undefined;
   if (!verified) warnings.push(`Unverified amendment citation for clause ${raw.clause}.`);
-  return { ...raw, clause: clauseId, verified };
+  return { ...raw, clause: clause?.id ?? clauseId, verified };
 }
 
 function citationConfidence(confidence: Confidence, citation: { clause: string; quote: string }, clauses: Clause[]): Confidence {
-  const clause = clauses.find((candidate) => candidate.id === normalizeClauseId(citation.clause));
-  const verified = clause !== undefined && normalizeQuote(`${clause.heading}\n${clause.text}`).includes(normalizeQuote(citation.quote));
+  const verified = clauses.filter((candidate) => normalizeQuote(`${candidate.heading}\n${candidate.text}`).includes(normalizeQuote(citation.quote))).length === 1;
   if (verified) return confidence;
   return confidence === 'high' ? 'medium' : 'low';
 }

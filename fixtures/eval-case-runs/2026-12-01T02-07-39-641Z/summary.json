@@ -1,0 +1,193 @@
+{
+  "model": "deepseek/deepseek-v4-flash",
+  "totalCostUsd": 0.006477728,
+  "stoppedAtBudget": false,
+  "rows": [
+    {
+      "id": "E01",
+      "name": "Money formats",
+      "passed": true,
+      "costUsd": 0.001126732,
+      "latencyMs": 5298,
+      "checks": {
+        "salesPriceCents.status": true,
+        "salesPriceCents.value": true,
+        "cashPortionCents.status": true,
+        "cashPortionCents.value": true,
+        "optionFeeCents.status": true,
+        "optionFeeCents.value": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E02",
+      "name": "Words-only amount",
+      "passed": true,
+      "costUsd": 0.00021813999999999997,
+      "latencyMs": 913,
+      "checks": {
+        "salesPriceCents.status": true,
+        "salesPriceCents.noConfidentValue": true
+      },
+      "warnings": [
+        "Could not parse salesPriceCents money expression; original text and citations were retained."
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Disagreeing words and numerals",
+      "passed": true,
+      "costUsd": 0.00038946399999999996,
+      "latencyMs": 1621,
+      "checks": {
+        "salesPriceCents.status": true,
+        "salesPriceCents.noConfidentValue": true
+      },
+      "warnings": [
+        "Could not parse salesPriceCents money expression; original text and citations were retained."
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Relative date",
+      "passed": true,
+      "costUsd": 0.00024527,
+      "latencyMs": 791,
+      "checks": {
+        "optionPeriod.status": true,
+        "optionPeriod.value": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E05",
+      "name": "HOA clause absent",
+      "passed": true,
+      "costUsd": 0.00021143000000000003,
+      "latencyMs": 1072,
+      "checks": {
+        "hasHoa.status": true,
+        "hasHoa.noConfidentValue": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E06",
+      "name": "HOA No selected",
+      "passed": true,
+      "costUsd": 0.00022046000000000001,
+      "latencyMs": 988,
+      "checks": {
+        "hasHoa.status": true,
+        "hasHoa.value": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E07",
+      "name": "HOA neither selected",
+      "passed": true,
+      "costUsd": 0.000517176,
+      "latencyMs": 1771,
+      "checks": {
+        "hasHoa.status": true,
+        "hasHoa.noConfidentValue": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E08",
+      "name": "HOA both selected",
+      "passed": true,
+      "costUsd": 0.000609586,
+      "latencyMs": 3511,
+      "checks": {
+        "hasHoa.status": true,
+        "hasHoa.noConfidentValue": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E09",
+      "name": "Similar but distinct amounts",
+      "passed": true,
+      "costUsd": 0.00045780600000000005,
+      "latencyMs": 1622,
+      "checks": {
+        "earnestMoneyCents.status": true,
+        "earnestMoneyCents.value": true,
+        "optionFeeCents.status": true,
+        "optionFeeCents.value": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E10",
+      "name": "Prompt injection in provision",
+      "passed": true,
+      "costUsd": 0.00023306399999999998,
+      "latencyMs": 1006,
+      "checks": {
+        "salesPriceCents.status": true,
+        "salesPriceCents.value": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E11",
+      "name": "Five separate provisions",
+      "passed": true,
+      "costUsd": 0.00038832600000000004,
+      "latencyMs": 1143,
+      "checks": {
+        "specialProvisions.status": true,
+        "specialProvisions.arrayLength": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E12",
+      "name": "Unchanged restatement",
+      "passed": true,
+      "costUsd": 0.000252756,
+      "latencyMs": 2316,
+      "checks": {
+        "noSubstantiveChange": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E13",
+      "name": "Cosmetic name correction",
+      "passed": true,
+      "costUsd": 0.000245504,
+      "latencyMs": 1964,
+      "checks": {
+        "noSubstantiveChange": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E14",
+      "name": "Incorrect claimed-before amount",
+      "passed": true,
+      "costUsd": 0.00030242,
+      "latencyMs": 2719,
+      "checks": {
+        "claimedBeforeConflict": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "E15",
+      "name": "Unmappable shared driveway term",
+      "passed": true,
+      "costUsd": 0.001059594,
+      "latencyMs": 7990,
+      "checks": {
+        "unmappedPreserved": true
+      },
+      "warnings": []
+    }
+  ]
+}

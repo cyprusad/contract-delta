@@ -5,6 +5,7 @@ describe('money helpers', () => {
   it('parses dollar values into integer cents without float math', () => {
     expect(parseMoneyToCents('$1,234.50')).toBe(123450);
     expect(parseMoneyToCents('412,500.00 dollars')).toBe(41250000);
+    expect(parseMoneyToCents('$412,500.00.')).toBe(41250000);
     expect(parseMoneyToCents('$412,500')).toBe(41250000);
     expect(parseMoneyToCents('0.5')).toBe(50);
   });

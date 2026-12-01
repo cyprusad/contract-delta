@@ -2,7 +2,7 @@
 export function isApprovedModel(model: string): boolean {
   const normalized = model.trim().toLowerCase();
   return [
-    /^google\/gemini-2\.5-flash-lite(?::|$)/,
+    /^google\/gemini-(?:2\.5|3\.1)-flash-lite(?::|$)/,
     /^deepseek\//,
     /^z-ai\//,
     /^zhipuai\//,

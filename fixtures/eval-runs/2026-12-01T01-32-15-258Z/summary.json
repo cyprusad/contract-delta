@@ -1,0 +1,1059 @@
+[
+  {
+    "model": "z-ai/glm-5.3-flash",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 6,
+    "failedRuns": 1,
+    "meanLatencyMs": 26437,
+    "latencySpreadMs": {
+      "min": 17459,
+      "max": 40887
+    },
+    "totalCostUsd": 0.0102523981,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 0.8921957671957671,
+    "ruleFailures": 1,
+    "cosmeticPasses": 5,
+    "explanationPasses": 2,
+    "explanationUngroundedNumbers": 2,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 35177,
+          "tokens": 8296,
+          "costUsd": 0.0013153316,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Explanation step failed after 3 attempts: OpenRouter returned an empty response."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 1,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 1,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": false
+          },
+          "citationValidity": 0.8571428571428571,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 24552,
+          "tokens": 7971,
+          "costUsd": 0.0014583105,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 2,
+            "wrong": 1,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8571428571428571,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 29710,
+          "tokens": 7219,
+          "costUsd": 0.00198842,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 1,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 17459,
+          "tokens": 7917,
+          "costUsd": 0.0014874092000000002,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 1,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 21199,
+          "tokens": 8026,
+          "costUsd": 0.001443287,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 5,
+            "checkedFindingCount": 5,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 40887,
+          "tokens": 9481,
+          "costUsd": 0.0011847902,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 1,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 24815,
+          "tokens": 10171,
+          "costUsd": 0.0013748496,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  },
+  {
+    "model": "deepseek/deepseek-v4-flash",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 7,
+    "failedRuns": 0,
+    "meanLatencyMs": 11169,
+    "latencySpreadMs": {
+      "min": 2782,
+      "max": 22394
+    },
+    "totalCostUsd": 0.010025878,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 0.8865079365079366,
+    "ruleFailures": 2,
+    "cosmeticPasses": 6,
+    "explanationPasses": 5,
+    "explanationUngroundedNumbers": 0,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 2,
+            "wrong": 1,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 2782,
+          "tokens": 5326,
+          "costUsd": 0.00069079,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 2,
+            "wrong": 1,
+            "missed": 3,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 5801,
+          "tokens": 6124,
+          "costUsd": 0.0010447300000000002,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 2,
+            "wrong": 1,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 22394,
+          "tokens": 11509,
+          "costUsd": 0.003002454,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 1,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9273,
+          "tokens": 8593,
+          "costUsd": 0.002105428,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9662,
+          "tokens": 7472,
+          "costUsd": 0.001434256,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.9,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 14333,
+          "tokens": 6942,
+          "costUsd": 0.000863305,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 1,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 3,
+            "checkedFindingCount": 3,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 13938,
+          "tokens": 6419,
+          "costUsd": 0.000884915,
+          "warnings": [
+            "Could not parse salesPriceCents money expression; original text and citations were retained.",
+            "Could not parse cashPortionCents money expression; original text and citations were retained.",
+            "Could not parse financedPortionCents money expression; original text and citations were retained.",
+            "Unverified citation for clause OPTION PERIOD."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  },
+  {
+    "model": "google/gemini-3.1-flash-lite",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 6,
+    "failedRuns": 1,
+    "meanLatencyMs": 4528.333333333333,
+    "latencySpreadMs": {
+      "min": 3785,
+      "max": 5638
+    },
+    "totalCostUsd": 0.0377135,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 0.8743386243386243,
+    "ruleFailures": 1,
+    "cosmeticPasses": 5,
+    "explanationPasses": 4,
+    "explanationUngroundedNumbers": 0,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 3,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4432,
+          "tokens": 12739,
+          "costUsd": 0.00514725,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 5,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 3,
+            "checkedFindingCount": 3,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8571428571428571,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4613,
+          "tokens": 12782,
+          "costUsd": 0.0052105,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 3,
+            "wrong": 0,
+            "missed": 1,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.8571428571428571,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 6087,
+          "tokens": 17354,
+          "costUsd": 0.0062822500000000005,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained.",
+            "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3785,
+          "tokens": 12354,
+          "costUsd": 0.004781,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3835,
+          "tokens": 12365,
+          "costUsd": 0.00479625,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.8888888888888888,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 5638,
+          "tokens": 15432,
+          "costUsd": 0.00597925,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 0.875,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4867,
+          "tokens": 13213,
+          "costUsd": 0.005517,
+          "warnings": [
+            "Unverified citation for clause OPTION PERIOD.",
+            "Could not parse optionPeriod date expression; original text and citations were retained."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  }
+]

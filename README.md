@@ -19,8 +19,8 @@ To run a fresh model analysis, create `.env.local` from `.env.example` and set:
 
 ```dotenv
 OPENROUTER_API_KEY=your_openrouter_key
-MODEL_EXTRACT=google/gemini-2.5-flash-lite
-MODEL_EXPLAIN=google/gemini-2.5-flash-lite
+MODEL_EXTRACT=z-ai/glm-5.3-flash
+MODEL_EXPLAIN=deepseek/deepseek-v4-flash
 DEMO_PASSCODE=choose_a_local_passcode
 ```
 
@@ -45,12 +45,13 @@ The sample scenarios are in `fixtures/scenarios/`; cached analyses are in `fixtu
 ```sh
 npm test
 npm run build
-npm run eval -- --models google/gemini-2.5-flash-lite,openai/gpt-4.1-mini,anthropic/claude-haiku-4.5
+npm run eval -- --models deepseek/deepseek-v4-flash,z-ai/glm-5.3-flash,google/gemini-3.1-flash-lite
+npm run eval:cases
 ```
 
-The live eval requires `OPENROUTER_API_KEY`; it runs each scenario three times per model by default, writes raw results under `fixtures/eval-runs/`, and updates `docs/eval-results.md`. Set `EVAL_REPEATS=1` for a short diagnostic run or `EVAL_SCENARIOS=s1-closing-date` to focus on one scenario.
+The live eval requires `OPENROUTER_API_KEY`; it runs each scenario three times per model by default, writes raw results under `fixtures/eval-runs/`, and updates `docs/eval-results.md`. Set `EVAL_REPEATS=1` for a short diagnostic run or `EVAL_SCENARIOS=s1-closing-date` to focus on one scenario. It also checks explanation grounding, legal-conclusion wording, length, and field references deterministically; it does not use a model judge. `npm run eval:cases` runs the additional E01–E15 extraction and amendment cases once against DeepSeek V4 Flash by default and writes `docs/eval-case-results.md`; E16 is covered by the date unit tests. Calls are billable, so start with one repeat and a single scenario before running the full comparison.
 
-The current evaluation is only a small synthetic diagnostic. It found that all candidates routed a party-name spelling correction to human review, while the golden answer expects no substantive change. Historical results include earlier provider/model runs and are not a recommendation for future API use. Do not read these results as evidence of real-world accuracy. Review failures by hand and have a real-estate closing professional review the rules and expected answers. For future model-based evaluation, use Gemini Flash Lite or another user-approved non-frontier provider; do not call Claude or GPT APIs, and exclude Haiku due to cost.
+The evaluation is only a small synthetic diagnostic. In the latest three-repeat run, all candidates had zero confident base-field hallucinations. GLM 5.3 Flash found 21 expected amendment changes with no misses across 19 valid runs and cost $0.0384; DeepSeek V4 Flash found 18 with 3 misses across 18 valid runs and cost $0.0160; Gemini Flash Lite found 18 with 3 misses across 18 valid runs and cost $0.1132. Gemini cost more without improving the result. GLM is the default extractor for its better change coverage, while DeepSeek handles explanations because GLM returned intermittent empty explanation responses in the live check. The focused E01–E15 suite passed after deterministic parsing fixes using one DeepSeek run per case; E16 is covered by the date unit tests. The mixed configuration was verified in one local live run, but has not received a full model comparison. These are synthetic diagnostics, not evidence of real-world accuracy. Review failures by hand and have a real-estate closing professional review the rules and expected answers. The models are selected for adequate structured extraction at low cost, not frontier reasoning.
 
 ## Texas forms and source material
 

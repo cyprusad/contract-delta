@@ -1,0 +1,229 @@
+{
+  "case": {
+    "id": "E04",
+    "name": "Relative date",
+    "contract": "1. DATES\nEffective Date: August 1, 2026. Closing Date: September 15, 2026. Option period is seven calendar days after the Effective Date.",
+    "fields": [
+      {
+        "field": "optionPeriod",
+        "status": "specified",
+        "value": {
+          "kind": "relative",
+          "days": 7,
+          "dayType": "calendar",
+          "direction": "after",
+          "anchor": "effective_date"
+        }
+      }
+    ]
+  },
+  "result": {
+    "scenarioId": "e04",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "raw": "September 15, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Closing Date: September 15, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": {
+              "kind": "relative",
+              "days": 7,
+              "dayType": "calendar",
+              "direction": "after",
+              "anchor": "effective_date",
+              "anchorText": "Effective Date"
+            },
+            "raw": "Option period is seven calendar days after the Effective Date.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Option period is seven calendar days after the Effective Date.",
+                "verified": true
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [],
+    "findings": [],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": "2026-08-10"
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-15"
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "meta": {
+      "modelExtract": "deepseek/deepseek-v4-flash",
+      "modelExplain": "deepseek/deepseek-v4-flash",
+      "tokens": 2695,
+      "costUsd": 0.000254117,
+      "ms": 1867,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "id": "E04",
+    "name": "Relative date",
+    "passed": true,
+    "costUsd": 0.000254117,
+    "latencyMs": 1867,
+    "checks": {
+      "optionPeriod.status": true,
+      "optionPeriod.value": true
+    },
+    "warnings": []
+  }
+}

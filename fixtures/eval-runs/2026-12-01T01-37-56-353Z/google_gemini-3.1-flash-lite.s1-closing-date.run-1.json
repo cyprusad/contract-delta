@@ -1,0 +1,534 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "run": 1,
+  "result": {
+    "scenarioId": "s1-closing-date",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "raw": "on or before September 15, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: on or before September 15, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing.",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": "seven calendar days",
+            "status": "unclear",
+            "confidence": "low",
+            "citations": [
+              {
+                "clause": "OPTION PERIOD",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": false
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      },
+      {
+        "label": "Amendment 1",
+        "terms": {
+          "effectiveDate": {
+            "value": "2026-08-01",
+            "raw": "August 1, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "3",
+                "quote": "Effective Date: August 1, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "closingDate": {
+            "value": {
+              "kind": "absolute",
+              "iso": "2026-09-25"
+            },
+            "raw": "September 25, 2026",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.",
+                "verified": true
+              }
+            ]
+          },
+          "possession": {
+            "value": "at_closing",
+            "raw": "at closing",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "10",
+                "quote": "Possession: at closing.",
+                "verified": true
+              }
+            ]
+          },
+          "salesPriceCents": {
+            "value": 41250000,
+            "raw": "$412,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Sales Price: $412,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "cashPortionCents": {
+            "value": 8250000,
+            "raw": "$82,500.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Cash portion: $82,500.00.",
+                "verified": true
+              }
+            ]
+          },
+          "financedPortionCents": {
+            "value": 33000000,
+            "raw": "$330,000.00",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "5",
+                "quote": "Financed portion: $330,000.00.",
+                "verified": true
+              }
+            ]
+          },
+          "earnestMoneyCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionFeeCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": "seven calendar days",
+            "status": "unclear",
+            "confidence": "low",
+            "citations": [
+              {
+                "clause": "OPTION PERIOD",
+                "quote": "Option period ends seven calendar days after the Effective Date.",
+                "verified": false
+              }
+            ]
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "items": [
+          {
+            "fieldPath": "closingDate",
+            "changeType": "modified",
+            "before": {
+              "kind": "absolute",
+              "iso": "2026-09-15"
+            },
+            "after": {
+              "kind": "absolute",
+              "iso": "2026-09-25"
+            },
+            "citations": [
+              {
+                "clause": "9",
+                "quote": "Closing Date: on or before September 15, 2026.",
+                "verified": true
+              },
+              {
+                "clause": "1",
+                "quote": "The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.",
+                "verified": true
+              }
+            ],
+            "confidence": "high"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "id": "R09",
+        "severity": "info",
+        "source": "rule",
+        "title": "Closing date moved later by 10 days",
+        "plainLanguage": "The closing date has been extended by 10 days, moving from September 15, 2026, to September 25, 2026. This adjustment may require updates to the closing schedule and related documentation.",
+        "affectedParties": [
+          "buyer",
+          "seller"
+        ],
+        "relatedFields": [
+          "closingDate"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "M01",
+        "severity": "review",
+        "source": "model",
+        "title": "Closing Date Extension",
+        "plainLanguage": "The closing date has been formally rescheduled to September 25, 2026, which could impact the timeline for final loan approval and title preparation.",
+        "affectedParties": [
+          "buyer"
+        ],
+        "relatedFields": [
+          "closingDate"
+        ],
+        "citations": [
+          {
+            "clause": "1",
+            "quote": "The parties agree the Closing Date is changed from September 15, 2026 to September 25, 2026.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-15"
+          }
+        ]
+      },
+      {
+        "versionIndex": 1,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": "2026-08-01"
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": "2026-09-25"
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Unverified citation for clause OPTION PERIOD.",
+      "Could not parse optionPeriod date expression; original text and citations were retained."
+    ],
+    "meta": {
+      "modelExtract": "google/gemini-3.1-flash-lite",
+      "modelExplain": "google/gemini-3.1-flash-lite",
+      "tokens": 12739,
+      "costUsd": 0.00514725,
+      "ms": 4544,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "scenarioId": "s1-closing-date",
+    "base": {
+      "correct": 3,
+      "wrong": 0,
+      "missed": 1,
+      "hallucinated": 0
+    },
+    "changes": {
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "valueAccuracy": 1
+    },
+    "unmappedPrecision": 1,
+    "noSubstantiveChangePassed": true,
+    "explanationChecks": {
+      "findingCount": 2,
+      "checkedFindingCount": 2,
+      "ungroundedNumbers": 0,
+      "legalConclusionFindings": 0,
+      "overLengthFindings": 0,
+      "missingRelatedFieldFindings": 0,
+      "passed": true
+    },
+    "citationValidity": 0.875,
+    "mustCitePassed": true,
+    "mustCiteCount": 1,
+    "expectedRulesPassed": true,
+    "forbiddenRulesPassed": true,
+    "rulesPassed": true,
+    "failedStages": 0,
+    "validRun": true,
+    "latencyMs": 4544,
+    "tokens": 12739,
+    "costUsd": 0.00514725,
+    "warnings": [
+      "Unverified citation for clause OPTION PERIOD.",
+      "Could not parse optionPeriod date expression; original text and citations were retained."
+    ],
+    "sourceDocumentCount": 2
+  }
+}
