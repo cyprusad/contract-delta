@@ -36,19 +36,18 @@ for (const scenario of index.cases) {
     parsed.set(document.id, source);
     const wantedForm = document.id === 'contract' ? '20-19' : '39-11';
     check(source.formId === wantedForm, `${scenario.id}/${document.id}: recognized TREC ${wantedForm}`, failures);
-    check(source.fields.length > 0 && source.pages.every((page) => page.blocks.length > 0), `${scenario.id}/${document.id}: has AcroForm fields and page text`, failures);
+    check(source.fields.length === 0 && source.pages.every((page) => page.blocks.length > 0), `P02 ${scenario.id}/${document.id}: flattened variant has no fields and visible page text`, failures);
     const clauseText = toClauseText(source);
     check(clauseText.length > 1000, `${scenario.id}/${document.id}: page text is available to the text path`, failures);
     if (document.acroformFile) {
       const formFile = path.join(root, 'docs/reference/trec/synthetic/corpus', scenario.id, document.acroformFile);
       const acroformSource = await readPdf(new Uint8Array(await readFile(formFile)), document.acroformFile);
       acroformParsed.set(document.id, acroformSource);
-      const flatFields = new Map(source.fields.map((field) => [field.name, field.value]));
-      check(acroformSource.fields.every((field) => flatFields.get(field.name) === field.value), `P02 ${scenario.id}/${document.id}: filled and flattened form values agree`, failures);
+      check(acroformSource.fields.length > 0, `P02 ${scenario.id}/${document.id}: filled variant retains AcroForm fields`, failures);
       const formTerms = mapAcroForm(acroformSource).terms;
       const flatTerms = mapAcroForm(source).terms;
-      const sharedTerms = Object.keys(flatTerms) as Array<keyof DealTerms>;
-      check(sharedTerms.every((key) => equal(formTerms[key]?.value, flatTerms[key]?.value)), `P02 ${scenario.id}/${document.id}: form path reads the filled variant`, failures);
+      const pageTerms = mapPageText(source).terms;
+      check(Object.keys(flatTerms).length === 0 && (Object.keys(formTerms).length > 0 || Object.keys(pageTerms).length > 0), `P02 ${scenario.id}/${document.id}: form and flattened paths stay distinct`, failures);
     }
   }
 
@@ -58,7 +57,9 @@ for (const scenario of index.cases) {
     failures.push(`${scenario.id}: missing contract or amendment PDF`);
     continue;
   }
-  const baseReading = mapAcroForm(contract);
+  const contractForm = acroformParsed.get('contract')!;
+  const amendmentForm = acroformParsed.get('amendment-1')!;
+  const baseReading = mapAcroForm(contractForm);
   const baseTextReading = mapPageText(contract);
   for (const [fieldPath, expectedValue] of Object.entries(expected.base) as Array<[keyof DealTerms, unknown]>) {
     if (fieldPath === 'effectiveDate') continue;
@@ -68,7 +69,7 @@ for (const scenario of index.cases) {
     const fromText = baseTextReading.terms[fieldPath]?.value;
     check(fromText !== undefined && equal(fromText, expectedValue), `TEXT ${scenario.id}: base ${fieldPath} matches expected value from page text`, failures);
   }
-  const amendmentReading = mapAcroForm(amendment);
+  const amendmentReading = mapAcroForm(amendmentForm);
   const amendmentTextReading = mapPageText(amendment);
   for (const change of expected.amendments[0]?.changes ?? []) {
     const actual = amendmentReading.terms[change.fieldPath]?.value;
@@ -97,7 +98,7 @@ for (const scenario of index.cases) {
 }
 
 // P03: conflicting form and text readings remain unresolved with both citations.
-const firstContractPath = path.join(root, 'docs/reference/trec/synthetic/corpus', index.cases[0].id, index.cases[0].documents[0].file);
+const firstContractPath = path.join(root, 'docs/reference/trec/synthetic/corpus', index.cases[0].id, index.cases[0].documents[0].acroformFile ?? index.cases[0].documents[0].file);
 const firstContract = await readPdf(new Uint8Array(await readFile(firstContractPath)), 'mismatch-fixture.pdf');
 const formReading = mapAcroForm(firstContract);
 const priceReading = formReading.terms.salesPriceCents;
@@ -127,7 +128,7 @@ check(isExportValueChecked('DifferentOnValue', 'DifferentOnValue') && !isExportV
 
 // P05 and P08: blank fields stay absent; a direct amendment value maps while free text stays for review.
 check(formReading.terms.earnestMoneyCents === undefined && formReading.terms.optionFeeCents === undefined, 'P05: blank money fields are not invented', failures);
-const s1AmendmentPath = path.join(root, 'docs/reference/trec/synthetic/corpus/s1-closing-date/amendment.pdf');
+const s1AmendmentPath = path.join(root, 'docs/reference/trec/synthetic/corpus/s1-closing-date/amendment-acroform.pdf');
 const s1AmendmentDocument = await readPdf(new Uint8Array(await readFile(s1AmendmentPath)), 's1-amendment.pdf');
 const customClause = 'Seller will provide additional property records before closing.';
 const mixedAmendment = withFreeText(s1AmendmentDocument, customClause);

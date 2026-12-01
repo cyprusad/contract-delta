@@ -18,34 +18,43 @@ export async function GET(
   try {
     const corpusRoot = path.join(process.cwd(), 'docs/reference/trec/synthetic/corpus');
     const index = JSON.parse(await readFile(path.join(corpusRoot, 'index.json'), 'utf8')) as {
-      cases: Array<{ id: string; documents: Array<{ id: string; file: string }> }>;
+      cases: Array<{ id: string; documents: Array<{ id: string; file: string; acroformFile?: string }> }>;
     };
     const scenario = index.cases.find((item) => item.id === scenarioId);
     if (!scenario) return NextResponse.json({ documents: [] });
     const documents = await Promise.all(scenario.documents.map(async (entry) => {
       if (path.basename(entry.file) !== entry.file) throw new Error('Invalid corpus filename.');
-      const filename = path.join(corpusRoot, scenarioId, entry.file);
-      const source = await readPdf(new Uint8Array(await readFile(filename)), entry.file);
-      const formReading = mapAcroForm(source);
-      const textReading = mapPageText(source);
+      const directory = path.join(corpusRoot, scenarioId);
+      const textSource = await readPdf(new Uint8Array(await readFile(path.join(directory, entry.file))), entry.file);
+      const formFile = entry.acroformFile ?? entry.file;
+      const formSource = await readPdf(new Uint8Array(await readFile(path.join(directory, formFile))), formFile);
+      const formReading = mapAcroForm(formSource);
+      const textReading = mapPageText(textSource);
       const reading = reconcileReadings(formReading, textReading);
       const mappedFields = new Set(Object.values(formReading.sources).flat().map((ref) => ref.fieldName).filter(Boolean));
-      const populated = source.fields.filter((field) => field.value === true || typeof field.value === 'string' && field.value.trim().length > 0);
+      const populated = formSource.fields.filter((field) => field.value === true || typeof field.value === 'string' && field.value.trim().length > 0);
       const unmappedPopulated = populated.filter((field) => !mappedFields.has(field.name));
-      const supportedTerms = source.formId === '20-19'
+      const supportedTerms = formSource.formId === '20-19'
         ? ['cashPortionCents', 'financedPortionCents', 'salesPriceCents', 'earnestMoneyCents', 'optionFeeCents', 'optionPeriod', 'closingDate', 'sellerConcessionsCents', 'titlePolicyPaidBy', 'hasHoa']
-        : source.formId === '39-11'
+        : formSource.formId === '39-11'
           ? ['salesPriceCents', 'closingDate', 'sellerConcessionsCents', 'optionPeriod']
           : [];
       const coveredTerms = new Set([...Object.keys(formReading.terms), ...Object.keys(textReading.terms)]);
       return {
         id: entry.id,
-        formId: source.formId,
-        formVersion: source.formVersion,
-        pageCount: source.pageCount,
-        fieldCount: source.fields.length,
-        pagesWithText: source.pages.filter((page) => page.status === 'parsed').length,
-        pagesNeedingReview: source.pages.filter((page) => page.status === 'needs_ocr').map((page) => page.n),
+        formId: formSource.formId,
+        formVersion: formSource.formVersion,
+        pageCount: textSource.pageCount,
+        pages: textSource.pages.map((page) => ({
+          n: page.n,
+          width: page.width,
+          height: page.height,
+          status: page.status,
+          imageUrl: `/api/scenarios/${scenarioId}/pdf/${entry.id}/page/${page.n}`,
+        })),
+        fieldCount: formSource.fields.length,
+        pagesWithText: textSource.pages.filter((page) => page.status === 'parsed').length,
+        pagesNeedingReview: textSource.pages.filter((page) => page.status === 'needs_ocr').map((page) => page.n),
         supportedTerms,
         notSpecifiedTerms: supportedTerms.filter((fieldPath) => !coveredTerms.has(fieldPath)),
         mappedTerms: Object.keys(reading.terms),

@@ -1,5 +1,5 @@
 {
-  "source": "amendment.pdf",
+  "source": "amendment-acroform.pdf",
   "pageCount": 2,
   "pages": [
     {
@@ -57,7 +57,7 @@
       "width": 612,
       "height": 792,
       "rotation": 0,
-      "textChars": 2784,
+      "textChars": 2734,
       "status": "parsed",
       "blocks": [
         {
@@ -1768,46 +1768,6 @@
             "y": 679.54,
             "w": 103.01,
             "h": 8.04
-          }
-        },
-        {
-          "text": "123 Demo Street, Austin, TX 78701",
-          "bbox": {
-            "page": 2,
-            "x": 233.854,
-            "y": 691.316,
-            "w": 143.014,
-            "h": 9
-          }
-        },
-        {
-          "text": "4",
-          "bbox": {
-            "page": 2,
-            "x": 39.729,
-            "y": 527.42,
-            "w": 8.46,
-            "h": 10
-          }
-        },
-        {
-          "text": "September 25",
-          "bbox": {
-            "page": 2,
-            "x": 437.128,
-            "y": 527.401,
-            "w": 56.717,
-            "h": 9
-          }
-        },
-        {
-          "text": "2026",
-          "bbox": {
-            "page": 2,
-            "x": 520.208,
-            "y": 526.812,
-            "w": 20.016,
-            "h": 9
           }
         }
       ]

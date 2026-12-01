@@ -2,6 +2,8 @@
 """Generate flattened S1-S3 PDF fixtures from one JSON spec. No network/API calls."""
 
 import json
+import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -17,13 +19,13 @@ SPEC = ROOT / "fixtures/pdf-corpus/corpus.json"
 OUTPUT = ROOT / "docs/reference/trec/synthetic/corpus"
 
 
-def make_pdf(source_name: str, output: Path, fields: dict[str, str], case_id: str, flatten: bool) -> None:
+def make_filled_pdf(source_name: str, output: Path, fields: dict[str, str], case_id: str) -> None:
     reader = PdfReader(str(FORMS / source_name))
     writer = PdfWriter()
     writer.append(reader)
     writer.insert_page(cover_page(writer), 0)
     for page in writer.pages[1:]:
-        writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=flatten)
+        writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=False)
     writer.add_metadata({
         "/Title": f"Synthetic sample: {case_id}",
         "/Subject": "Invented demo data; not for execution",
@@ -31,6 +33,26 @@ def make_pdf(source_name: str, output: Path, fields: dict[str, str], case_id: st
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("wb") as stream:
         writer.write(stream)
+
+
+def flatten_pdf(source: Path, output: Path, values: dict[str, str]) -> None:
+    ghostscript = shutil.which("gs")
+    if not ghostscript:
+        raise RuntimeError("Ghostscript (gs) is required to create and verify flattened PDF variants.")
+    subprocess.run([
+        ghostscript, "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite", "-dShowAnnots=true",
+        f"-sOutputFile={output}", str(source),
+    ], check=True)
+
+    flattened = PdfReader(str(output))
+    if flattened.get_fields():
+        raise RuntimeError(f"Flattening left interactive form fields in {output}.")
+    visible_text = "".join(page.extract_text() or "" for page in flattened.pages)
+    normalized_text = re.sub(r"[^a-z0-9]", "", visible_text.lower())
+    missing = [value for value in values.values() if value and not value.startswith("/")
+               and re.sub(r"[^a-z0-9]", "", value.lower()) not in normalized_text]
+    if missing:
+        raise RuntimeError(f"Flattened page text is missing visible values in {output}: {missing}")
 
 
 def render(pdf_path: Path, output_prefix: Path) -> list[str]:
@@ -69,10 +91,10 @@ def main() -> None:
         amendment = directory / "amendment.pdf"
         contract_acroform = directory / "contract-acroform.pdf"
         amendment_acroform = directory / "amendment-acroform.pdf"
-        make_pdf(case["contractForm"], contract, case["contractFields"], case["id"], flatten=True)
-        make_pdf(case["contractForm"], contract_acroform, case["contractFields"], case["id"], flatten=False)
-        make_pdf(case["amendmentForm"], amendment, case["amendmentFields"], case["id"], flatten=True)
-        make_pdf(case["amendmentForm"], amendment_acroform, case["amendmentFields"], case["id"], flatten=False)
+        make_filled_pdf(case["contractForm"], contract_acroform, case["contractFields"], case["id"])
+        make_filled_pdf(case["amendmentForm"], amendment_acroform, case["amendmentFields"], case["id"])
+        flatten_pdf(contract_acroform, contract, case["contractFields"])
+        flatten_pdf(amendment_acroform, amendment, case["amendmentFields"])
         contract_pages = render(contract, directory / "contract")
         amendment_pages = render(amendment, directory / "amendment")
         expected_path = (SPEC.parent / case["expected"]).resolve().relative_to(ROOT)

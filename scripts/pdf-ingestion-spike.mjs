@@ -15,7 +15,7 @@ try {
   const corpusIndex = JSON.parse(await readFile(corpusIndexPath, 'utf8'));
   for (const scenario of corpusIndex.cases) {
     for (const document of scenario.documents) {
-      examples.push([`${scenario.id}-${document.id}`, document.file, path.join(root, 'docs/reference/trec/synthetic/corpus', scenario.id)]);
+      examples.push([`${scenario.id}-${document.id}`, document.acroformFile ?? document.file, path.join(root, 'docs/reference/trec/synthetic/corpus', scenario.id)]);
     }
   }
 } catch (error) {

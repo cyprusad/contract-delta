@@ -8,7 +8,7 @@ node scripts/pdf-ingestion-spike.mjs
 
 The committed inputs are the synthetic S3 contract and amendment in `../synthetic/`; both are based on the locally stored TREC 20-19 and 39-11 forms. The PDFs include a synthetic cover, so the dump's one-based physical page number includes that cover.
 
-| Synthetic flattened input | Pages | AcroForm fields | Page text characters | Rotation |
+| Synthetic filled AcroForm input | Pages | AcroForm fields | Static page text characters | Rotation |
 | --- | ---: | ---: | ---: | --- |
 | TREC 20-19 contract | 13 | 280 | 43,979 | 0° on all pages |
 | TREC 39-11 amendment | 2 | 51 | 3,084 | 0° on all pages |
@@ -17,7 +17,7 @@ The committed inputs are the synthetic S3 contract and amendment in `../syntheti
 
 ## Reader implications
 
-- Static page text and AcroForm widget values arrive through separate PDF.js APIs. On unflattened forms, `getTextContent()` does not include widget values; the flattened corpus writes field appearances into page content so the text path can read them independently.
+- Static page text and AcroForm widget values arrive through separate PDF.js APIs. The filled AcroForm source keeps widgets; the flattened corpus removes all widgets and bakes their visible appearances into page content for the independent text path.
 - `page.view`, text transforms, and annotation rectangles provide PDF-point boxes with one-based pages and bottom-left origin. P11 checks a 90-degree rotated viewport; CropBox-specific cases remain to add before claiming broad rotated/CropBox support.
 - The spike includes the synthetic cover pages. Production `SourceDocument` conversion must identify the TREC form and its printed version from the source pages rather than mistake the cover for a form page.
 
@@ -56,14 +56,14 @@ The current S3 sample parses its populated cash portion ($82,500) and sales pric
 
 ## P2.2 synthetic PDF corpus (initial S1-S3 set complete)
 
-`fixtures/pdf-corpus/corpus.json` is the single deterministic fill specification. Regenerate the filled, flattened PDF pairs and 72-DPI page images with:
+`fixtures/pdf-corpus/corpus.json` is the single deterministic fill specification. Regenerate the filled, flattened PDF pairs and 72-DPI page images with Python 3, `pypdf`, Poppler (`pdftoppm`), and Ghostscript (`gs`):
 
 ```sh
 python3 scripts/generate_pdf_corpus.py
 node scripts/pdf-ingestion-spike.mjs
 ```
 
-The generated corpus lives under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes both an AcroForm-filled PDF and a flattened PDF; both have the synthetic cover and no signatures. Page PNGs are rendered from the flattened variants. No model API is involved. PDF.js reads values such as the contract price from flattened page text and also reports AcroForm values separately.
+The generated corpus lives under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes an AcroForm-filled PDF and a genuinely flattened PDF. Ghostscript removes the widgets; generation fails unless the flattened file has no fields and its visible text contains the filled values. Both variants have the synthetic cover and no signatures. Page PNGs are rendered from the flattened variants. No model API is involved.
 
 | Scenario | Synthetic contract + amendment | PDF.js text chars (contract / amendment) |
 | --- | --- | ---: |
@@ -90,13 +90,13 @@ Current result: **93/93 checks pass**, covering P01-P11 across S1-S3. Form-only 
 
 ## P2.3 reader and reconciliation foundation (implemented; model parity not run)
 
-`readPdf` now converts in-memory bytes to `SourceDocument`, while `toClauseText` reconstructs page text in visual order. For flattened PDFs, page text includes field appearances; for unflattened forms, PDF.js still returns widget values separately, so the independent text path may lack them. `extractPdfContract` sends only reconstructed text through the existing term extractor, attaches page citations, and reconciles it against the AcroForm reading. `reconcileReadings` preserves matching citations and marks differing values as unclear for human review.
+`readPdf` now converts in-memory bytes to `SourceDocument`, while `toClauseText` reconstructs page text in visual order. For flattened PDFs, page text includes field appearances; for unflattened forms, PDF.js returns widget values separately. `extractPdfContract` sends only reconstructed text through the existing term extractor, attaches page citations, and reconciles it against the AcroForm reading. The PDF coverage API also reconciles the independent deterministic page-text and form readers. Live analysis currently sends flattened page text through the existing pipeline and attaches page citations, but does not yet reconcile AcroForm values into the returned `AnalysisResult` or downstream findings. `reconcileReadings` preserves matching citations and marks differing values as unclear for human review.
 
 Live mode uses reconstructed PDF page text with the existing extraction pipeline and attaches page references to matching citations. Cached mode remains available without a model call. Deterministic AcroForm and page-text readings reconcile field by field; disagreements remain `unclear` and preserve both references. The evaluator confirms the shared deal-term values on the synthetic set; no LLM parity run was made to conserve the remaining model balance.
 
 ## P2.4 UI (implemented for the demo)
 
-The document view reports pages parsed vs needing review, scoped terms read, fields not specified, and populated fields outside the current schema. It shows `Both agree`, `Disagree`, `Form only`, or `Text only` per term. Each reading links to its source PDF page in a new browser tab. The S3 image highlight remains hand-mapped.
+The document view reports pages parsed vs needing review, scoped terms read, fields not specified, and populated fields outside the current schema. It shows `Both agree`, `Disagree`, `Form only`, or `Text only` per term. Selecting a term or a finding from the changes table opens its rendered page with form and text citation boxes; page navigation and an original-PDF link are available.
 
 ## P2.5 evaluation and claims (synthetic checks complete)
 

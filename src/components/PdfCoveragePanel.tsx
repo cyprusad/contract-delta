@@ -1,4 +1,9 @@
-import type { DealTerms, AnalysisResult } from '@/lib/types';
+"use client";
+
+import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
+import type { DealTerms, AnalysisResult, Citation } from '@/lib/types';
+import type { BBox, SourceRef } from '@/lib/documents/types';
 type DateTerm = NonNullable<DealTerms['closingDate']['value']>;
 
 type PdfSummary = {
@@ -7,6 +12,7 @@ type PdfSummary = {
     formId: string;
     formVersion: string | null;
     pageCount: number;
+    pages: Array<{ n: number; width: number; height: number; status: 'parsed' | 'needs_ocr'; imageUrl: string }>;
     fieldCount: number;
     pagesWithText: number;
     pagesNeedingReview: number[];
@@ -24,7 +30,19 @@ type PdfSummary = {
 };
 type PdfLinks = { id: string; label: string; url: string }[];
 
-export function PdfCoveragePanel({ summary, links, result }: { summary: PdfSummary | null; links?: PdfLinks; result: AnalysisResult }) {
+export function PdfCoveragePanel({ summary, links, result, selectedField }: { summary: PdfSummary | null; links?: PdfLinks; result: AnalysisResult; selectedField: string | null }) {
+  const [selection, setSelection] = useState<{ docId: string; page: number; term: string } | null>(null);
+  useEffect(() => {
+    if (!summary || !selectedField) return;
+    for (const document of summary.documents) {
+      if (!document.mappedTerms.includes(selectedField)) continue;
+      const key = selectedField as keyof DealTerms;
+      const sources = [...(document.formTerms[key]?.citations ?? []), ...(document.textTerms[key]?.citations ?? [])]
+        .map((citation) => citation.source).filter((source): source is SourceRef => Boolean(source));
+      const page = sources.find((source) => source.bbox)?.page ?? sources[0]?.page;
+      if (page) { setSelection({ docId: document.id, page, term: selectedField }); return; }
+    }
+  }, [summary, selectedField]);
   if (!summary?.documents.length) return null;
   return <section aria-label="PDF extraction coverage" className="mb-4 space-y-3">
     <div className="flex flex-wrap gap-2">{links?.map((pdf) => <a key={pdf.id} href={pdf.url} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">{pdf.label} ↗</a>)}</div>
@@ -49,16 +67,58 @@ export function PdfCoveragePanel({ summary, links, result }: { summary: PdfSumma
           const documentValue = hasPageText ? textValue : formValue;
           const matchesAnalysis = documentValue !== null && documentValue !== undefined && analysisValue !== null && analysisValue !== undefined && sameTermValue(documentValue, analysisValue);
           const pdfUrl = links?.find((link) => link.id === pdf.id)?.url;
-          const page = pdf.formTerms[key]?.citations[0]?.source?.page ?? pdf.textTerms[key]?.citations[0]?.source?.page;
+          const refs = [...(pdf.formTerms[key]?.citations ?? []), ...(pdf.textTerms[key]?.citations ?? [])]
+            .map((citation) => citation.source).filter((source): source is SourceRef => Boolean(source));
+          const page = refs.find((source) => source.bbox)?.page ?? refs[0]?.page;
           const status = agree ? 'Both agree' : both ? 'Disagree' : hasForm ? 'Form only' : hasPageText ? 'Text only' : 'Not mapped';
           const style = agree ? 'bg-emerald-50 text-emerald-800' : both ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600';
-          return <li key={fieldPath} className="flex flex-wrap items-center justify-between gap-2"><span className="font-medium text-slate-800">{fieldPath}: {formatValue(hasForm ? formValue : textValue)}</span><div className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 font-semibold ${style}`}>{status}</span>{pdfUrl && page && <a href={`${pdfUrl}#page=${page}`} target="_blank" rel="noreferrer" className="font-semibold text-blue-800 underline">p. {page}</a>}</div>{both && !agree && <span className="w-full text-amber-900">Form: {formatValue(formValue)} · Page text: {formatValue(textValue)}</span>}{hasPageText && <span className={`w-full ${matchesAnalysis ? 'text-slate-500' : 'text-amber-900'}`}>{matchesAnalysis ? 'Cached analysis agrees.' : `Cached analysis: ${formatValue(analysisValue)}`}</span>}</li>;
+          return <li key={fieldPath} className="flex flex-wrap items-center justify-between gap-2"><button type="button" onClick={() => page && setSelection({ docId: pdf.id, page, term: fieldPath })} className="text-left font-medium text-blue-800 underline decoration-dotted underline-offset-2">{fieldPath}: {formatValue(hasForm ? formValue : textValue)}</button><div className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 font-semibold ${style}`}>{status}</span>{pdfUrl && page && <a href={`${pdfUrl}#page=${page}`} target="_blank" rel="noreferrer" className="font-semibold text-blue-800 underline">Open PDF p. {page} ↗</a>}</div>{both && !agree && <span className="w-full text-amber-900">Form: {formatValue(formValue)} · Page text: {formatValue(textValue)}</span>}{hasPageText && <span className={`w-full ${matchesAnalysis ? 'text-slate-500' : 'text-amber-900'}`}>{matchesAnalysis ? 'Cached analysis agrees.' : `Cached analysis: ${formatValue(analysisValue)}`}</span>}</li>;
         })}</ul>}
+        {selection?.docId === pdf.id && <PdfPageViewer document={pdf} selection={selection} onNavigate={(page) => setSelection({ ...selection, page })} pdfUrl={links?.find((link) => link.id === pdf.id)?.url} />}
         <details className="mt-2"><summary className="cursor-pointer font-medium">Show unmapped populated fields</summary><ul className="mt-2 max-h-32 space-y-1 overflow-auto">{pdf.unmappedPopulatedFields.map((field, index) => <li key={`${field.name}-${index}`} className="break-words">p. {field.page} · {field.name}: {String(field.value)}</li>)}</ul></details>
         {pdf.warnings.length > 0 && <p className="mt-2 text-amber-900">{pdf.warnings.join(' ')}</p>}
       </article>;
     })}</div>
   </section>;
+}
+
+function PdfPageViewer({
+  document,
+  selection,
+  onNavigate,
+  pdfUrl,
+}: {
+  document: PdfSummary['documents'][number];
+  selection: { docId: string; page: number; term: string };
+  onNavigate: (page: number) => void;
+  pdfUrl?: string;
+}) {
+  const page = document.pages.find((item) => item.n === selection.page);
+  if (!page) return null;
+  const citations = [document.formTerms[selection.term as keyof DealTerms], document.textTerms[selection.term as keyof DealTerms]]
+    .flatMap((cited) => cited?.citations ?? []) as Citation[];
+  const boxes = citations.flatMap((citation) => citation.source?.bbox ? [{ bbox: citation.source.bbox, method: citation.source.method }] : []);
+  return <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <div><p className="font-semibold text-slate-900">{selection.term} · page {page.n} of {document.pageCount}</p><p className="text-[11px] text-slate-500">Blue: Form field · amber: Page text</p></div>
+      <div className="flex gap-1"><button type="button" disabled={page.n <= 1} onClick={() => onNavigate(page.n - 1)} className="rounded border px-2 py-1 disabled:opacity-40">Previous</button><button type="button" disabled={page.n >= document.pageCount} onClick={() => onNavigate(page.n + 1)} className="rounded border px-2 py-1 disabled:opacity-40">Next</button></div>
+    </div>
+    <div className="relative mx-auto w-full max-w-[760px] overflow-hidden border border-slate-300 bg-white shadow-sm">
+      <img src={page.imageUrl} alt={`TREC ${document.formId} page ${page.n}`} className="block h-auto w-full" />
+      {boxes.filter(({ bbox }) => bbox.page === page.n).map(({ bbox, method }, index) => <div key={`${method}-${index}`} aria-label={`${method} citation highlight`} className={`pointer-events-none absolute border-2 ${method === 'acroform' ? 'border-sky-600 bg-sky-300/20' : 'border-amber-500 bg-amber-300/20'}`} style={bboxStyle(bbox, page.width, page.height)} />)}
+    </div>
+    {boxes.length === 0 && <p className="mt-2 text-amber-900">The citation has no page geometry to highlight.</p>}
+    {pdfUrl && <a href={pdfUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-blue-800 underline">Open original PDF ↗</a>}
+  </div>;
+}
+
+function bboxStyle(bbox: BBox, width: number, height: number): CSSProperties {
+  return {
+    left: `${bbox.x / width * 100}%`,
+    top: `${(1 - (bbox.y + bbox.h) / height) * 100}%`,
+    width: `${bbox.w / width * 100}%`,
+    height: `${bbox.h / height * 100}%`,
+  };
 }
 
 function sameTermValue(a: unknown, b: unknown): boolean {
