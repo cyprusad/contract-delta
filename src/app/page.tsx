@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AnalysisResult, DealTerms } from '@/lib/types';
 import { ChangesTable } from '@/components/ChangesTable';
 import { ClosingTimeline } from '@/components/ClosingTimeline';
@@ -13,7 +13,9 @@ type AnalysisProgress = { stage: 'extracting' | 'amending' | 'explaining'; compl
 
 export default function Home() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
-  const [scenarioId, setScenarioId] = useState('');
+  // The default is known up front, so cached loading can start in parallel
+  // with the scenario menu request instead of waiting for it to finish.
+  const [scenarioId, setScenarioId] = useState('s3-option-past-closing');
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [pdfSummary, setPdfSummary] = useState<PdfSummaryData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -27,6 +29,8 @@ export default function Home() {
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [pdfDiffField, setPdfDiffField] = useState<keyof DealTerms | null>(null);
   const [progress, setProgress] = useState<AnalysisProgress | null>(null);
+  const cachedReviews = useRef(new Map<string, AnalysisResult>());
+  const cachedPdfSummaries = useRef(new Map<string, PdfSummaryData>());
 
   useEffect(() => {
     let active = true;
@@ -36,7 +40,9 @@ export default function Home() {
     }).then((data) => {
       if (!active) return;
       setScenarios(data.scenarios);
-      setScenarioId((current) => current || data.scenarios.find((item) => item.id === 's3-option-past-closing')?.id || data.scenarios[0]?.id || '');
+      setScenarioId((current) => data.scenarios.some((item) => item.id === current)
+        ? current
+        : data.scenarios.find((item) => item.id === 's3-option-past-closing')?.id || data.scenarios[0]?.id || '');
       if (!data.scenarios.length) { setLoading(false); setError('No sample scenarios are available.'); }
     }).catch((reason: unknown) => {
       if (active) { setLoading(false); setError(messageOf(reason)); }
@@ -46,6 +52,14 @@ export default function Home() {
 
   const loadScenario = useCallback(async (selectedId: string, selectedMode: 'cached' | 'live', key = '') => {
     const isLive = selectedMode === 'live';
+    if (!isLive && cachedReviews.current.has(selectedId)) {
+      setResult(cachedReviews.current.get(selectedId)!);
+      setPdfSummary(cachedPdfSummaries.current.get(selectedId) ?? null);
+      setVersionIndex(Math.max(1, cachedReviews.current.get(selectedId)!.versions.length - 1));
+      setCompareOriginal(false); setSelectedField(null); setPdfDiffField(null);
+      setError(''); setLoading(false); setLiveFallbackNotice('');
+      return;
+    }
     let cachedFallbackAvailable = false;
     let cachedPdfReadings: PdfSummaryData | null = null;
     setLoading(!isLive); setError(''); setLiveFallbackNotice(''); setLiveRefreshing(isLive);
@@ -81,15 +95,33 @@ export default function Home() {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (selectedMode === 'live') headers.Accept = 'text/event-stream';
       if (selectedMode === 'live') headers['x-demo-passcode'] = key;
-      const analysisPromise = fetch('/api/analyze', {
-        method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
-      }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
+      const analysisPromise = selectedMode === 'cached'
+        ? fetch(`/cached-review/${encodeURIComponent(selectedId)}.analysis.json`, { cache: 'force-cache' })
+          .then(async (response) => {
+            if (!response.ok) throw new Error('The saved review is unavailable.');
+            return await response.json() as AnalysisResult;
+          })
+        : fetch('/api/analyze', {
+          method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
+        }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
       const pdfSummaryPromise = cachedPdfReadings
         ? Promise.resolve(cachedPdfReadings)
-        : fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`).then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null);
-      const [data, pdfReadings] = await Promise.all([analysisPromise, pdfSummaryPromise]);
-      if (pdfReadings) setPdfSummary(pdfReadings);
+        : selectedMode === 'cached'
+          ? fetch(`/cached-review/${encodeURIComponent(selectedId)}.pdf-summary.json`, { cache: 'force-cache' }).then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null)
+          : fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`).then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null);
+      // The review itself does not depend on the PDF coverage summary. Render
+      // it as soon as analysis arrives, and let the summary finish in the
+      // background for the annotated PDF overlay.
+      const data = await analysisPromise;
+      if (!isLive) cachedReviews.current.set(selectedId, data);
       setResult(data); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null); setPdfDiffField(null);
+      setLoading(false);
+      void pdfSummaryPromise.then((pdfReadings) => {
+        if (pdfReadings) {
+          if (!isLive) cachedPdfSummaries.current.set(selectedId, pdfReadings);
+          setPdfSummary(pdfReadings);
+        }
+      });
     } catch (reason) {
       if (isLive) {
         const detail = messageOf(reason);

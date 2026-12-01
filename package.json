@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "cache:refresh": "node scripts/refresh-cached-review.mjs",
     "test": "vitest run",
     "eval": "JITI_TSCONFIG_PATHS=true jiti scripts/eval.ts",
     "eval:cases": "JITI_TSCONFIG_PATHS=true jiti scripts/eval-cases.ts",
