@@ -153,11 +153,21 @@ function applyPdfReadingsToCached(result: AnalysisResult, scenario: NonNullable<
     terms: structuredClone(version.terms),
   }));
 
+  const pdfBackedTerms = new Set<string>();
   for (const [documentIndex, document] of documents.entries()) {
     const version = versions[documentIndex];
     if (!version) continue;
+    if (documentIndex > 0) {
+      const previous = versions[documentIndex - 1];
+      for (const fieldPath of pdfBackedTerms) {
+        (version.terms as Record<string, unknown>)[fieldPath] = previous.terms[fieldPath as keyof typeof previous.terms];
+      }
+    }
     for (const [fieldPath, term] of Object.entries(document.reading.terms)) {
-      if (term) (version.terms as Record<string, unknown>)[fieldPath] = term;
+      if (term) {
+        (version.terms as Record<string, unknown>)[fieldPath] = term;
+        pdfBackedTerms.add(fieldPath);
+      }
     }
   }
 
