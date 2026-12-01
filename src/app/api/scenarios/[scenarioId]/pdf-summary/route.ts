@@ -83,7 +83,8 @@ export async function GET(
       };
     }));
     return NextResponse.json({ documents }, { headers: { 'Cache-Control': 'private, max-age=300' } });
-  } catch {
+  } catch (error) {
+    console.error(`[pdf-summary] failed for ${scenarioId}:`, error);
     return NextResponse.json({ error: 'PDF extraction summary is unavailable.' }, { status: 500 });
   }
 }
