@@ -18,6 +18,8 @@ export default function Home() {
   const [pdfSummary, setPdfSummary] = useState<PdfSummaryData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [liveRefreshing, setLiveRefreshing] = useState(false);
+  const [liveFallbackNotice, setLiveFallbackNotice] = useState('');
   const [mode, setMode] = useState<'cached' | 'live'>('cached');
   const [passcode, setPasscode] = useState('');
   const [versionIndex, setVersionIndex] = useState(1);
@@ -43,22 +45,60 @@ export default function Home() {
   }, []);
 
   const loadScenario = useCallback(async (selectedId: string, selectedMode: 'cached' | 'live', key = '') => {
-    setLoading(true); setError(''); setResult(null); setPdfSummary(null); setPdfDiffField(null);
-    setProgress(selectedMode === 'live' ? { stage: 'extracting', completed: 0, total: 5, message: 'Connecting to analysis pipeline' } : null);
+    const isLive = selectedMode === 'live';
+    let cachedFallbackAvailable = false;
+    let cachedPdfReadings: PdfSummaryData | null = null;
+    setLoading(!isLive); setError(''); setLiveFallbackNotice(''); setLiveRefreshing(isLive);
+    if (!isLive) { setResult(null); setPdfSummary(null); setPdfDiffField(null); }
+    setProgress(isLive ? { stage: 'extracting', completed: 0, total: 5, message: 'Connecting to analysis pipeline' } : null);
     try {
+      if (isLive) {
+        // Load the committed snapshot first so the review remains usable while
+        // a slow or failed model request is in flight.
+        const [cachedData, cachedPdfData] = await Promise.all([
+          fetch('/api/analyze', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scenarioId: selectedId, mode: 'cached' }),
+          }).then(async (response) => response.ok ? await response.json() as AnalysisResult : null).catch(() => null),
+          fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`)
+            .then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null),
+        ]);
+        if (cachedData) {
+          cachedFallbackAvailable = true;
+          setResult(cachedData);
+          setVersionIndex(Math.max(1, cachedData.versions.length - 1));
+          setCompareOriginal(false);
+          setSelectedField(null);
+          setPdfDiffField(null);
+          setLoading(false);
+        }
+        if (cachedPdfData) {
+          cachedPdfReadings = cachedPdfData;
+          setPdfSummary(cachedPdfData);
+        }
+      }
+
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (selectedMode === 'live') headers.Accept = 'text/event-stream';
       if (selectedMode === 'live') headers['x-demo-passcode'] = key;
       const analysisPromise = fetch('/api/analyze', {
         method: 'POST', headers, body: JSON.stringify({ scenarioId: selectedId, mode: selectedMode }),
       }).then((response) => readAnalysisResponse(response, (nextProgress) => setProgress(nextProgress)));
-      const pdfSummaryPromise = fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`).then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null);
+      const pdfSummaryPromise = cachedPdfReadings
+        ? Promise.resolve(cachedPdfReadings)
+        : fetch(`/api/scenarios/${encodeURIComponent(selectedId)}/pdf-summary`).then(async (response) => response.ok ? await response.json() as PdfSummaryData : null).catch(() => null);
       const [data, pdfReadings] = await Promise.all([analysisPromise, pdfSummaryPromise]);
-      setPdfSummary(pdfReadings); setResult(data); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null);
+      if (pdfReadings) setPdfSummary(pdfReadings);
+      setResult(data); setVersionIndex(Math.max(1, data.versions.length - 1)); setCompareOriginal(false); setSelectedField(null); setPdfDiffField(null);
     } catch (reason) {
-      setError(messageOf(reason));
+      if (isLive) {
+        const detail = messageOf(reason);
+        setLiveFallbackNotice(cachedFallbackAvailable
+          ? `Live analysis did not finish. The saved analysis is still available below. ${detail}`
+          : `Live analysis did not finish. ${detail}`);
+      } else setError(messageOf(reason));
     } finally {
-      setLoading(false); setProgress(null);
+      setLoading(false); setProgress(null); setLiveRefreshing(false);
     }
   }, []);
 
@@ -121,6 +161,9 @@ export default function Home() {
     </header>
 
     <div role="note" className="mb-5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"><p className="font-medium">Demo: compare contract changes, inspect source evidence, and check closing deadlines.</p><p className="mt-1 text-xs">Cached mode loads a saved analysis. Run live analyzes the bundled PDF documents.</p></div>
+
+    {liveRefreshing && <section role="status" className="mb-5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"><p className="font-semibold">Live analysis is running. The saved scenario stays on screen until the new result is ready.</p>{progress && <LiveProgress progress={progress} />}</section>}
+    {liveFallbackNotice && <section role="status" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"><p className="font-semibold">Showing the saved scenario.</p><p className="mt-1">{liveFallbackNotice}</p></section>}
 
     {scenario && <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><div><h2 className="text-xl font-semibold">{scenario.title}</h2><p className="text-sm text-slate-600">{scenario.description}</p></div><span className="text-xs text-slate-500">{result ? `${result.meta.ms} ms · ${result.meta.tokens.toLocaleString()} tokens · ${result.meta.promptVersion}` : 'Sample review'}</span></div>}
 

@@ -6,7 +6,7 @@
 
 - Open the app and select **S3 — Option period past closing**.
 - Use **Cached** for a fast, repeatable walkthrough. It loads the saved analysis without model calls.
-- If you want a fresh analysis, select **Run live** and enter the Vercel demo passcode before presenting. Allow time for the run to finish first.
+- If you want a fresh analysis, select **Run live** and enter the Vercel demo passcode. The saved result stays visible while it runs and remains available if the live request fails.
 - Start with the **Changes** table visible. Keep the annotated PDF overlay closed until the evidence section.
 
 ## Walkthrough · about two minutes

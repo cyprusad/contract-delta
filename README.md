@@ -38,7 +38,7 @@ term diffs → deterministic rules → plain-language explanations → review UI
 
 The model extracts the words and cites their clauses. Code parses money into integer cents, resolves dates, compares versions, and runs the rule checks. Missing or unclear values remain visible as missing or unclear; unmapped changes go to human review.
 
-The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, review findings, and before/after closing timelines. Selecting a changed term opens an in-app PDF overlay with before/after source boxes, quoted evidence, and related checks. The overlay stays in the app and marks all findings on each PDF. Cached analyses remain available when OpenRouter is unavailable.
+The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, review findings, and before/after closing timelines. Selecting a changed term opens an in-app PDF overlay with before/after source boxes, quoted evidence, and related checks. The overlay stays in the app and marks all findings on each PDF. Run live preloads the saved analysis and keeps it visible while models run; if the live request fails, the saved result remains on screen.
 
 ## Scenarios and evaluation
 
