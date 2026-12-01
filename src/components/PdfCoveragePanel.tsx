@@ -25,6 +25,7 @@ type PdfSummary = {
     populatedFieldCount: number;
     unmappedPopulatedCount: number;
     unmappedPopulatedFields: Array<{ name: string; value: string | boolean; page: number }>;
+    notAnalyzedFields: Array<{ name: string; page: number; populated: boolean; value: string | boolean | null }>;
     warnings: string[];
   }>;
 };
@@ -111,7 +112,7 @@ export function PdfCoveragePanel({ summary, links, result, selectedField }: { su
           );
         })}</ul>}
         {selection?.docId === pdf.id && <PdfPageViewer document={pdf} selection={selection} onNavigate={(page) => setSelection({ ...selection, page })} pdfUrl={links?.find((link) => link.id === pdf.id)?.url} />}
-        <details className="mt-2"><summary className="cursor-pointer font-medium">Show unmapped populated fields</summary><ul className="mt-2 max-h-32 space-y-1 overflow-auto">{pdf.unmappedPopulatedFields.map((field, index) => <li key={`${field.name}-${index}`} className="break-words">p. {field.page} · {field.name}: {String(field.value)}</li>)}</ul></details>
+        <details className="mt-2"><summary className="cursor-pointer font-medium">Show fields not analyzed · {pdf.notAnalyzedFields.length}</summary><ul className="mt-2 max-h-48 space-y-1 overflow-auto">{pdf.notAnalyzedFields.map((field, index) => <li key={`${field.name}-${index}`} className="break-words">p. {field.page} · {field.name} · {field.populated ? `filled: ${String(field.value)}` : 'blank'}</li>)}</ul></details>
         {pdf.warnings.length > 0 && <p className="mt-2 text-amber-900">{pdf.warnings.join(' ')}</p>}
       </article>;
     })}</div>

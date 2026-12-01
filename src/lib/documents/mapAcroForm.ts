@@ -31,6 +31,17 @@ const AMENDMENT_FIELD_NAMES = {
   amendmentSellerConcessions: 'undefined_4',
 } as const;
 
+/** Exact form fields covered by verified mappings, including currently blank fields. */
+export function mappedAcroFormFieldNames(document: SourceDocument): string[] {
+  const fields = document.formId === '20-19'
+    ? Object.values(CONTRACT_FIELD_NAMES)
+    : document.formId === '39-11'
+      ? Object.values(AMENDMENT_FIELD_NAMES)
+      : [];
+  const present = new Set(document.fields.map((field) => field.name));
+  return [...new Set(fields.filter((fieldName) => present.has(fieldName)))];
+}
+
 /** Map only fields with label/position verification in the P2.1 inventory. */
 export function mapAcroForm(document: SourceDocument): Reading {
   const terms: Partial<DealTerms> = {};

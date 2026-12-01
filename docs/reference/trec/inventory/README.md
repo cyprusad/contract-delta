@@ -96,7 +96,7 @@ Live mode uses reconstructed PDF page text with the existing extraction pipeline
 
 ## P2.4 UI (implemented for the demo)
 
-The document view reports pages parsed vs needing review, scoped terms read, fields not specified, and populated fields outside the current schema. It shows `Both agree`, `Disagree`, `Form only`, or `Text only` per term. Selecting a term or a finding from the changes table opens its rendered page with form and text citation boxes; page navigation and an original-PDF link are available.
+The document view reports pages parsed vs needing review, scoped terms read, fields not specified, and populated fields outside the current schema. It shows `Both agree`, `Disagree`, `Form only`, `Text only`, or `Needs review` per term. Selecting a term or a finding from the changes table opens its rendered page with form and text citation boxes; page navigation and an original-PDF link are available. A collapsed field inventory lists every AcroForm field outside the verified mapping, including blank fields, with its page and filled/blank state.
 
 ## P2.5 evaluation and claims (synthetic checks complete)
 

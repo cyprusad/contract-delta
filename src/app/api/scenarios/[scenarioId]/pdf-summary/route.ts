@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextResponse, type NextRequest } from 'next/server';
-import { mapAcroForm } from '@/lib/documents/mapAcroForm';
+import { mapAcroForm, mappedAcroFormFieldNames } from '@/lib/documents/mapAcroForm';
 import { mapPageText } from '@/lib/documents/mapPageText';
 import { reconcileReadings } from '@/lib/documents/reconcile';
 import { readPdf } from '@/lib/documents/readPdf';
@@ -31,9 +31,15 @@ export async function GET(
       const formReading = mapAcroForm(formSource);
       const textReading = mapPageText(textSource);
       const reading = reconcileReadings(formReading, textReading);
-      const mappedFields = new Set(Object.values(formReading.sources).flat().map((ref) => ref.fieldName).filter(Boolean));
+      const mappedFields = new Set(mappedAcroFormFieldNames(formSource));
       const populated = formSource.fields.filter((field) => field.value === true || typeof field.value === 'string' && field.value.trim().length > 0);
       const unmappedPopulated = populated.filter((field) => !mappedFields.has(field.name));
+      const notAnalyzedFields = formSource.fields.filter((field) => !mappedFields.has(field.name)).map((field) => ({
+        name: field.name,
+        page: field.bbox.page,
+        populated: field.value === true || typeof field.value === 'string' && field.value.trim().length > 0,
+        value: typeof field.value === 'string' ? field.value.slice(0, 140) : field.value,
+      }));
       const supportedTerms = formSource.formId === '20-19'
         ? ['cashPortionCents', 'financedPortionCents', 'salesPriceCents', 'earnestMoneyCents', 'optionFeeCents', 'optionPeriod', 'closingDate', 'sellerConcessionsCents', 'titlePolicyPaidBy', 'hasHoa']
         : formSource.formId === '39-11'
@@ -68,6 +74,7 @@ export async function GET(
           value: typeof field.value === 'string' ? field.value.slice(0, 140) : field.value,
           page: field.bbox.page,
         })),
+        notAnalyzedFields,
         warnings: [...formReading.warnings, ...textReading.warnings, ...reading.warnings],
       };
     }));
