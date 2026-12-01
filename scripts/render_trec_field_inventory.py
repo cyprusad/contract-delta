@@ -34,7 +34,7 @@ def main() -> None:
         writer.append(reader)
         fields_by_page = {}
         for item in dump["fields"]:
-            page_number = item["bbox"]["page"] - 2  # dumps came from the synthetic packet with its cover
+            page_number = item["bbox"]["page"] - 1  # source PDF page numbers are one-based
             if page_number < 0 or page_number >= len(writer.pages):
                 continue
             if item["type"] in {"checkbox", "radio", "text", "choice"}:

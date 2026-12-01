@@ -7,12 +7,7 @@ network or model API calls. Requires pypdf (see requirements-docs.txt).
 
 from pathlib import Path
 
-from pypdf import PageObject, PdfReader, PdfWriter
-from pypdf.generic import (
-    DecodedStreamObject,
-    DictionaryObject,
-    NameObject,
-)
+from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / "docs/reference/trec"
@@ -29,38 +24,12 @@ SYNTHETIC = {
 }
 
 
-def cover_page(writer: PdfWriter):
-    """Make a simple first page so the synthetic status is visible in a PDF viewer."""
-    page = PageObject.create_blank_page(None, width=612, height=792)
-    font = DictionaryObject(
-        {
-            NameObject("/Type"): NameObject("/Font"),
-            NameObject("/Subtype"): NameObject("/Type1"),
-            NameObject("/BaseFont"): NameObject("/Helvetica"),
-        }
-    )
-    font_ref = writer._add_object(font)
-    page[NameObject("/Resources")] = DictionaryObject(
-        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font_ref})}
-    )
-    stream = DecodedStreamObject()
-    stream.set_data(
-        b"BT /F1 22 Tf 56 690 Td (SYNTHETIC SAMPLE - NOT FOR EXECUTION) Tj "
-        b"/F1 13 Tf 0 -42 Td (All names, dates, amounts, and property details are invented.) Tj "
-        b"0 -28 Td (No signatures or initials are provided.) Tj "
-        b"0 -50 Td (Created locally by deterministic form filling; no model API used.) Tj ET"
-    )
-    page[NameObject("/Contents")] = writer._add_object(stream)
-    return page
-
-
 def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
     source = FORMS / source_name
     reader = PdfReader(str(source))
     writer = PdfWriter()
     writer.append(reader)
-    writer.insert_page(cover_page(writer), 0)
-    for page in writer.pages[1:]:
+    for page in writer.pages:
         writer.update_page_form_field_values(
             page,
             field_values,

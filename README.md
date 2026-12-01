@@ -2,7 +2,7 @@
 
 A local prototype for reviewing changes between synthetic Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, runs deterministic checks for date and money relationships, and summarizes potential closing impacts.
 
-This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes a rendered synthetic TREC packet for S3 as visual evidence; its highlight is hand-mapped. A local PDF.js reader and partial field mappings are being built against the generated S1-S3 corpus. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
+This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes filled synthetic TREC contract and amendment PDFs for S1-S3; values are visible on the form pages and the PDFs open inline in the browser. A local PDF.js reader and partial field mappings are built against this generated corpus. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
 
 ## Run locally
 
@@ -56,7 +56,7 @@ The evaluation is only a small synthetic diagnostic. In the latest three-repeat 
 
 ## Texas forms and source material
 
-The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. Appendix B PDF ingestion is in progress: PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, live pipeline reconciliation, review findings for disagreements, page-image highlights, PDF links, coverage UI, and no-model S1–S3 checks are in place. Live runs use the existing approved-model calls on flattened PDF text and reconcile the independent form reading; cached runs remain available without model calls. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
+The repository includes official TREC reference PDFs for a focused resale workflow set, unsigned synthetic fills, and a generated S1–S3 PDF corpus. See [`docs/reference/trec/README.md`](docs/reference/trec/README.md) and the [reader inventory](docs/reference/trec/inventory/README.md) for versions, sources, mappings, and limitations. PDF.js reads page text, AcroForm values, and source geometry locally; partial 20-19/39-11 mappings, live pipeline reconciliation, review findings for disagreements, page-image highlights, inline PDF links, coverage UI, and no-model S1–S3 checks are in place. Live runs use the existing approved-model calls on flattened PDF text and reconcile the independent form reading; cached runs remain available without model calls. Confirm form versions, terms, field coverage, and day-counting behavior before adapting the schema to real forms.
 
 ## Known limits
 

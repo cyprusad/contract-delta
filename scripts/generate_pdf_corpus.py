@@ -12,7 +12,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf._page import PageObject
 from pypdf.generic import DecodedStreamObject, NameObject
 
-from fill_synthetic_trec import FORMS, cover_page
+from fill_synthetic_trec import FORMS
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "fixtures/pdf-corpus/corpus.json"
@@ -24,8 +24,7 @@ def make_filled_pdf(source_name: str, output: Path, fields: dict[str, str], case
     reader = PdfReader(str(FORMS / source_name))
     writer = PdfWriter()
     writer.append(reader)
-    writer.insert_page(cover_page(writer), 0)
-    for page in writer.pages[1:]:
+    for page in writer.pages:
         writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=False)
     writer.add_metadata({
         "/Title": f"Synthetic sample: {case_id}",
@@ -94,6 +93,9 @@ def main() -> None:
         amendment_acroform = directory / "amendment-acroform.pdf"
         for stale_image in directory.glob("*-p??.png"):
             stale_image.unlink()
+        for prefix in ("contract", "amendment"):
+            for stale_image in (PUBLIC_IMAGES / case["id"]).glob(f"{prefix}-p??.png"):
+                stale_image.unlink()
         make_filled_pdf(case["contractForm"], contract_acroform, case["contractFields"], case["id"])
         make_filled_pdf(case["amendmentForm"], amendment_acroform, case["amendmentFields"], case["id"])
         flatten_pdf(contract_acroform, contract, case["contractFields"])

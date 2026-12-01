@@ -16,16 +16,14 @@
         "contract-p09.png",
         "contract-p10.png",
         "contract-p11.png",
-        "contract-p12.png",
-        "contract-p13.png"
+        "contract-p12.png"
       ]
     },
     {
       "id": "amendment-1",
       "label": "TREC 39-11 (synthetic)",
       "pages": [
-        "amendment-p01.png",
-        "amendment-p02.png"
+        "amendment-p01.png"
       ]
     }
   ],
@@ -33,7 +31,7 @@
     {
       "fieldPath": "optionPeriod",
       "docId": "amendment-1",
-      "page": 2,
+      "page": 1,
       "box": {
         "left": 11.623,
         "top": 57.424,

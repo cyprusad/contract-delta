@@ -72,7 +72,7 @@ describe('pipeline with an injected fake LLM', () => {
     expect(result.versions[1]?.terms.closingDate.citations.map((citation) => citation.source?.method).sort()).toEqual(['acroform', 'page_text']);
     expect(result.versions[1]?.terms.closingDate.reading).toBe('both_agree');
     expect(result.sources).toHaveLength(2);
-    expect(result.coverage).toMatchObject({ analyzedFields: 20, pagesParsed: 15, pagesNeedReview: 0, totalFields: 331 });
+    expect(result.coverage).toMatchObject({ analyzedFields: 20, pagesParsed: 13, pagesNeedReview: 0, totalFields: 331 });
     expect(result.warnings.some((warning) => warning.includes('disagree'))).toBe(false);
   });
 

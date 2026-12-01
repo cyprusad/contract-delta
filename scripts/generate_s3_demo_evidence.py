@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-from fill_synthetic_trec import FORMS, cover_page
+from fill_synthetic_trec import FORMS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/evidence/s3-option-past-closing"
@@ -24,8 +24,7 @@ def create_packet(source_name: str, output_name: str, fields: dict[str, str]) ->
     reader = PdfReader(str(FORMS / source_name))
     writer = PdfWriter()
     writer.append(reader)
-    writer.insert_page(cover_page(writer), 0)
-    for page in writer.pages[1:]:
+    for page in writer.pages:
         writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=True)
     writer.add_metadata({"/Title": f"Synthetic sample: {output_name}", "/Subject": "Invented demo data; not for execution"})
     target = SYNTHETIC_DIR / output_name
@@ -59,8 +58,7 @@ def widget_name(widget) -> str:
 
 def find_highlight(pdf: Path) -> dict:
     reader = PdfReader(str(pdf))
-    # The first page is the synthetic cover; the original TREC page is page 2.
-    page_number = 2
+    page_number = 1
     page = reader.pages[page_number - 1]
     boxes = []
     for ref in page.get("/Annots", []):

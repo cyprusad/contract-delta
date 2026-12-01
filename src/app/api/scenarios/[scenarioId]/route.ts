@@ -20,7 +20,7 @@ export async function GET(
     if (pdfScenario) {
       const pdfs = pdfScenario.documents.map((document, index) => ({
         id: index === 0 ? 'contract' : `amendment-${index}`,
-        label: index === 0 ? 'Open synthetic contract PDF' : `Open synthetic amendment ${index} PDF`,
+        label: index === 0 ? 'Open contract PDF' : `Open amendment ${index} PDF`,
         url: `/api/scenarios/${encodeURIComponent(scenarioId)}/pdf/${index === 0 ? 'contract' : `amendment-${index}`}`,
       }));
       return NextResponse.json({ contract: pdfScenario.text[0] ?? '', amendments: pdfScenario.text.slice(1), pdfs });
@@ -43,7 +43,7 @@ export async function GET(
       const corpusScenario = index.cases.find((item) => item.id === scenarioId);
       pdfs = corpusScenario?.documents.map((document) => ({
         id: document.id,
-        label: document.id === 'contract' ? 'Open synthetic contract PDF' : 'Open synthetic amendment PDF',
+        label: document.id === 'contract' ? 'Open contract PDF' : 'Open amendment PDF',
         url: `/api/scenarios/${encodeURIComponent(scenarioId)}/pdf/${encodeURIComponent(document.id)}`,
       })) ?? [];
     } catch { /* Text-only fixtures remain usable without a PDF corpus entry. */ }

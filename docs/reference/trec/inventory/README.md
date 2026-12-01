@@ -6,7 +6,7 @@
 node scripts/pdf-ingestion-spike.mjs
 ```
 
-The committed inputs are the synthetic S3 contract and amendment in `../synthetic/`; both are based on the locally stored TREC 20-19 and 39-11 forms. The PDFs include a synthetic cover, so the dump's one-based physical page number includes that cover.
+The committed inputs are the synthetic S3 contract and amendment in `../synthetic/`; both are based on the locally stored TREC 20-19 and 39-11 forms. They begin on the original TREC form page; no synthetic cover page is inserted.
 
 | Synthetic filled AcroForm input | Pages | AcroForm fields | Static page text characters | Rotation |
 | --- | ---: | ---: | ---: | --- |
@@ -19,13 +19,13 @@ The committed inputs are the synthetic S3 contract and amendment in `../syntheti
 
 - Static page text and AcroForm widget values arrive through separate PDF.js APIs. The filled AcroForm source keeps widgets; the flattened corpus removes all widgets and bakes their visible appearances into page content for the independent text path.
 - `page.view`, text transforms, and annotation rectangles provide PDF-point boxes with one-based pages and bottom-left origin. P11 checks a 90-degree rotated viewport; CropBox-specific cases remain to add before claiming broad rotated/CropBox support.
-- The spike includes the synthetic cover pages. Production `SourceDocument` conversion must identify the TREC form and its printed version from the source pages rather than mistake the cover for a form page.
+- PDF page numbers match the original TREC form pages. Production `SourceDocument` conversion must identify the TREC form and its printed version from the source pages.
 
 The official TREC form pages were rechecked on December 1, 2026: TREC lists 20-19 and 39-11 as effective July 1, 2026. See the links in [`../README.md`](../README.md).
 
 ## P2.1 verified field inventory (initial mapping complete; coverage in progress)
 
-PDF.js page numbers below are physical one-based page numbers. The synthetic cover is page 1, so mapped form coordinates retain the physical PDF page number for reliable source citations.
+PDF.js page numbers are physical one-based page numbers and align directly with the printed TREC pages, so source citations open at the correct form page.
 
 | DealTerms field | Form field name | Physical page | Mapping notes |
 | --- | --- | ---: | --- |
@@ -63,7 +63,7 @@ python3 scripts/generate_pdf_corpus.py
 node scripts/pdf-ingestion-spike.mjs
 ```
 
-The generated PDFs live under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes an AcroForm-filled PDF and a genuinely flattened PDF. Ghostscript removes the widgets; generation fails unless the flattened file has no fields and its visible text contains the filled values. Both variants have the synthetic cover and no signatures. Page PNGs are rendered from the flattened variants at 144 DPI (1224 px wide) and committed under `public/trec-pages/` for direct static serving. No model API is involved.
+The generated PDFs live under `../synthetic/corpus/`; `index.json` links each sample to its hand-authored expected analysis fixture. Each scenario includes an AcroForm-filled PDF for structured form reading and a flattened PDF for visible page-text reading. Ghostscript removes the widgets; generation fails unless the flattened file has no fields and its visible text contains the filled values. Both variants use the original TREC form pages with no inserted cover or signatures. Page PNGs are rendered from the flattened variants at 144 DPI (1224 px wide) and committed under `public/trec-pages/` for direct static serving. No model API is involved.
 
 | Scenario | Synthetic contract + amendment | PDF.js text chars (contract / amendment) |
 | --- | --- | ---: |
