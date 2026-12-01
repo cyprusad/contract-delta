@@ -2,37 +2,22 @@ import { parseDateTermExpression } from '../dates';
 import { parseMoneyToCents } from '../money';
 import type { Cited, DealTerms } from '../types';
 import type { PdfField, Reading, SourceDocument, SourceRef } from './types';
+import { TREC_20_19_2026_05_04 } from './mappings/trec-20-19-2026-05-04';
+import { TREC_39_11_2026_05_04 } from './mappings/trec-39-11-2026-05-04';
 
 type TermCitation = { clause: string; quote: string; verified: boolean; source: SourceRef };
 
-const CONTRACT_FIELD_NAMES = {
-  cashPortion: 'undefined_3',
-  financedPortion: 'undefined_4',
-  salesPrice: 'undefined_5',
-  earnestMoney: 'as earnest money to',
-  additionalEarnestMoney: 'earnest money of',
-  optionFee: 'as earnest money to 2',
-  optionPeriod: 'the Title Company and Buyers lenders Check one box only',
-  closingDate: 'A The closing of the sale will be on or before',
-  closingYear: '20',
-  sellerConcessions: 'acknowledged by Seller and Buyers agreement to pay Seller 1',
-  titleSeller: 'Sellers_2',
-  titleBuyer: 'Buyers expense no later',
-  hoaYes: '1Within',
-  hoaNo: '2 Within',
-} as const;
-const AMENDMENT_FIELD_NAMES = {
-  changePrice: '1 The Sales Price in Paragraph 3 of the contract is',
-  amendmentSalesPrice: 'undefined_3',
-  changeClosingDate: '3 The date in Paragraph 9 of the contract is changed to',
-  amendmentClosingDate: 'date 5',
-  amendmentClosingYear: '20_25',
-  changeSellerConcessions: '4 The amount in Paragraph 12A(1)(b) of the contract is changed to',
-  amendmentSellerConcessions: 'undefined_4',
-} as const;
+const CONTRACT_FIELD_NAMES = TREC_20_19_2026_05_04.fields;
+const AMENDMENT_FIELD_NAMES = TREC_39_11_2026_05_04.fields;
+
+function hasVerifiedMapping(document: SourceDocument): boolean {
+  return document.formId === TREC_20_19_2026_05_04.formId && document.formVersion === TREC_20_19_2026_05_04.formVersion
+    || document.formId === TREC_39_11_2026_05_04.formId && document.formVersion === TREC_39_11_2026_05_04.formVersion;
+}
 
 /** Exact form fields covered by verified mappings, including currently blank fields. */
 export function mappedAcroFormFieldNames(document: SourceDocument): string[] {
+  if (!hasVerifiedMapping(document)) return [];
   const fields = document.formId === '20-19'
     ? Object.values(CONTRACT_FIELD_NAMES)
     : document.formId === '39-11'
@@ -47,6 +32,9 @@ export function mapAcroForm(document: SourceDocument): Reading {
   const terms: Partial<DealTerms> = {};
   const sources: Reading['sources'] = {};
   const warnings: string[] = [...document.warnings];
+  if (!hasVerifiedMapping(document)) {
+    return { terms, sources, warnings: [...warnings, `No verified field mapping is available for TREC ${document.formId} revision ${document.formVersion ?? 'unknown'}.`] };
+  }
   if (document.formId === '39-11') {
     mapAmendment(document, terms, sources, warnings);
     return { terms, sources, warnings };

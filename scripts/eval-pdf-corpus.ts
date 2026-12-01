@@ -36,6 +36,7 @@ for (const scenario of index.cases) {
     parsed.set(document.id, source);
     const wantedForm = document.id === 'contract' ? '20-19' : '39-11';
     check(source.formId === wantedForm, `${scenario.id}/${document.id}: recognized TREC ${wantedForm}`, failures);
+    check(source.formVersion === '05-04-2026', `P02 ${scenario.id}/${document.id}: recognized mapped revision`, failures);
     check(source.fields.length === 0 && source.pages.every((page) => page.blocks.length > 0), `P02 ${scenario.id}/${document.id}: flattened variant has no fields and visible page text`, failures);
     const renderedPages = await Promise.all(document.pages.map((filename) => readFile(path.join(root, 'public/trec-pages', scenario.id, filename))));
     check(renderedPages.length === source.pageCount && renderedPages.every((png) => png.toString('ascii', 1, 4) === 'PNG' && png.readUInt32BE(16) >= 1200), `P02 ${scenario.id}/${document.id}: committed page images are at least 1200px wide`, failures);
@@ -130,6 +131,9 @@ if (priceReading?.value !== null && priceReading?.value !== undefined) {
   check(formOnly.terms.salesPriceCents?.value === formReading.terms.salesPriceCents?.value
     && formOnly.terms.salesPriceCents?.citations.some((citation) => citation.source?.method === 'acroform'), 'P03: a form-only value survives when the text reader has no value', failures);
 }
+const unsupportedRevision = mapAcroForm({ ...firstContractForm, formVersion: '01-01-2000' });
+check(Object.keys(unsupportedRevision.terms).length === 0 && unsupportedRevision.warnings.some((warning) => warning.includes('revision 01-01-2000')),
+  'P02: unsupported form revisions are not mapped by name alone', failures);
 
 // P04: checked, unchecked, neither, both, and non-default export values.
 const checkboxDoc = await readPdf(new Uint8Array(await readFile(path.join(firstContractDirectory, firstContractEntry.acroformFile ?? firstContractEntry.file))), 'checkbox-fixture.pdf');

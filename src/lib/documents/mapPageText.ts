@@ -3,6 +3,8 @@ import { parseMoneyToCents } from '../money';
 import type { Cited, DealTerms } from '../types';
 import type { Reading, SourceDocument, SourceRef } from './types';
 import { toClauseText } from './toClauseText';
+import { TREC_20_19_2026_05_04 } from './mappings/trec-20-19-2026-05-04';
+import { TREC_39_11_2026_05_04 } from './mappings/trec-39-11-2026-05-04';
 
 /** Deterministic text-only reader for the key structured fields in TREC 20-19 and 39-11. */
 export function mapPageText(document: SourceDocument): Reading {
@@ -10,11 +12,11 @@ export function mapPageText(document: SourceDocument): Reading {
   const sources: Reading['sources'] = {};
   const warnings: string[] = [];
   const lines = splitPageLines(toClauseText(document));
-  if (document.formId === '20-19') {
+  if (document.formId === '20-19' && document.formVersion === TREC_20_19_2026_05_04.formVersion) {
     mapContractText(document, lines, terms, sources, warnings);
-  } else if (document.formId === '39-11') {
+  } else if (document.formId === '39-11' && document.formVersion === TREC_39_11_2026_05_04.formVersion) {
     mapAmendmentText(document, lines, terms, sources, warnings);
-  } else warnings.push(`No page-text mapping is available for TREC ${document.formId}.`);
+  } else warnings.push(`No page-text mapping is available for TREC ${document.formId} revision ${document.formVersion ?? 'unknown'}.`);
   return { terms, sources, warnings };
 }
 

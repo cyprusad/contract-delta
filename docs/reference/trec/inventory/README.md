@@ -42,7 +42,7 @@ PDF.js page numbers below are physical one-based page numbers. The synthetic cov
 
 Party names and property address remain in the raw `SourceDocument.fields` inventory but are outside the current `DealTerms` schema. Effective date, financing type, possession, repair cap, and survey payer are not mapped. Several field names are misleading or duplicate; no mapping is inferred from a name alone. The supported earnest money, option fee, seller-concession, and option-period fields are listed above.
 
-The `mapAcroForm` implementation is deliberately partial. A blank form field does not produce a value. Checkbox conflicts produce warnings rather than a selected value. PDF.js page text and annotation values remain separate inputs, so a later reconciliation step must preserve that distinction.
+The `mapAcroForm` implementation is deliberately partial. Version-specific field tables live in `src/lib/documents/mappings/`; the current tables accept only TREC 20-19 and 39-11 revision 05-04-2026. A blank form field does not produce a value. Checkbox conflicts produce warnings rather than a selected value. PDF.js page text and annotation values remain separate inputs and are reconciled before the live analysis proceeds.
 
 | DealTerms field | 39-11 selector and value field | Physical page | Mapping notes |
 | --- | --- | ---: | --- |
@@ -79,14 +79,14 @@ The no-model regression evaluator is:
 npm run eval:pdf
 ```
 
-Current result: **118/118 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and reconciliation checks cover both injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
+Current result: **125/125 checks pass**, covering P01-P11 across S1-S3. Form-only mapping matched all 13 expected direct values; the deterministic page-text reader matched all 14 expected base and amendment values; and reconciliation checks cover both injected disagreement and form-only fallback. S3's amendment `optionPeriod` is text-only. The evaluator makes no model or network calls.
 
 | Reading method | Result | What this says |
 | --- | ---: | --- |
 | AcroForm fields | 13/13 expected mapped values | Deterministic mappings for the selected 20-19 and 39-11 fields. |
 | Flattened page text | 14/14 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
 | Reconciliation | 2/2 | Injected mismatch remains unclear with both sources; a form-only value survives when the text reading has none. |
-| P01-P11 corpus checks | 87/87 | Includes mapping, flattened-reader, 1200px page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
+| P01-P11 corpus checks | 94/94 | Includes version gating, mapping, flattened-reader, 1200px page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
 
 ## P2.3 reader and reconciliation integration (implemented; paid-model parity not run)
 
