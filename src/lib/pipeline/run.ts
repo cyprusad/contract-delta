@@ -10,6 +10,7 @@ import { assembleAnalysis } from './assemble';
 import { PROMPT_VERSION } from '@/lib/prompts';
 import type { SourceDocument } from '@/lib/documents/types';
 import { reconcilePdfTerms } from '@/lib/documents/extractReading';
+import { mappedAcroFormFieldNames } from '@/lib/documents/mapAcroForm';
 
 export type RunPipelineInput = {
   scenarioId: string;
@@ -120,10 +121,7 @@ export async function runPipeline(input: RunPipelineInput): Promise<AnalysisResu
   if (input.pdfDocuments) {
     const analyzedFields = new Set<string>();
     for (const document of input.pdfDocuments) {
-      const mapping = reconcilePdfTerms(document.form, document.text, {}).reading;
-      for (const source of Object.values(mapping.sources).flat()) {
-        if (source.fieldName) analyzedFields.add(`${document.id}:${source.fieldName}`);
-      }
+      for (const fieldName of mappedAcroFormFieldNames(document.form)) analyzedFields.add(`${document.id}:${fieldName}`);
     }
     analysis.sources = input.pdfDocuments.map(({ id, text, form }) => ({
       documentId: id,
