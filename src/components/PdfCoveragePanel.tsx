@@ -14,6 +14,7 @@ type PdfSummary = {
     pageCount: number;
     pages: Array<{ n: number; width: number; height: number; status: 'parsed' | 'needs_ocr'; imageUrl: string }>;
     fieldCount: number;
+    mappedFieldCount: number;
     pagesWithText: number;
     pagesNeedingReview: number[];
     supportedTerms: string[];
@@ -62,7 +63,7 @@ export function PdfCoveragePanel({ summary, links, result, selectedField }: { su
       const isContract = pdf.id === 'contract';
       return <article key={pdf.id} className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700">
         <div className="flex items-center justify-between gap-2"><h3 className="font-semibold text-slate-900">TREC {pdf.formId}{pdf.formVersion ? ` · ${pdf.formVersion}` : ''}</h3><span className="rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-800">{pdf.pagesWithText}/{pdf.pageCount} pages read</span></div>
-        <p className="mt-2">{pdf.mappedTerms.length} of {pdf.supportedTerms.length} scoped terms read across {pdf.fieldCount} form fields. {pdf.populatedFieldCount} form fields are populated; {pdf.unmappedPopulatedCount} populated values are outside the current mapping.</p>
+        <p className="mt-2">{pdf.mappedFieldCount} of {pdf.fieldCount} form fields mapped; {pdf.mappedTerms.length} of {pdf.supportedTerms.length} scoped terms read. {pdf.populatedFieldCount} fields are populated; {pdf.unmappedPopulatedCount} populated values are outside the mapping.</p>
         {pdf.pagesNeedingReview.length > 0 && <p className="mt-1 text-amber-900">Pages needing review: {pdf.pagesNeedingReview.join(', ')}.</p>}
         {pdf.notSpecifiedTerms.length > 0 && <p className="mt-1 text-slate-500">Not specified or unchecked: {pdf.notSpecifiedTerms.join(', ')}.</p>}
         {pdf.mappedTerms.length > 0 && <ul className="mt-2 space-y-1 border-t border-slate-100 pt-2">{pdf.mappedTerms.map((fieldPath) => {

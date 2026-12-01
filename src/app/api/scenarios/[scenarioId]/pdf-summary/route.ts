@@ -59,6 +59,7 @@ export async function GET(
           imageUrl: `/trec-pages/${scenarioId}/${entry.id === 'amendment-1' ? 'amendment' : entry.id}-p${String(page.n).padStart(2, '0')}.png`,
         })),
         fieldCount: formSource.fields.length,
+        mappedFieldCount: mappedFields.size,
         pagesWithText: textSource.pages.filter((page) => page.status === 'parsed').length,
         pagesNeedingReview: textSource.pages.filter((page) => page.status === 'needs_ocr').map((page) => page.n),
         supportedTerms,
