@@ -12,7 +12,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf._page import PageObject
 from pypdf.generic import DecodedStreamObject, NameObject
 
-from fill_synthetic_trec import FORMS
+from fill_synthetic_trec import FORMS, add_signature_labels, add_text_labels, add_visual_checkmark
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "fixtures/pdf-corpus/corpus.json"
@@ -20,15 +20,29 @@ OUTPUT = ROOT / "docs/reference/trec/synthetic/corpus"
 PUBLIC_IMAGES = ROOT / "public/trec-pages"
 
 
-def make_filled_pdf(source_name: str, output: Path, fields: dict[str, str], case_id: str) -> None:
+def make_filled_pdf(
+    source_name: str,
+    output: Path,
+    fields: dict[str, str],
+    case_id: str,
+    signatures: list[str],
+    amendment: bool = False,
+) -> None:
     reader = PdfReader(str(FORMS / source_name))
     writer = PdfWriter()
     writer.append(reader)
     for page in writer.pages:
         writer.update_page_form_field_values(page, fields, auto_regenerate=True, flatten=False)
+    if amendment:
+        add_signature_labels(writer, 1, [(52, 177, signatures[0]), (331, 177, signatures[1])])
+        # The amendment form's year is printed beside an untagged blank field.
+        add_text_labels(writer, 1, [(411, 225, "26", 9)])
+    else:
+        add_signature_labels(writer, 10, [(90, 465, signatures[0]), (330, 465, signatures[1])])
+        add_visual_checkmark(writer, 6, 354, 451)
     writer.add_metadata({
         "/Title": f"Synthetic sample: {case_id}",
-        "/Subject": "Invented demo data; not for execution",
+        "/Subject": "Invented demo data; typed signature placeholders; not for execution",
     })
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("wb") as stream:
@@ -96,10 +110,13 @@ def main() -> None:
         for prefix in ("contract", "amendment"):
             for stale_image in (PUBLIC_IMAGES / case["id"]).glob(f"{prefix}-p??.png"):
                 stale_image.unlink()
-        make_filled_pdf(case["contractForm"], contract_acroform, case["contractFields"], case["id"])
-        make_filled_pdf(case["amendmentForm"], amendment_acroform, case["amendmentFields"], case["id"])
-        flatten_pdf(contract_acroform, contract, case["contractFields"])
-        flatten_pdf(amendment_acroform, amendment, case["amendmentFields"])
+        contract_fields = {**case["contractContextFields"], **case["contractFields"]}
+        amendment_fields = {**case["amendmentContextFields"], **case["amendmentFields"]}
+        signers = case.get("signers", ["Jane Sample", "Alex Example"])
+        make_filled_pdf(case["contractForm"], contract_acroform, contract_fields, case["id"], signers)
+        make_filled_pdf(case["amendmentForm"], amendment_acroform, amendment_fields, case["id"], signers, amendment=True)
+        flatten_pdf(contract_acroform, contract, contract_fields)
+        flatten_pdf(amendment_acroform, amendment, amendment_fields)
         contract_pages = render(contract, PUBLIC_IMAGES / case["id"] / "contract")
         amendment_pages = render(amendment, PUBLIC_IMAGES / case["id"] / "amendment")
         expected_path = (SPEC.parent / case["expected"]).resolve().relative_to(ROOT)

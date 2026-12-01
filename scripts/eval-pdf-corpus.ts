@@ -149,7 +149,16 @@ check(neither.terms.hasHoa === undefined && both.terms.hasHoa === undefined && b
 check(isExportValueChecked('DifferentOnValue', 'DifferentOnValue') && !isExportValueChecked('Off', 'DifferentOnValue'), 'P04: alternate checkbox export values are compared directly', failures);
 
 // P05 and P08: blank fields stay absent; a direct amendment value maps while free text stays for review.
-check(formReading.terms.earnestMoneyCents === undefined && formReading.terms.optionFeeCents === undefined, 'P05: blank money fields are not invented', failures);
+const blankMoneyForm = {
+  ...firstContractForm,
+  fields: firstContractForm.fields.map((field) =>
+    ['as earnest money to', 'as earnest money to 2'].includes(field.name) && field.type === 'text'
+      ? { ...field, value: '' }
+      : field,
+  ),
+};
+const blankMoneyReading = mapAcroForm(blankMoneyForm);
+check(blankMoneyReading.terms.earnestMoneyCents === undefined && blankMoneyReading.terms.optionFeeCents === undefined, 'P05: blank money fields are not invented', failures);
 const s1AmendmentPath = path.join(root, 'docs/reference/trec/synthetic/corpus/s1-closing-date/amendment-acroform.pdf');
 const s1AmendmentDocument = await readPdf(new Uint8Array(await readFile(s1AmendmentPath)), 's1-amendment.pdf');
 const customClause = 'Seller will provide additional property records before closing.';

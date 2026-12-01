@@ -131,9 +131,13 @@ function moneyValues(text: string): string[] {
 }
 
 function parseFormDate(text: string): { term: NonNullable<DealTerms['closingDate']['value']>; raw: string } | null {
-  const match = /(?:on or before|changed to)\s+([A-Za-z]+\s+\d{1,2})\s*,?\s*20\s+(\d{4})/i.exec(text);
+  // TREC prints a static "20" before a two-digit year widget. Text extraction
+  // separates the static and typed portions ("20 26"), while some PDFs expose
+  // a full four-digit year. Accept both representations.
+  const match = /(?:on or before|changed to)\s+([A-Za-z]+\s+\d{1,2})\s*,?\s*20\s+(\d{2}|\d{4})\b/i.exec(text);
   if (!match) return null;
-  const raw = `${match[1]} ${match[2]}`;
+  const year = match[2].length === 2 ? `20${match[2]}` : match[2];
+  const raw = `${match[1]} ${year}`;
   const term = parseDateTermExpression(raw);
   return term?.kind === 'absolute' ? { term, raw } : null;
 }

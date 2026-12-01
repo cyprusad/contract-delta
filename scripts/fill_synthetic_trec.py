@@ -7,7 +7,8 @@ network or model API calls. Requires pypdf (see requirements-docs.txt).
 
 from pathlib import Path
 
-from pypdf import PdfReader, PdfWriter
+from pypdf import PageObject, PdfReader, PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / "docs/reference/trec"
@@ -24,11 +25,71 @@ SYNTHETIC = {
 }
 
 
+def add_signature_labels(writer: PdfWriter, page_number: int, labels: list[tuple[float, float, str]]) -> None:
+    """Draw clearly fictional, typed signature placeholders on synthetic samples."""
+    add_text_labels(writer, page_number, [(x, y, label, 16) for x, y, label in labels], italic=True)
+
+
+def add_text_labels(
+    writer: PdfWriter,
+    page_number: int,
+    labels: list[tuple[float, float, str, int]],
+    italic: bool = False,
+) -> None:
+    page = writer.pages[page_number - 1]
+    overlay = PageObject.create_blank_page(None, float(page.mediabox.width), float(page.mediabox.height))
+    font = DictionaryObject({
+        NameObject("/Type"): NameObject("/Font"),
+        NameObject("/Subtype"): NameObject("/Type1"),
+        NameObject("/BaseFont"): NameObject("/Times-Italic" if italic else "/Helvetica"),
+    })
+    font_ref = writer._add_object(font)
+    overlay[NameObject("/Resources")] = DictionaryObject({
+        NameObject("/Font"): DictionaryObject({NameObject("/Fsig"): font_ref}),
+    })
+    commands = ["BT"]
+    for x, y, label, size in labels:
+        escaped = label.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        commands.append(f"/Fsig {size} Tf 1 0 0 1 {x:.1f} {y:.1f} Tm ({escaped}) Tj")
+    commands.append("ET")
+    stream = DecodedStreamObject()
+    stream.set_data("\n".join(commands).encode("ascii"))
+    overlay[NameObject("/Contents")] = writer._add_object(stream)
+    page.merge_page(overlay)
+
+
+def add_visual_checkmark(writer: PdfWriter, page_number: int, x: float, y: float) -> None:
+    """Draw one checkmark into page content when the source widget map is unreliable."""
+    page = writer.pages[page_number - 1]
+    overlay = PageObject.create_blank_page(None, float(page.mediabox.width), float(page.mediabox.height))
+    stream = DecodedStreamObject()
+    stream.set_data(
+        f"q 1.6 w 1 J 1 j {x:.1f} {y:.1f} m {x + 3:.1f} {y - 3:.1f} l "
+        f"{x + 9:.1f} {y + 5:.1f} l S Q".encode("ascii")
+    )
+    overlay[NameObject("/Contents")] = writer._add_object(stream)
+    page.merge_page(overlay)
+
+
 def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
     source = FORMS / source_name
     reader = PdfReader(str(source))
     writer = PdfWriter()
     writer.append(reader)
+    signatures = [SYNTHETIC["buyer"], SYNTHETIC["seller"]]
+    if output_name == "SYNTHETIC-resale-contract.pdf":
+        field_values = {
+            **field_values,
+            "EXECUTED the": "21",
+            "day of": "December",
+            "20_2": "26",
+        }
+    elif output_name == "SYNTHETIC-amendment.pdf":
+        field_values = {
+            **field_values,
+            "DATE OF FINAL ACCEPTANCE": "10",
+            "20_4": "December",
+        }
     for page in writer.pages:
         writer.update_page_form_field_values(
             page,
@@ -36,10 +97,16 @@ def fill_pdf(source_name: str, output_name: str, field_values: dict[str, str]):
             auto_regenerate=True,
             flatten=True,
         )
+    if output_name == "SYNTHETIC-resale-contract.pdf":
+        add_signature_labels(writer, 10, [(90, 465, signatures[0]), (330, 465, signatures[1])])
+        add_visual_checkmark(writer, 6, 354, 451)
+    elif output_name == "SYNTHETIC-amendment.pdf":
+        add_signature_labels(writer, 1, [(52, 177, signatures[0]), (331, 177, signatures[1])])
+        add_text_labels(writer, 1, [(411, 225, "26", 9)])
     writer.add_metadata(
         {
             "/Title": f"Synthetic sample: {output_name}",
-            "/Subject": "Invented demo data; not for execution",
+            "/Subject": "Invented demo data; typed signature placeholders; not for execution",
         }
     )
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -60,6 +127,8 @@ def main():
             "undefined_3": SYNTHETIC["cash_amount"],
             "B Sum of all financing described in the attached": "/On",
             "undefined_5": SYNTHETIC["sales_price"],
+            "A The closing of the sale will be on or before": "December 21",
+            "20": "26",
         },
     )
     fill_pdf(
@@ -83,7 +152,7 @@ def main():
             "Street Address and City": address,
             "3 The date in Paragraph 9 of the contract is changed to": "/On",
             "date 5": SYNTHETIC["closing_date"].rsplit(" ", 1)[0],
-            "20_25": SYNTHETIC["closing_date"].rsplit(" ", 1)[1],
+            "20_25": "26",
         },
     )
 

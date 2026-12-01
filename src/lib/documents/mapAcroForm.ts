@@ -88,8 +88,9 @@ export function mapAcroForm(document: SourceDocument): Reading {
 
   const dateField = byName.get(CONTRACT_FIELD_NAMES.closingDate);
   const yearField = byName.get(CONTRACT_FIELD_NAMES.closingYear);
-  if (usableText(dateField) && usableText(yearField) && dateField.value && /^\d{4}$/.test(yearField.value.trim())) {
-    const dateText = `${dateField.value.trim()} ${yearField.value.trim()}`;
+  const closingYear = trecYear(yearField);
+  if (usableText(dateField) && dateField.value && closingYear) {
+    const dateText = `${dateField.value.trim()} ${closingYear}`;
     const dateTerm = parseDateTermExpression(dateText);
     if (dateTerm) {
       const cite = citation(document, dateField, dateText);
@@ -160,8 +161,9 @@ function mapAmendment(
   if (dateSelector?.type === 'checkbox' && dateSelector.value === true) {
     const dateField = byName.get(AMENDMENT_FIELD_NAMES.amendmentClosingDate);
     const yearField = byName.get(AMENDMENT_FIELD_NAMES.amendmentClosingYear);
-    if (usableText(dateField) && usableText(yearField) && /^\d{4}$/.test(yearField.value.trim())) {
-      const dateText = `${dateField.value.trim()} ${yearField.value.trim()}`;
+    const amendmentYear = trecYear(yearField);
+    if (usableText(dateField) && dateField.value && amendmentYear) {
+      const dateText = `${dateField.value.trim()} ${amendmentYear}`;
       const parsed = parseDateTermExpression(dateText);
       if (parsed) {
         const cite = citation(document, dateField, dateText);
@@ -170,6 +172,15 @@ function mapAmendment(
       } else warnings.push('TREC amendment selected a new closing date, but the date fields could not be parsed.');
     } else warnings.push('TREC amendment selected a new closing date, but its date or four-digit year is missing.');
   }
+}
+
+/** TREC date widgets contain the digits after a printed, static "20". */
+function trecYear(field?: PdfField): string | null {
+  if (!usableText(field)) return null;
+  const value = field.value.trim();
+  if (/^\d{4}$/.test(value)) return value;
+  if (/^\d{2}$/.test(value)) return `20${value}`;
+  return null;
 }
 
 function usableText(field?: PdfField): field is PdfField & { type: 'text'; value: string } {
