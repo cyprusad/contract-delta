@@ -24,7 +24,7 @@ export function FormEvidencePanel({ data, fieldPath, onClose }: { data: FormEvid
   return <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/35" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section role="dialog" aria-modal="true" aria-labelledby="form-evidence-title" className="flex h-full w-full max-w-[680px] flex-col bg-slate-50 shadow-2xl">
       <header className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white p-4 sm:p-5">
-        <div><h2 id="form-evidence-title" className="text-lg font-semibold text-slate-900">{active.document.label}</h2><p className="mt-1 text-xs text-slate-600">Page {active.page} of {pages.length}</p></div>
+        <div><h2 id="form-evidence-title" className="text-lg font-semibold text-slate-900">{active.document.label}</h2><p className="mt-1 text-xs text-slate-600">Page {active.page} of {active.document.pages.length}</p></div>
         <button type="button" onClick={onClose} aria-label="Close form evidence" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-emerald-700">Close</button>
       </header>
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3">
