@@ -80,8 +80,15 @@ export default function Home() {
     if (!result) return [];
     if (!comparison.items.length) return versionIndex === 0 ? [] : result.findings.filter((finding) => finding.relatedFields.length === 0);
     const fields = new Set(comparison.items.map((item) => item.fieldPath));
-    return result.findings.filter((finding) => finding.relatedFields.some((field) => fields.has(field)) || finding.relatedFields.length === 0);
-  }, [result, comparison.items, versionIndex]);
+    const currentTerms = result.versions[versionIndex]?.terms;
+    return result.findings.filter((finding) => {
+      if (finding.relatedFields.length === 0) return true;
+      if (!finding.relatedFields.some((field) => fields.has(field)) || !currentTerms) return false;
+      if (finding.source === 'model') return comparison.fromIndex === 0 && versionIndex === result.versions.length - 1;
+      return finding.citations.some((citation) => finding.relatedFields.some((field) =>
+        currentTerms[field].citations.some((activeCitation) => sameCitation(citation, activeCitation))));
+    });
+  }, [result, comparison.items, comparison.fromIndex, versionIndex]);
   const conflictsForReview = result?.findings.filter((finding) => finding.id === 'R10' && /claimed before:/i.test(finding.suggestedAction ?? '')) ?? [];
 
   const runLive = () => {
@@ -92,11 +99,11 @@ export default function Home() {
   };
 
   return <main className="mx-auto min-h-screen max-w-[1500px] px-4 py-5 text-slate-900 sm:px-7 sm:py-8">
-    <header className="mb-5 flex flex-col gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
+    <header className="mb-5 flex flex-col gap-4 border-b border-slate-200 pb-5 xl:flex-row xl:items-start xl:justify-between">
       <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">Contract Impact Explorer</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Review what changed before closing</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Trace amendment changes to source text, dates, and deterministic review checks.</p></div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="text-xs font-semibold text-slate-600">Sample scenario<select value={scenarioId} onChange={(event) => { setMode('cached'); setScenarioId(event.target.value); }} className="mt-1 block min-w-60 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Choose a sample scenario">{scenarios.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-        <div className="flex rounded-lg border border-slate-300 bg-white p-1" aria-label="Analysis mode"><button onClick={() => { setMode('cached'); if (scenarioId) void loadScenario(scenarioId, 'cached'); }} className={`rounded-md px-3 py-2 text-sm ${mode === 'cached' ? 'bg-slate-900 text-white' : 'text-slate-700'}`}>Cached</button><button onClick={runLive} className={`rounded-md px-3 py-2 text-sm ${mode === 'live' ? 'bg-emerald-800 text-white' : 'text-slate-700'}`}>Run live</button></div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start xl:ml-auto">
+        <label className="text-xs font-semibold text-slate-600">Sample scenario<select value={scenarioId} onChange={(event) => { setMode('cached'); setScenarioId(event.target.value); }} className="mt-1 block w-full min-w-60 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Choose a sample scenario">{scenarios.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+        <div><span className="block text-xs font-semibold text-slate-600">Analysis mode</span><div role="group" aria-label="Analysis mode" className="mt-1 flex h-9 items-center rounded-lg border border-slate-300 bg-white p-0.5"><button onClick={() => { setMode('cached'); if (scenarioId) void loadScenario(scenarioId, 'cached'); }} className={`h-8 rounded-md px-3 text-sm ${mode === 'cached' ? 'bg-slate-900 text-white' : 'text-slate-700'}`}>Cached</button><button onClick={runLive} className={`h-8 rounded-md px-3 text-sm ${mode === 'live' ? 'bg-emerald-800 text-white' : 'text-slate-700'}`}>Run live</button></div></div>
       </div>
     </header>
 
@@ -111,7 +118,7 @@ export default function Home() {
     {!loading && error && <section role="alert" className="rounded-2xl border border-rose-200 bg-white p-6"><h2 className="font-semibold text-rose-900">Could not load this review</h2><p className="mt-2 text-sm text-slate-700">{error}</p><button onClick={() => scenarioId && void loadScenario(scenarioId, mode, passcode)} className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-emerald-700">Retry</button></section>}
 
     {!loading && result && documents && <>
-      <ClosingTimeline result={result} versionIndex={versionIndex} />
+      <ClosingTimeline result={result} versionIndex={versionIndex} fromIndex={comparison.fromIndex} />
       <div className="mt-5 grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)_minmax(270px,0.8fr)]">
         <aside><h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-600">Document timeline</h2><TimelineStepper result={result} versionIndex={versionIndex} onSelect={(index) => { setVersionIndex(index); setSelectedField(null); }} />
           {versionIndex > 0 && <label className="mt-4 block text-xs font-semibold text-slate-600">Compare<select value={compareOriginal ? 'original' : 'previous'} onChange={(event) => setCompareOriginal(event.target.value === 'original')} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"><option value="previous">Previous step</option><option value="original">Original contract</option></select></label>}
@@ -188,4 +195,9 @@ function LiveProgress({ progress }: { progress: AnalysisProgress }) {
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : 'Something went wrong while loading this review.';
+}
+
+function sameCitation(left: { clause: string; quote: string }, right: { clause: string; quote: string }): boolean {
+  const normalize = (value: string) => value.trim().replace(/^clause\s*/i, '').toLocaleLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+  return normalize(left.clause) === normalize(right.clause) && normalize(left.quote) === normalize(right.quote);
 }
