@@ -97,6 +97,15 @@ for (const scenario of index.cases) {
     const field = contract.fields.find((candidate) => candidate.name === ref.fieldName && candidate.bbox.page === ref.page);
     check(Boolean(page && box && box.x >= 0 && box.y >= 0 && box.x + box.w <= page.width + 0.01 && box.y + box.h <= page.height + 0.01 && (!field || boxesOverlap(box, field.bbox))), `P09 ${scenario.id}: ${ref.fieldName} citation box is on-page and matches its widget`, failures);
   }
+  for (const [source, references] of [[contract, Object.values(baseTextReading.sources).flat()], [amendment, Object.values(amendmentTextReading.sources).flat()]] as const) {
+    for (const ref of references) {
+      const page = source.pages.find((candidate) => candidate.n === ref.page);
+      const box = ref.bbox;
+      check(Boolean(ref.method === 'page_text' && page && box
+        && box.x >= 0 && box.y >= 0 && box.x + box.w <= page.width + 0.01 && box.y + box.h <= page.height + 0.01
+        && page.blocks.some((block) => boxesOverlap(box, block.bbox))), `P09 ${scenario.id}: ${ref.label} text citation box overlaps a source text block`, failures);
+    }
+  }
 }
 
 // P03: conflicting form and text readings remain unresolved with both citations.

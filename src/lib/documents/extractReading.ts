@@ -86,6 +86,7 @@ export function locatePdfTextQuote(document: SourceDocument, quote: string): Sou
   const target = normalize(quote);
   if (!target) return null;
   for (const page of document.pages) {
+    const best = bestTextBlock(page.blocks, target);
     for (const block of page.blocks) {
       const text = normalize(block.text);
       if (text.includes(target) || target.includes(text) && text.length > 12) {
@@ -93,9 +94,21 @@ export function locatePdfTextQuote(document: SourceDocument, quote: string): Sou
       }
     }
     const joined = normalize(page.blocks.map((block) => block.text).join(' '));
-    if (joined.includes(target)) return { documentId: document.id, page: page.n, method: 'page_text', label: quote, bbox: page.blocks[0]?.bbox };
+    if (joined.includes(target) || best) return { documentId: document.id, page: page.n, method: 'page_text', label: quote, ...(best ? { bbox: best.bbox } : {}) };
   }
   return null;
+}
+
+function bestTextBlock<T extends { text: string }>(blocks: T[], target: string): T | undefined {
+  const tokens = target.split(' ').filter((token) => token.length >= 3 || /^\d{2,}$/.test(token));
+  let best: T | undefined;
+  let bestScore = 0;
+  for (const block of blocks) {
+    const text = block.text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    const score = tokens.filter((token) => text.includes(token)).length;
+    if (score > bestScore) { best = block; bestScore = score; }
+  }
+  return bestScore >= Math.min(2, tokens.length) ? best : undefined;
 }
 
 export function attachPdfTextCitation(document: SourceDocument, citation: Citation): Citation {

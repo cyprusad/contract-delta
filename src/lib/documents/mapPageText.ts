@@ -142,13 +142,28 @@ function isSelectedSection(text: string, section: number): boolean {
 
 function textCitation(document: SourceDocument, page: number, label: string, quote: string, value: string) {
   const pageData = document.pages.find((item) => item.n === page);
-  const normalized = value.toLowerCase().replace(/\s+/g, ' ').trim();
-  const block = pageData?.blocks.find((item) => item.text.toLowerCase().replace(/\s+/g, ' ').trim().includes(normalized));
+  const normalized = value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  const block = pageData ? findBestMatchingBlock(pageData.blocks, normalized) : undefined;
   const source: SourceRef = {
     documentId: document.id, page, method: 'page_text', label,
     ...(block ? { bbox: block.bbox } : {}),
   };
   return { clause: `Page ${page}`, quote, verified: false, source };
+}
+
+function findBestMatchingBlock<T extends { text: string }>(blocks: T[], normalizedValue: string): T | undefined {
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  const exact = blocks.find((item) => normalize(item.text).includes(normalizedValue));
+  if (exact) return exact;
+  const tokens = normalizedValue.split(' ').filter((token) => token.length >= 3 || /^\d{2,}$/.test(token));
+  let best: T | undefined;
+  let bestScore = 0;
+  for (const block of blocks) {
+    const text = normalize(block.text);
+    const score = tokens.filter((token) => text.includes(token)).length;
+    if (score > bestScore) { best = block; bestScore = score; }
+  }
+  return best;
 }
 
 function cited<T>(value: T, citation: ReturnType<typeof textCitation>): Cited<T> {
