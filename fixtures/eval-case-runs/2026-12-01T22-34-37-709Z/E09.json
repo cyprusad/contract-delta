@@ -1,0 +1,217 @@
+{
+  "case": {
+    "id": "E09",
+    "name": "Similar but distinct amounts",
+    "contract": "1. MONEY TERMS\nEarnest Money: $3,000. Option Fee: $250.",
+    "fields": [
+      {
+        "field": "earnestMoneyCents",
+        "status": "specified",
+        "value": 300000
+      },
+      {
+        "field": "optionFeeCents",
+        "status": "specified",
+        "value": 25000
+      }
+    ]
+  },
+  "result": {
+    "scenarioId": "e09",
+    "versions": [
+      {
+        "label": "Original contract",
+        "terms": {
+          "effectiveDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "closingDate": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "possession": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "salesPriceCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "cashPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financedPortionCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "earnestMoneyCents": {
+            "value": 300000,
+            "raw": "Earnest Money: $3,000.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Earnest Money: $3,000.",
+                "verified": true
+              }
+            ]
+          },
+          "optionFeeCents": {
+            "value": 25000,
+            "raw": "Option Fee: $250.",
+            "status": "specified",
+            "confidence": "high",
+            "citations": [
+              {
+                "clause": "1",
+                "quote": "Option Fee: $250.",
+                "verified": true
+              }
+            ]
+          },
+          "sellerConcessionsCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "optionPeriod": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingType": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "financingApprovalDeadline": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "repairCapCents": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "titlePolicyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "surveyPaidBy": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "hasHoa": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          },
+          "specialProvisions": {
+            "value": null,
+            "raw": null,
+            "status": "not_specified",
+            "confidence": "low",
+            "citations": []
+          }
+        }
+      }
+    ],
+    "diffs": [],
+    "findings": [],
+    "unmapped": [],
+    "timeline": [
+      {
+        "versionIndex": 0,
+        "events": [
+          {
+            "key": "effectiveDate",
+            "label": "Effective date",
+            "iso": null,
+            "reason": "Effective date is not specified."
+          },
+          {
+            "key": "optionPeriod",
+            "label": "Option end",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "financingApprovalDeadline",
+            "label": "Financing approval",
+            "iso": null,
+            "reason": "Date term is not specified."
+          },
+          {
+            "key": "closingDate",
+            "label": "Closing",
+            "iso": null,
+            "reason": "Date term is not specified."
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "meta": {
+      "modelExtract": "deepseek/deepseek-v4-flash",
+      "modelExplain": "z-ai/glm-5.3-flash",
+      "tokens": 2623,
+      "costUsd": 0.00021778868,
+      "ms": 3391,
+      "promptVersion": "v1.0.0"
+    }
+  },
+  "score": {
+    "id": "E09",
+    "name": "Similar but distinct amounts",
+    "passed": true,
+    "costUsd": 0.00021778868,
+    "latencyMs": 3391,
+    "checks": {
+      "earnestMoneyCents.status": true,
+      "earnestMoneyCents.value": true,
+      "optionFeeCents.status": true,
+      "optionFeeCents.value": true
+    },
+    "warnings": []
+  }
+}

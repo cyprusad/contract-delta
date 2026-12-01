@@ -1,0 +1,984 @@
+[
+  {
+    "model": "deepseek/deepseek-v4-flash",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 7,
+    "failedRuns": 0,
+    "meanLatencyMs": 16096,
+    "latencySpreadMs": {
+      "min": 6595,
+      "max": 24877
+    },
+    "totalCostUsd": 0.004978662820000001,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 1,
+    "ruleFailures": 1,
+    "cosmeticPasses": 6,
+    "explanationPasses": 5,
+    "explanationUngroundedNumbers": 0,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 21533,
+          "tokens": 7282,
+          "costUsd": 0.00095807436,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 6,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 22008,
+          "tokens": 7293,
+          "costUsd": 0.00068911952,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 24877,
+          "tokens": 6140,
+          "costUsd": 0.00048289632,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 6595,
+          "tokens": 6227,
+          "costUsd": 0.0008976393999999999,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 13143,
+          "tokens": 6631,
+          "costUsd": 0.0006726399400000001,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 8372,
+          "tokens": 7217,
+          "costUsd": 0.0006805012000000001,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 16144,
+          "tokens": 7139,
+          "costUsd": 0.00059779208,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  },
+  {
+    "model": "z-ai/glm-5.3-flash",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 6,
+    "failedRuns": 1,
+    "meanLatencyMs": 13510,
+    "latencySpreadMs": {
+      "min": 9517,
+      "max": 21909
+    },
+    "totalCostUsd": 0.0124238,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 1,
+    "ruleFailures": 1,
+    "cosmeticPasses": 5,
+    "explanationPasses": 3,
+    "explanationUngroundedNumbers": 2,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 11324,
+          "tokens": 8860,
+          "costUsd": 0.001720131,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 6,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 3,
+            "checkedFindingCount": 3,
+            "ungroundedNumbers": 2,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 9517,
+          "tokens": 7924,
+          "costUsd": 0.0018581599999999998,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 2,
+            "checkedFindingCount": 2,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 11494,
+          "tokens": 9327,
+          "costUsd": 0.002227883,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 10612,
+          "tokens": 7763,
+          "costUsd": 0.0018833049999999998,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 21909,
+          "tokens": 9316,
+          "costUsd": 0.001730325,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 16204,
+          "tokens": 9899,
+          "costUsd": 0.001866662,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 3,
+            "checkedFindingCount": 3,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 3,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 22087,
+          "tokens": 6289,
+          "costUsd": 0.001137334,
+          "warnings": [
+            "Explanation step failed after 3 attempts: OpenRouter returned an empty response."
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  },
+  {
+    "model": "google/gemini-3.1-flash-lite",
+    "scenarios": 7,
+    "repeats": 1,
+    "totalRuns": 7,
+    "validRuns": 6,
+    "failedRuns": 1,
+    "meanLatencyMs": 4411.5,
+    "latencySpreadMs": {
+      "min": 3542,
+      "max": 5319
+    },
+    "totalCostUsd": 0.0376755,
+    "hallucinatedBaseFields": 0,
+    "meanCitationValidity": 1,
+    "ruleFailures": 1,
+    "cosmeticPasses": 5,
+    "explanationPasses": 4,
+    "explanationUngroundedNumbers": 0,
+    "explanationLegalConclusionFindings": 0,
+    "explanationOverLengthFindings": 0,
+    "explanationMissingRelatedFieldFindings": 2,
+    "scores": [
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s1-closing-date",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4409,
+          "tokens": 12658,
+          "costUsd": 0.004937,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s2-price-financing-mismatch",
+          "base": {
+            "correct": 6,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 3,
+            "checkedFindingCount": 3,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 5004,
+          "tokens": 12852,
+          "costUsd": 0.005228,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s3-option-past-closing",
+          "base": {
+            "correct": 4,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 1,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": false,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": false,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": false,
+          "failedStages": 1,
+          "validRun": false,
+          "latencyMs": 5359,
+          "tokens": 17478,
+          "costUsd": 0.00631575,
+          "warnings": [
+            "Amendment extraction failed after 3 attempts: ✖ Invalid value for optionPeriod.\n  → at changes[0].after"
+          ],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s4-cosmetic-change",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 0,
+            "falsePositives": 1,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 0,
+          "noSubstantiveChangePassed": false,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 0,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": false,
+          "rulesPassed": false,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3542,
+          "tokens": 12423,
+          "costUsd": 0.00479575,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s5-unmapped-provision",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 0
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 1,
+            "checkedFindingCount": 1,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 1,
+            "passed": false
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 3584,
+          "tokens": 12426,
+          "costUsd": 0.0047989999999999994,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s6-reversing-amendments",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 5319,
+          "tokens": 15589,
+          "costUsd": 0.0060922500000000004,
+          "warnings": [],
+          "sourceDocumentCount": 3
+        },
+        "run": 1
+      },
+      {
+        "model": "google/gemini-3.1-flash-lite",
+        "score": {
+          "scenarioId": "s7-claimed-before-conflict",
+          "base": {
+            "correct": 2,
+            "wrong": 0,
+            "missed": 0,
+            "hallucinated": 0
+          },
+          "changes": {
+            "truePositives": 1,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "valueAccuracy": 1
+          },
+          "unmappedPrecision": 1,
+          "noSubstantiveChangePassed": true,
+          "explanationChecks": {
+            "findingCount": 4,
+            "checkedFindingCount": 4,
+            "ungroundedNumbers": 0,
+            "legalConclusionFindings": 0,
+            "overLengthFindings": 0,
+            "missingRelatedFieldFindings": 0,
+            "passed": true
+          },
+          "citationValidity": 1,
+          "mustCitePassed": true,
+          "mustCiteCount": 1,
+          "expectedRulesPassed": true,
+          "forbiddenRulesPassed": true,
+          "rulesPassed": true,
+          "failedStages": 0,
+          "validRun": true,
+          "latencyMs": 4611,
+          "tokens": 13266,
+          "costUsd": 0.00550775,
+          "warnings": [],
+          "sourceDocumentCount": 2
+        },
+        "run": 1
+      }
+    ]
+  }
+]

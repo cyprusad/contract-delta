@@ -50,7 +50,15 @@ for (const scenario of index.cases) {
       const formTerms = mapAcroForm(acroformSource).terms;
       const flatTerms = mapAcroForm(source).terms;
       const pageTerms = mapPageText(source).terms;
-      check(Object.keys(flatTerms).length === 0 && (Object.keys(formTerms).length > 0 || Object.keys(pageTerms).length > 0), `P02 ${scenario.id}/${document.id}: form and flattened paths stay distinct`, failures);
+      const amendmentIndex = Number(/^amendment-(\d+)$/.exec(document.id)?.[1] ?? 0) - 1;
+      const expectedMappedTerms = document.id === 'contract'
+        ? Object.keys(expected.base).filter((field) => field !== 'effectiveDate')
+        : expected.amendments[amendmentIndex]?.changes.map((change) => change.fieldPath) ?? [];
+      const hasExpectedMappedTerms = expectedMappedTerms.length > 0;
+      // Cosmetic-only and wholly unmapped amendments correctly produce no structured terms in either reading.
+      check(Object.keys(flatTerms).length === 0
+        && (Object.keys(formTerms).length > 0 || Object.keys(pageTerms).length > 0 || !hasExpectedMappedTerms),
+      `P02 ${scenario.id}/${document.id}: form and flattened paths stay distinct`, failures);
     }
   }
 

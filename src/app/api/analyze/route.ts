@@ -17,7 +17,7 @@ import type { SourceDocument } from '@/lib/documents/types';
 import { diffStates } from '@/lib/pipeline/diff';
 import { assembleAnalysis } from '@/lib/pipeline/assemble';
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const requestSchema = z.object({
   scenarioId: z.string().regex(/^[a-z0-9-]+$/),

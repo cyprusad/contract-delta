@@ -89,23 +89,23 @@ The no-model regression evaluator is:
 npm run eval:pdf
 ```
 
-The last recorded result was **131/131 checks** on the initial S1-S3 corpus. That count predates the S4-S7 corpus expansion and needs to be refreshed with `npm run eval:pdf` before reporting a result for all seven scenarios. The earlier run covered P01-P11, 13 form-only mapped-value checks, 14 deterministic page-text values, and reconciliation cases for injected disagreement and form-only fallback. The evaluator makes no model or network calls.
+The current no-model run reports **273/273 checks across S1-S7**. One expected value, S3 amendment `optionPeriod`, remains text-only rather than mapped from AcroForm fields. The evaluator makes no model or network calls.
 
 | Reading method | Result | What this says |
 | --- | ---: | --- |
-| AcroForm fields | 13/13 expected mapped values | Deterministic mappings for the selected 20-19 and 39-11 fields. |
-| Flattened page text | 14/14 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
+| AcroForm fields | 20/20 expected checks | Deterministic mappings for selected 20-19 and 39-11 fields. S3 amendment `optionPeriod` is not in the form mapping. |
+| Flattened page text | 21/21 expected values | Deterministic layout/regex checks on the synthetic corpus; no model-based semantic accuracy claim. |
 | Reconciliation | 2/2 | Injected mismatch remains unclear with both sources; a form-only value survives when the text reading has none. |
-| P01-P11 corpus checks | 131/131 on the initial S1-S3 corpus; refresh pending | Includes version gating, mapping, flattened-reader, page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
+| P01-P11 corpus checks | 273/273 across S1-S7 | Includes version gating, mapping, flattened-reader, page renders, checkbox, blank-field, image-only, citation geometry for widgets and page text, and rotated geometry checks. |
 
-## P2.3 reader and reconciliation integration (implemented; paid-model parity not run)
+## P2.3 reader and reconciliation integration (implemented; one hosted live check)
 
-`readPdf` converts in-memory bytes to `SourceDocument`, while `toClauseText` reconstructs page text in visual order. For flattened PDFs, page text includes field appearances; for unflattened forms, PDF.js returns widget values separately. Live analysis reads the page text through the existing extraction pipeline, independently maps AcroForm values, reconciles both paths before applying amendments and rules, and attaches source references to citations. Disagreements remain `unclear`, create a review finding, and preserve both references. `AnalysisResult` includes source-page inventory and aggregate coverage. A fake-LLM pipeline test exercises this integration without network calls; no paid-model parity run has been made. Cached mode remains available without a model call.
+`readPdf` converts in-memory bytes to `SourceDocument`, while `toClauseText` reconstructs page text in visual order. For flattened PDFs, page text includes field appearances; for unflattened forms, PDF.js returns widget values separately. Live analysis reads the page text through the existing extraction pipeline, independently maps AcroForm values, reconciles both paths before applying amendments and rules, and attaches source references to citations. Disagreements remain `unclear`, create a review finding, and preserve both references. `AnalysisResult` includes source-page inventory and aggregate coverage. A fake-LLM pipeline test exercises this integration without network calls. One live S3 request completed on Vercel; it reported unlocated text citations and a `titlePolicyPaidBy` disagreement. Cached mode remains available without a model call.
 
 ## P2.4 UI (implemented for the demo)
 
 Selecting a changed term opens the in-app annotated PDF overlay. Tabs switch directly between the contract and each amendment; page controls stay within the selected document. The overlay shows source locations, quoted text, extraction method, and related checks while preserving the before/after annotation colors. The separate PDF coverage API reports pages parsed vs needing review, scoped terms read, fields not specified, disagreements, and populated fields outside the current mapping.
 
-## P2.5 evaluation and claims (synthetic checks present; refresh pending)
+## P2.5 evaluation and claims (S1-S7 deterministic checks refreshed)
 
-The existing P01-P11 report covers the initial S1-S3 corpus. Rerun `npm run eval:pdf` to refresh deterministic results for S1-S7. The next production live run should also be recorded separately as a model-backed PDF check, including findings, citation verification, disagreements, and API cost. Neither synthetic checks nor one live run establish semantic accuracy on real PDFs. The current claim is limited to the listed TREC form revisions, mapped fields, and synthetic corpus.
+P01-P11 now pass **273/273** across S1-S7. The model comparison and edge-case reports are also refreshed with one run per model and one DeepSeek edge-case pass; see [`docs/eval-results.md`](../../../eval-results.md) and [`docs/eval-case-results.md`](../../../eval-case-results.md). One hosted S3 live analysis is recorded there as a runtime check, not a broad PDF parity result. Synthetic checks and a single live run do not establish semantic accuracy on real PDFs. The current claim is limited to the listed TREC form revisions, mapped fields, and synthetic corpus.
