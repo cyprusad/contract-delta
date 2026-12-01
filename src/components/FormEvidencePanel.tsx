@@ -37,7 +37,7 @@ export function FormEvidencePanel({ data, fieldPath, onClose }: { data: FormEvid
           <img src={`/evidence/${data.scenarioId}/${active.src}`} alt={`${active.document.label}, page ${active.page}`} className="block h-auto w-full" />
           {highlight && <div aria-label={`Hand-mapped highlight: ${highlight.label}`} className="pointer-events-none absolute border-[3px] border-blue-600 bg-yellow-300/35 shadow-[0_0_0_9999px_rgba(15,23,42,0.08)]" style={{ left: `${highlight.box.left}%`, top: `${highlight.box.top}%`, width: `${highlight.box.width}%`, height: `${highlight.box.height}%` }} />}
         </figure>
-        <p className="mx-auto mt-4 max-w-[560px] rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs leading-5 text-amber-950">Synthetic form. The image highlight is hand-mapped; use Open PDF to inspect the filled source document.</p>
+        <p className="mx-auto mt-4 max-w-[560px] rounded-lg border border-slate-200 bg-white p-3 text-xs leading-5 text-slate-600">The image highlight is hand-mapped for this demo. Open PDF to inspect the full page.</p>
       </div>
     </section>
   </div>;

@@ -89,7 +89,7 @@ export function mapAcroForm(document: SourceDocument): Reading {
   const dateField = byName.get(CONTRACT_FIELD_NAMES.closingDate);
   const yearField = byName.get(CONTRACT_FIELD_NAMES.closingYear);
   const closingYear = trecYear(yearField);
-  if (usableText(dateField) && dateField.value && closingYear) {
+  if (usableText(dateField) && dateField.value && usableText(yearField) && closingYear) {
     const dateText = `${dateField.value.trim()} ${closingYear}`;
     const dateTerm = parseDateTermExpression(dateText);
     if (dateTerm) {
@@ -162,7 +162,7 @@ function mapAmendment(
     const dateField = byName.get(AMENDMENT_FIELD_NAMES.amendmentClosingDate);
     const yearField = byName.get(AMENDMENT_FIELD_NAMES.amendmentClosingYear);
     const amendmentYear = trecYear(yearField);
-    if (usableText(dateField) && dateField.value && amendmentYear) {
+    if (usableText(dateField) && dateField.value && usableText(yearField) && amendmentYear) {
       const dateText = `${dateField.value.trim()} ${amendmentYear}`;
       const parsed = parseDateTermExpression(dateText);
       if (parsed) {

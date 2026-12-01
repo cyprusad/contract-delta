@@ -1,8 +1,8 @@
 # Contract Impact Explorer
 
-A local prototype for reviewing changes between synthetic Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, runs deterministic checks for date and money relationships, and summarizes potential closing impacts.
+A local prototype for reviewing changes between Texas-style residential purchase contracts and amendments. It extracts cited terms, applies amendments in order, checks date and money relationships, and summarizes potential closing impacts.
 
-This is a demonstration, not legal advice or a transaction system. Every example in the repository is synthetic. The app does not accept uploaded PDFs. It includes filled synthetic TREC contract and amendment PDFs for S1-S3; values are visible on the form pages and the PDFs open inline in the browser. A local PDF.js reader and partial field mappings are built against this generated corpus. Downloaded official TREC reference forms and unsigned synthetic fills are in `docs/reference/trec/`.
+The demo includes three sample scenarios and filled TREC 20-19/39-11 PDFs. Cached mode loads a saved analysis; Run live reads the bundled PDFs, reconciles form fields with page text, and shows source locations. PDF support is limited to the mapped fields and form revisions listed in the [reader inventory](docs/reference/trec/inventory/README.md). The app does not accept uploaded PDFs. Reference forms and sample files are in `docs/reference/trec/`.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ term diffs → deterministic rules → plain-language explanations → review UI
 
 The model extracts the words and cites their clauses. Code parses money into integer cents, resolves dates, compares versions, and runs the rule checks. Missing or unclear values remain visible as missing or unclear; unmapped changes go to human review.
 
-The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, needs-review panel, finding cards, before/after closing timelines, and a hand-mapped form evidence panel for S3. It works from committed cached results when OpenRouter is unavailable.
+The UI includes a version stepper, previous/original comparison, changed-term table, source excerpts, review findings, and before/after closing timelines. Selecting a changed term opens an in-app PDF overlay with before/after source boxes, quoted evidence, and related checks. It works from committed cached results when OpenRouter is unavailable.
 
 ## Scenarios and evaluation
 

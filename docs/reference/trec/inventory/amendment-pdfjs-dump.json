@@ -1,69 +1,19 @@
 {
   "source": "SYNTHETIC-S3-amendment.pdf",
-  "pageCount": 2,
+  "pageCount": 1,
   "pages": [
     {
       "n": 1,
       "width": 612,
       "height": 792,
       "rotation": 0,
-      "textChars": 201,
-      "status": "parsed",
-      "blocks": [
-        {
-          "text": "SYNTHETIC SAMPLE - NOT FOR EXECUTION",
-          "bbox": {
-            "page": 1,
-            "x": 56,
-            "y": 690,
-            "w": 473.066,
-            "h": 22
-          }
-        },
-        {
-          "text": "All names, dates, amounts, and property details are invented.",
-          "bbox": {
-            "page": 1,
-            "x": 56,
-            "y": 648,
-            "w": 353.34,
-            "h": 13
-          }
-        },
-        {
-          "text": "No signatures or initials are provided.",
-          "bbox": {
-            "page": 1,
-            "x": 56,
-            "y": 620,
-            "w": 214.578,
-            "h": 13
-          }
-        },
-        {
-          "text": "Created locally by deterministic form filling; no model API used.",
-          "bbox": {
-            "page": 1,
-            "x": 56,
-            "y": 570,
-            "w": 363.402,
-            "h": 13
-          }
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "width": 612,
-      "height": 792,
-      "rotation": 0,
-      "textChars": 2883,
+      "textChars": 2996,
       "status": "parsed",
       "blocks": [
         {
           "text": "05",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 531.339,
             "y": 747.12,
             "w": 8.86,
@@ -73,7 +23,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 540.219,
             "y": 747.12,
             "w": 3.16,
@@ -83,7 +33,7 @@
         {
           "text": "04",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 543.459,
             "y": 747.12,
             "w": 8.86,
@@ -93,7 +43,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 552.339,
             "y": 747.12,
             "w": 3.16,
@@ -103,7 +53,7 @@
         {
           "text": "2026",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 555.459,
             "y": 747.12,
             "w": 17.74,
@@ -113,7 +63,7 @@
         {
           "text": "TREC NO. 39",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 502.539,
             "y": 23.522,
             "w": 65.125,
@@ -123,7 +73,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 567.819,
             "y": 23.522,
             "w": 4.522,
@@ -133,7 +83,7 @@
         {
           "text": "11",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 572.379,
             "y": 23.522,
             "w": 12.709,
@@ -143,7 +93,7 @@
         {
           "text": "Seller and Buyer amend the contract as follows: (check each applicable box)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 664.9,
             "w": 386.242,
@@ -153,7 +103,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 651.22,
             "w": 11.547,
@@ -163,7 +113,7 @@
         {
           "text": "(1)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 651.22,
             "w": 15.442,
@@ -173,7 +123,7 @@
         {
           "text": "The Sales Price in Paragraph 3 of the contract is:",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 651.22,
             "w": 247.162,
@@ -183,7 +133,7 @@
         {
           "text": "A. Cash portion of Sales Price payable by Buyer at closing",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 639.82,
             "w": 291.566,
@@ -193,7 +143,7 @@
         {
           "text": "..........................",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 367.269,
             "y": 639.82,
             "w": 93.617,
@@ -203,7 +153,7 @@
         {
           "text": "$",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 463.179,
             "y": 639.82,
             "w": 6.325,
@@ -213,7 +163,7 @@
         {
           "text": "B. Sum of financing described in the contract",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 629.14,
             "w": 227.245,
@@ -223,7 +173,7 @@
         {
           "text": "............................................",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 302.449,
             "y": 629.14,
             "w": 158.436,
@@ -233,7 +183,7 @@
         {
           "text": "$",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 463.179,
             "y": 629.14,
             "w": 6.325,
@@ -243,7 +193,7 @@
         {
           "text": "C. Sales Price (Sum of A and B)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 618.34,
             "w": 159.922,
@@ -253,7 +203,7 @@
         {
           "text": "...............................................................",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 234.049,
             "y": 618.34,
             "w": 226.837,
@@ -263,7 +213,7 @@
         {
           "text": "$",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 463.179,
             "y": 618.34,
             "w": 6.325,
@@ -273,7 +223,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 604.661,
             "w": 11.547,
@@ -283,7 +233,7 @@
         {
           "text": "(2)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 604.661,
             "w": 15.442,
@@ -293,7 +243,7 @@
         {
           "text": "In addition to any repairs and treatments otherwise required by the contract, Seller, at Seller’s",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 604.661,
             "w": 485.974,
@@ -303,7 +253,7 @@
         {
           "text": "expense,",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 593.261,
             "w": 45.135,
@@ -313,7 +263,7 @@
         {
           "text": "shall",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 124.224,
             "y": 593.261,
             "w": 23.129,
@@ -323,7 +273,7 @@
         {
           "text": "complete",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 153.624,
             "y": 593.261,
             "w": 45.766,
@@ -333,7 +283,7 @@
         {
           "text": "the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 205.464,
             "y": 593.261,
             "w": 16.246,
@@ -343,7 +293,7 @@
         {
           "text": "following",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 227.904,
             "y": 593.261,
             "w": 44.845,
@@ -353,7 +303,7 @@
         {
           "text": "repairs",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 278.904,
             "y": 593.261,
             "w": 34.579,
@@ -363,7 +313,7 @@
         {
           "text": "and",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 319.584,
             "y": 593.261,
             "w": 18.565,
@@ -373,7 +323,7 @@
         {
           "text": "treatments:",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 344.304,
             "y": 593.261,
             "w": 59.722,
@@ -383,7 +333,7 @@
         {
           "text": "(Notice:",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 410.229,
             "y": 593.261,
             "w": 40.522,
@@ -393,7 +343,7 @@
         {
           "text": "Paragraph",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 457.029,
             "y": 593.261,
             "w": 51.295,
@@ -403,7 +353,7 @@
         {
           "text": "7",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 514.509,
             "y": 593.261,
             "w": 6.325,
@@ -413,7 +363,7 @@
         {
           "text": "of",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 527.109,
             "y": 593.261,
             "w": 9.496,
@@ -423,7 +373,7 @@
         {
           "text": "the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 542.709,
             "y": 593.261,
             "w": 16.366,
@@ -433,7 +383,7 @@
         {
           "text": "contract",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 582.581,
             "w": 40.884,
@@ -443,7 +393,7 @@
         {
           "text": "governs",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 120.384,
             "y": 582.581,
             "w": 39.979,
@@ -453,7 +403,7 @@
         {
           "text": "the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 166.944,
             "y": 582.581,
             "w": 16.246,
@@ -463,7 +413,7 @@
         {
           "text": "completion,",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 189.744,
             "y": 582.581,
             "w": 58.815,
@@ -473,7 +423,7 @@
         {
           "text": "delivery",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 255.024,
             "y": 582.581,
             "w": 39.606,
@@ -483,7 +433,7 @@
         {
           "text": "of",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 301.344,
             "y": 582.581,
             "w": 9.496,
@@ -493,7 +443,7 @@
         {
           "text": "documentation,",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 317.544,
             "y": 582.581,
             "w": 78.495,
@@ -503,7 +453,7 @@
         {
           "text": "and",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 402.504,
             "y": 582.581,
             "w": 18.565,
@@ -513,7 +463,7 @@
         {
           "text": "transfer",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 427.584,
             "y": 582.581,
             "w": 39.643,
@@ -523,7 +473,7 @@
         {
           "text": "of",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 473.784,
             "y": 582.581,
             "w": 9.496,
@@ -533,7 +483,7 @@
         {
           "text": "warranties",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 489.864,
             "y": 582.581,
             "w": 52.939,
@@ -543,7 +493,7 @@
         {
           "text": "of",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 549.384,
             "y": 582.581,
             "w": 9.616,
@@ -553,7 +503,7 @@
         {
           "text": "repairs and treatments.)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 571.901,
             "w": 123.682,
@@ -563,7 +513,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 554.619,
             "y": 539.711,
             "w": 3.615,
@@ -573,7 +523,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 526.031,
             "w": 11.547,
@@ -583,7 +533,7 @@
         {
           "text": "(3)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 526.031,
             "w": 15.442,
@@ -593,7 +543,7 @@
         {
           "text": "The date in Paragraph 9 of the contract is changed to",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 526.031,
             "w": 269.462,
@@ -603,7 +553,7 @@
         {
           "text": ", 20",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 497.139,
             "y": 526.031,
             "w": 19.885,
@@ -613,7 +563,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 555.699,
             "y": 526.031,
             "w": 3.615,
@@ -623,7 +573,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 511.631,
             "w": 11.547,
@@ -633,7 +583,7 @@
         {
           "text": "(4)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 511.631,
             "w": 15.442,
@@ -643,7 +593,7 @@
         {
           "text": "The amount in Paragraph 12A(1)(b) of the contract is changed to $",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 511.631,
             "w": 339.565,
@@ -653,7 +603,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 513.099,
             "y": 511.631,
             "w": 3.615,
@@ -663,7 +613,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 497.231,
             "w": 11.547,
@@ -673,7 +623,7 @@
         {
           "text": "(5)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 48.987,
             "y": 497.231,
             "w": 15.368,
@@ -683,7 +633,7 @@
         {
           "text": "The amounts in Paragraph 12B of the contract are changed as follows (check applicable boxes",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.84,
             "y": 497.231,
             "w": 473.078,
@@ -693,7 +643,7 @@
         {
           "text": "):",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 549.459,
             "y": 497.231,
             "w": 9.044,
@@ -703,7 +653,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 73.464,
             "y": 482.711,
             "w": 11.547,
@@ -713,7 +663,7 @@
         {
           "text": "(1) Seller will pay (check one box only):",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 88.584,
             "y": 482.711,
             "w": 203.002,
@@ -723,7 +673,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 295.129,
             "y": 482.711,
             "w": 11.547,
@@ -733,7 +683,7 @@
         {
           "text": "$________",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 310.249,
             "y": 482.711,
             "w": 57.396,
@@ -743,7 +693,7 @@
         {
           "text": "or",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 383.949,
             "y": 482.711,
             "w": 10.243,
@@ -753,7 +703,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 397.749,
             "y": 482.711,
             "w": 11.547,
@@ -763,7 +713,7 @@
         {
           "text": "_____",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 412.869,
             "y": 482.711,
             "w": 31.764,
@@ -773,7 +723,7 @@
         {
           "text": "% of the Sales Price.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 446.469,
             "y": 482.711,
             "w": 105.414,
@@ -783,7 +733,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 73.464,
             "y": 468.311,
             "w": 11.547,
@@ -793,7 +743,7 @@
         {
           "text": "(2) Buyer will pay (check one box only):",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 88.584,
             "y": 468.311,
             "w": 203.722,
@@ -803,7 +753,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 295.849,
             "y": 468.311,
             "w": 11.547,
@@ -813,7 +763,7 @@
         {
           "text": "$________",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 310.969,
             "y": 468.311,
             "w": 57.396,
@@ -823,7 +773,7 @@
         {
           "text": "or",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 383.949,
             "y": 468.311,
             "w": 10.243,
@@ -833,7 +783,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 397.749,
             "y": 468.311,
             "w": 11.547,
@@ -843,7 +793,7 @@
         {
           "text": "_____",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 412.869,
             "y": 468.311,
             "w": 31.764,
@@ -853,7 +803,7 @@
         {
           "text": "% of the Sales Price.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 446.469,
             "y": 468.311,
             "w": 105.414,
@@ -863,7 +813,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 453.911,
             "w": 11.547,
@@ -873,7 +823,7 @@
         {
           "text": "(6)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 453.911,
             "w": 15.442,
@@ -883,7 +833,7 @@
         {
           "text": "The cost of lender required repairs and treatment, as itemized on the attached list, will be paid",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 453.911,
             "w": 485.725,
@@ -893,7 +843,7 @@
         {
           "text": "as follows: $",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 442.511,
             "w": 63.565,
@@ -903,7 +853,7 @@
         {
           "text": "by Seller; $",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 280.729,
             "y": 442.511,
             "w": 58.525,
@@ -913,7 +863,7 @@
         {
           "text": "by Buyer.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 490.539,
             "y": 442.511,
             "w": 48.616,
@@ -923,7 +873,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 428.831,
             "w": 11.547,
@@ -933,7 +883,7 @@
         {
           "text": "(7)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 428.831,
             "w": 15.442,
@@ -943,7 +893,7 @@
         {
           "text": "Buyer has paid Seller an additional option fee of $",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 428.831,
             "w": 254.27,
@@ -953,7 +903,7 @@
         {
           "text": "for an extension of the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 443.229,
             "y": 428.831,
             "w": 115.841,
@@ -963,7 +913,7 @@
         {
           "text": "unrestricted",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 417.311,
             "w": 60.325,
@@ -973,7 +923,7 @@
         {
           "text": "right",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 148.944,
             "y": 417.311,
             "w": 23.604,
@@ -983,7 +933,7 @@
         {
           "text": "to",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 188.184,
             "y": 417.311,
             "w": 9.876,
@@ -993,7 +943,7 @@
         {
           "text": "terminate",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 213.625,
             "y": 417.311,
             "w": 49.006,
@@ -1003,7 +953,7 @@
         {
           "text": "the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 278.185,
             "y": 417.311,
             "w": 16.246,
@@ -1013,7 +963,7 @@
         {
           "text": "contract",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 309.986,
             "y": 417.311,
             "w": 40.884,
@@ -1023,7 +973,7 @@
         {
           "text": "on",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 366.506,
             "y": 417.311,
             "w": 12.295,
@@ -1033,7 +983,7 @@
         {
           "text": "or",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 394.586,
             "y": 417.311,
             "w": 10.243,
@@ -1043,7 +993,7 @@
         {
           "text": "before",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 420.386,
             "y": 417.311,
             "w": 32.086,
@@ -1053,7 +1003,7 @@
         {
           "text": "5:00",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 468.099,
             "y": 417.311,
             "w": 23.605,
@@ -1063,7 +1013,7 @@
         {
           "text": "p.m.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 507.339,
             "y": 417.311,
             "w": 23.296,
@@ -1073,7 +1023,7 @@
         {
           "text": "on",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 546.219,
             "y": 417.311,
             "w": 12.415,
@@ -1083,7 +1033,7 @@
         {
           "text": ", 20",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 217.489,
             "y": 403.631,
             "w": 20.125,
@@ -1093,7 +1043,7 @@
         {
           "text": ". This additional option fee",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 272.449,
             "y": 403.631,
             "w": 135.426,
@@ -1103,7 +1053,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 411.789,
             "y": 403.631,
             "w": 11.547,
@@ -1113,7 +1063,7 @@
         {
           "text": "will",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 426.669,
             "y": 403.631,
             "w": 16.409,
@@ -1123,7 +1073,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 446.229,
             "y": 403.631,
             "w": 11.547,
@@ -1133,7 +1083,7 @@
         {
           "text": "will not be credited",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 461.619,
             "y": 403.631,
             "w": 97.045,
@@ -1143,7 +1093,7 @@
         {
           "text": "to the Sales Price.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 392.231,
             "w": 91.336,
@@ -1153,7 +1103,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 378.531,
             "w": 11.547,
@@ -1163,7 +1113,7 @@
         {
           "text": "(8)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 378.531,
             "w": 15.442,
@@ -1173,7 +1123,7 @@
         {
           "text": "Buyer waives the unrestricted right to terminate the contract for which the option fee was paid.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 378.531,
             "w": 482.251,
@@ -1183,7 +1133,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 364.131,
             "w": 11.547,
@@ -1193,7 +1143,7 @@
         {
           "text": "(9)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 364.131,
             "w": 15.442,
@@ -1203,7 +1153,7 @@
         {
           "text": "The date for Buyer to give written notice to Seller that Buyer cannot obtain Buyer",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 364.131,
             "w": 420.478,
@@ -1213,7 +1163,7 @@
         {
           "text": "Approval as",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 499.299,
             "y": 364.131,
             "w": 59.779,
@@ -1223,7 +1173,7 @@
         {
           "text": "set forth in the Third Party Financing Addendum is changed to",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 352.611,
             "w": 313.401,
@@ -1233,7 +1183,7 @@
         {
           "text": ", 20",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 495.339,
             "y": 352.611,
             "w": 19.885,
@@ -1243,7 +1193,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 553.899,
             "y": 352.611,
             "w": 3.615,
@@ -1253,7 +1203,7 @@
         {
           "text": "q",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.44,
             "y": 338.931,
             "w": 11.547,
@@ -1263,7 +1213,7 @@
         {
           "text": "(10)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 49.08,
             "y": 338.931,
             "w": 21.802,
@@ -1273,7 +1223,7 @@
         {
           "text": "Other Modifications",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 72.984,
             "y": 338.931,
             "w": 109.952,
@@ -1283,7 +1233,7 @@
         {
           "text": ":",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 182.899,
             "y": 338.931,
             "w": 4.522,
@@ -1293,7 +1243,7 @@
         {
           "text": "(Real estate brokers and sales agents are prohibited from practicing law.)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 191.329,
             "y": 338.931,
             "w": 335.167,
@@ -1303,7 +1253,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 554.619,
             "y": 306.171,
             "w": 3.615,
@@ -1313,7 +1263,7 @@
         {
           "text": "CONSULT AN ATTORNEY BEFORE SIGNING:",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 55.44,
             "y": 283.011,
             "w": 251.66,
@@ -1323,7 +1273,7 @@
         {
           "text": "TREC rules prohibit real estate brokers and sales",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 311.929,
             "y": 283.011,
             "w": 248.602,
@@ -1333,7 +1283,7 @@
         {
           "text": "agents from giving legal advice.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 55.44,
             "y": 272.331,
             "w": 161.286,
@@ -1343,7 +1293,7 @@
         {
           "text": "READ THIS FORM CAREFULLY.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 219.649,
             "y": 272.331,
             "w": 153.256,
@@ -1353,7 +1303,7 @@
         {
           "text": "EQUAL",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 543.699,
             "y": 710.496,
             "w": 16.997,
@@ -1363,7 +1313,7 @@
         {
           "text": "HOUSING",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 540.579,
             "y": 705.816,
             "w": 23.259,
@@ -1373,7 +1323,7 @@
         {
           "text": "OPPORTUNITY",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 534.219,
             "y": 701.136,
             "w": 35.97,
@@ -1383,7 +1333,7 @@
         {
           "text": "This",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 113.18,
             "y": 91.942,
             "w": 15.451,
@@ -1393,7 +1343,7 @@
         {
           "text": "form",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 135.14,
             "y": 91.942,
             "w": 17.788,
@@ -1403,7 +1353,7 @@
         {
           "text": "has been approved by the Texas Real Estate Commission for use with similarly approved or promulgated",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 159.38,
             "y": 91.942,
             "w": 406.466,
@@ -1413,7 +1363,7 @@
         {
           "text": "contract forms.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 113.18,
             "y": 84.022,
             "w": 57.824,
@@ -1423,7 +1373,7 @@
         {
           "text": "Such",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 176.3,
             "y": 84.022,
             "w": 18.581,
@@ -1433,7 +1383,7 @@
         {
           "text": "approval",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 200.183,
             "y": 84.022,
             "w": 32.671,
@@ -1443,7 +1393,7 @@
         {
           "text": "relates",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 238.129,
             "y": 84.022,
             "w": 25.651,
@@ -1453,7 +1403,7 @@
         {
           "text": "to",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 269.089,
             "y": 84.022,
             "w": 7.581,
@@ -1463,7 +1413,7 @@
         {
           "text": "this form only. TREC forms are intended for use only by trained real estate",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 282.049,
             "y": 84.022,
             "w": 283.735,
@@ -1473,7 +1423,7 @@
         {
           "text": "license holders. No representation is made as to the legal validity",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 113.18,
             "y": 75.982,
             "w": 263.547,
@@ -1483,7 +1433,7 @@
         {
           "text": "or adequacy",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 385.099,
             "y": 75.982,
             "w": 48.028,
@@ -1493,7 +1443,7 @@
         {
           "text": "of any provision in any specific",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 441.499,
             "y": 75.982,
             "w": 124.291,
@@ -1503,7 +1453,7 @@
         {
           "text": "transactions. It is not intended for complex transactions. Texas Real Estate Commission, P.O. Box 12188, Austin, TX",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 113.18,
             "y": 67.942,
             "w": 452.656,
@@ -1513,7 +1463,7 @@
         {
           "text": "78711",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 113.18,
             "y": 59.902,
             "w": 24.003,
@@ -1523,7 +1473,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 137.06,
             "y": 59.902,
             "w": 3.432,
@@ -1533,7 +1483,7 @@
         {
           "text": "2188, 512",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 140.42,
             "y": 59.902,
             "w": 38.882,
@@ -1543,7 +1493,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 179.179,
             "y": 59.902,
             "w": 3.432,
@@ -1553,7 +1503,7 @@
         {
           "text": "936",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 182.539,
             "y": 59.902,
             "w": 14.449,
@@ -1563,7 +1513,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 196.969,
             "y": 59.902,
             "w": 3.432,
@@ -1573,7 +1523,7 @@
         {
           "text": "3000 (http://www.trec.texas.gov )",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 200.329,
             "y": 59.902,
             "w": 131.835,
@@ -1583,7 +1533,7 @@
         {
           "text": "TREC No. 39",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 337.372,
             "y": 59.902,
             "w": 47.517,
@@ -1593,7 +1543,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 384.789,
             "y": 59.902,
             "w": 3.432,
@@ -1603,7 +1553,7 @@
         {
           "text": "11. This form replaces TREC No. 39",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 388.269,
             "y": 59.902,
             "w": 134.638,
@@ -1613,7 +1563,7 @@
         {
           "text": "-",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 522.819,
             "y": 59.902,
             "w": 3.432,
@@ -1623,7 +1573,7 @@
         {
           "text": "10.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 526.179,
             "y": 59.902,
             "w": 12.344,
@@ -1633,7 +1583,7 @@
         {
           "text": "EXECUTED the",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 42.72,
             "y": 223.491,
             "w": 80.329,
@@ -1643,7 +1593,7 @@
         {
           "text": "day of",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 164.9,
             "y": 223.491,
             "w": 34.693,
@@ -1653,7 +1603,7 @@
         {
           "text": ", 20",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 373.509,
             "y": 223.491,
             "w": 21.249,
@@ -1663,7 +1613,7 @@
         {
           "text": ".",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 433.029,
             "y": 223.491,
             "w": 3.604,
@@ -1673,7 +1623,7 @@
         {
           "text": "(BROKER: FILL IN THE",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 443.589,
             "y": 223.491,
             "w": 126.939,
@@ -1683,7 +1633,7 @@
         {
           "text": "DATE OF FINAL ACCEPTANCE.)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 42.72,
             "y": 213.142,
             "w": 171.966,
@@ -1693,7 +1643,7 @@
         {
           "text": "Buyer",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 36,
             "y": 159.982,
             "w": 29.203,
@@ -1703,7 +1653,7 @@
         {
           "text": "Seller",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 315.049,
             "y": 159.982,
             "w": 28.555,
@@ -1713,7 +1663,7 @@
         {
           "text": "Buyer",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 36,
             "y": 117.262,
             "w": 29.203,
@@ -1723,7 +1673,7 @@
         {
           "text": "Seller",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 315.049,
             "y": 117.262,
             "w": 28.555,
@@ -1733,7 +1683,7 @@
         {
           "text": "PROMULGATED BY THE TEXAS REAL ESTATE COMMISSION (TREC)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 136.46,
             "y": 747.48,
             "w": 336.563,
@@ -1743,7 +1693,7 @@
         {
           "text": "AMENDMENT",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 258.889,
             "y": 724.44,
             "w": 94.038,
@@ -1753,7 +1703,7 @@
         {
           "text": "TO CONTRACT CONCERNING THE PROPERTY AT",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 174.74,
             "y": 712.296,
             "w": 266.361,
@@ -1763,7 +1713,7 @@
         {
           "text": "(Street Address and City)",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 254.569,
             "y": 679.54,
             "w": 103.01,
@@ -1773,7 +1723,7 @@
         {
           "text": "789 Sample Road, Austin, TX 78703",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 231.852,
             "y": 691.316,
             "w": 147.019,
@@ -1781,9 +1731,219 @@
           }
         },
         {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 542.557,
+            "y": 642.809,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 542.557,
+            "y": 630.029,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 542.557,
+            "y": 618.849,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 200.097,
+            "y": 573.705,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 70.281,
+            "y": 564.361,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 70.22,
+            "y": 553.022,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 70.607,
+            "y": 541.949,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 478.654,
+            "y": 527.401,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 520.208,
+            "y": 526.812,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 495.283,
+            "y": 514.117,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 351.845,
+            "y": 484.681,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 421.946,
+            "y": 483.945,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 352.899,
+            "y": 470.387,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 423,
+            "y": 469.651,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 258.357,
+            "y": 442.769,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 468.117,
+            "y": 442.769,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 425.697,
+            "y": 429.317,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 200.814,
+            "y": 404.151,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 240.368,
+            "y": 403.165,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 478.729,
+            "y": 353.229,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 518.08,
+            "y": 352.569,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
           "text": "4",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 37.469,
             "y": 340.644,
             "w": 8.46,
@@ -1791,22 +1951,102 @@
           }
         },
         {
-          "text": "Option period is extended to forty-five calendar days.",
+          "text": "Option period is extended to forty-five calendar days after the Effective Date.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 73.382,
             "y": 328.826,
-            "w": 211.916,
+            "w": 306.718,
             "h": 9
           }
         },
         {
-          "text": "After the Effective Date. Closing remains September 14, 2026.",
+          "text": "The Closing Date remains September 14, 2026.",
           "bbox": {
-            "page": 2,
+            "page": 1,
             "x": 73.135,
             "y": 318.106,
-            "w": 250.12,
+            "w": 191.712,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 73.272,
+            "y": 307.57,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "20",
+          "bbox": {
+            "page": 1,
+            "x": 140.916,
+            "y": 225.369,
+            "w": 10.008,
+            "h": 9
+          }
+        },
+        {
+          "text": "August",
+          "bbox": {
+            "page": 1,
+            "x": 343.663,
+            "y": 224.803,
+            "w": 28.017,
+            "h": 9
+          }
+        },
+        {
+          "text": "Jane Sample",
+          "bbox": {
+            "page": 1,
+            "x": 52,
+            "y": 177,
+            "w": 81.312,
+            "h": 16
+          }
+        },
+        {
+          "text": "Alex Example",
+          "bbox": {
+            "page": 1,
+            "x": 331,
+            "y": 177,
+            "w": 88.416,
+            "h": 16
+          }
+        },
+        {
+          "text": "26",
+          "bbox": {
+            "page": 1,
+            "x": 411,
+            "y": 225,
+            "w": 10.008,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 52,
+            "y": 137,
+            "w": 15.003,
+            "h": 9
+          }
+        },
+        {
+          "text": "N/A",
+          "bbox": {
+            "page": 1,
+            "x": 331,
+            "y": 137,
+            "w": 15.003,
             "h": 9
           }
         }
@@ -1819,7 +2059,7 @@
       "type": "text",
       "value": "789 Sample Road, Austin, TX 78703",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 125.283,
         "y": 687.25,
         "w": 359.216,
@@ -1832,7 +2072,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 37.44,
         "y": 651.926,
         "w": 11.073,
@@ -1842,9 +2082,9 @@
     {
       "name": "undefined",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 469.44,
         "y": 639.68,
         "w": 90.12,
@@ -1854,9 +2094,9 @@
     {
       "name": "undefined_2",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 469.56,
         "y": 627.56,
         "w": 90,
@@ -1866,9 +2106,9 @@
     {
       "name": "undefined_3",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 469.56,
         "y": 616.32,
         "w": 90,
@@ -1881,7 +2121,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 38.006,
         "y": 605.48,
         "w": 11.074,
@@ -1891,9 +2131,9 @@
     {
       "name": "Text1",
       "type": "text",
-      "value": "",
+      "value": " N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 195.407,
         "y": 572.193,
         "w": 362.492,
@@ -1903,9 +2143,9 @@
     {
       "name": "Text 10",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 68.281,
         "y": 561.09,
         "w": 488.263,
@@ -1915,9 +2155,9 @@
     {
       "name": "Text 9",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 68.22,
         "y": 549.751,
         "w": 488.263,
@@ -1927,9 +2167,9 @@
     {
       "name": "Text 8",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 68.607,
         "y": 538.678,
         "w": 488.264,
@@ -1942,7 +2182,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 38.44,
         "y": 525.891,
         "w": 11.037,
@@ -1952,9 +2192,9 @@
     {
       "name": "date 5",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 346.72,
         "y": 524.822,
         "w": 148.937,
@@ -1964,9 +2204,9 @@
     {
       "name": "20_25",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 518.208,
         "y": 524.039,
         "w": 37.676,
@@ -1979,7 +2219,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 37.44,
         "y": 513.767,
         "w": 11.64,
@@ -1989,9 +2229,9 @@
     {
       "name": "undefined_4",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 414.126,
         "y": 510.181,
         "w": 98.16,
@@ -2004,7 +2244,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 38.006,
         "y": 497.8,
         "w": 11.074,
@@ -2017,7 +2257,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 73.655,
         "y": 483.231,
         "w": 11.64,
@@ -2030,7 +2270,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 296.31,
         "y": 482.703,
         "w": 11.64,
@@ -2040,9 +2280,9 @@
     {
       "name": "203",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 315.578,
         "y": 481.552,
         "w": 53.27,
@@ -2055,7 +2295,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 397.23,
         "y": 482.703,
         "w": 11.64,
@@ -2065,9 +2305,9 @@
     {
       "name": "undefined_8",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 412.349,
         "y": 481.118,
         "w": 34.197,
@@ -2080,7 +2320,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 74.709,
         "y": 468.938,
         "w": 11.64,
@@ -2093,7 +2333,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 297.364,
         "y": 468.409,
         "w": 11.64,
@@ -2103,9 +2343,9 @@
     {
       "name": "20",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 316.632,
         "y": 467.258,
         "w": 53.27,
@@ -2118,7 +2358,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 398.284,
         "y": 468.409,
         "w": 11.64,
@@ -2128,9 +2368,9 @@
     {
       "name": "undefined_5",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 413.403,
         "y": 466.824,
         "w": 34.197,
@@ -2143,7 +2383,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 37.44,
         "y": 455.16,
         "w": 11.64,
@@ -2153,9 +2393,9 @@
     {
       "name": "as follows",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 138.08,
         "y": 440.12,
         "w": 137.28,
@@ -2165,9 +2405,9 @@
     {
       "name": "for an extension of the",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 340.88,
         "y": 440.12,
         "w": 144.24,
@@ -2180,7 +2420,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 37.44,
         "y": 430,
         "w": 11.64,
@@ -2190,9 +2430,9 @@
     {
       "name": "contract",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 329.522,
         "y": 426.188,
         "w": 113.178,
@@ -2202,9 +2442,9 @@
     {
       "name": "be credited to the Sales Price",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 71.898,
         "y": 400.968,
         "w": 145.919,
@@ -2214,9 +2454,9 @@
     {
       "name": "20_2",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 238.368,
         "y": 400.392,
         "w": 33.451,
@@ -2229,7 +2469,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 412.12,
         "y": 402.64,
         "w": 11.64,
@@ -2242,7 +2482,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 447.04,
         "y": 402.64,
         "w": 11.64,
@@ -2255,7 +2495,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 38.006,
         "y": 379.6,
         "w": 11.64,
@@ -2268,7 +2508,7 @@
       "value": false,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 37.44,
         "y": 364.08,
         "w": 11.64,
@@ -2278,9 +2518,9 @@
     {
       "name": "Text6",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 390.157,
         "y": 350.272,
         "w": 105.575,
@@ -2290,9 +2530,9 @@
     {
       "name": "20_3",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 516.08,
         "y": 349.92,
         "w": 38.28,
@@ -2305,7 +2545,7 @@
       "value": true,
       "exportValue": "On",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 35.879,
         "y": 339.469,
         "w": 11.64,
@@ -2317,7 +2557,7 @@
       "type": "text",
       "value": "",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 527.111,
         "y": 338.181,
         "w": 28.205,
@@ -2327,9 +2567,9 @@
     {
       "name": "Text5.1",
       "type": "text",
-      "value": "Option period is extended to forty-five calendar days.",
+      "value": "Option period is extended to forty-five calendar days after the Effective Date.",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 71.382,
         "y": 326.436,
         "w": 485.224,
@@ -2339,9 +2579,9 @@
     {
       "name": "Text4.1",
       "type": "text",
-      "value": "After the Effective Date. Closing remains September 14, 2026.",
+      "value": "The Closing Date remains September 14, 2026.",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 71.135,
         "y": 314.146,
         "w": 484.7,
@@ -2351,9 +2591,9 @@
     {
       "name": "Text3.1",
       "type": "text",
-      "value": "",
+      "value": "N/A",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 71.272,
         "y": 304.657,
         "w": 484.177,
@@ -2363,9 +2603,9 @@
     {
       "name": "DATE OF FINAL ACCEPTANCE",
       "type": "text",
-      "value": "",
+      "value": "20",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 126.72,
         "y": 222.24,
         "w": 38.4,
@@ -2375,9 +2615,9 @@
     {
       "name": "20_4",
       "type": "text",
-      "value": "",
+      "value": "August",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 203.28,
         "y": 221.674,
         "w": 170.4,
@@ -2389,7 +2629,7 @@
       "type": "text",
       "value": "",
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 395.28,
         "y": 222.24,
         "w": 34.56,
@@ -2401,7 +2641,7 @@
       "type": "other",
       "value": null,
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 36.233,
         "y": 167.816,
         "w": 259.833,
@@ -2413,7 +2653,7 @@
       "type": "other",
       "value": null,
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 35.101,
         "y": 124.768,
         "w": 261.531,
@@ -2425,7 +2665,7 @@
       "type": "other",
       "value": null,
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 314.211,
         "y": 167.816,
         "w": 263.23,
@@ -2437,7 +2677,7 @@
       "type": "other",
       "value": null,
       "bbox": {
-        "page": 2,
+        "page": 1,
         "x": 314.778,
         "y": 125.334,
         "w": 261.53,

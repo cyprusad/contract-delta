@@ -128,8 +128,8 @@ if (priceReading?.value !== null && priceReading?.value !== undefined) {
     && result.citations.some((citation) => citation.source?.method === 'acroform')
     && result.citations.some((citation) => citation.source?.method === 'page_text'), 'P03: injected price disagreement is unclear and retains both reading sources', failures);
   const formOnly = reconcilePdfTerms(firstContractForm, firstContractFlat, {});
-  check(formOnly.terms.salesPriceCents?.value === formReading.terms.salesPriceCents?.value
-    && formOnly.terms.salesPriceCents?.citations.some((citation) => citation.source?.method === 'acroform'), 'P03: a form-only value survives when the text reader has no value', failures);
+  check(Boolean(formOnly.terms.salesPriceCents?.value === formReading.terms.salesPriceCents?.value
+    && formOnly.terms.salesPriceCents?.citations.some((citation) => citation.source?.method === 'acroform')), 'P03: a form-only value survives when the text reader has no value', failures);
 }
 const unsupportedRevision = mapAcroForm({ ...firstContractForm, formVersion: '01-01-2000' });
 check(Object.keys(unsupportedRevision.terms).length === 0 && unsupportedRevision.warnings.some((warning) => warning.includes('revision 01-01-2000')),

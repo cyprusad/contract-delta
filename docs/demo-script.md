@@ -1,14 +1,14 @@
 # Contract Impact Explorer demo script
 
-Target: about 1:50–2:00 at a calm pace. Use cached mode and select **S3 — Option period past closing**.
+Target: about 1:50–2:00 at a calm pace. Start in cached mode with **S3 — Option period past closing**.
 
 ## 0:00 — The hook
 
-Closing a home sale is a chain of dates and money. An amendment changes one line, and the consequences can land in other clauses. I built this small prototype to explore how a closer could review those changes faster. The examples are synthetic, and this is not legal advice.
+Closing a home sale is a chain of dates and money. An amendment can change one line and affect the rest of the timeline. This prototype helps a closer spot what changed, where it came from, and which dates need attention.
 
 ## 0:15 — What changed
 
-This amendment extends the option period from seven to forty-five calendar days. Here are the before and after values and the source text. The analysis itself uses cached text examples. Code checks the date relationship and verifies citations; it flags anything that needs a person to review.
+This amendment extends the option period from seven to forty-five calendar days. Here are the before and after values and the source text. The cached analysis is ready to review; code checks the date relationship and verifies citations.
 
 ## 0:45 — The consequence
 
@@ -16,11 +16,11 @@ The option period now ends September 15, one day after the September 14 closing 
 
 ## 1:10 — The form evidence
 
-Here is the corresponding place on the synthetic TREC amendment. I mapped this location by hand for the demo. The app does not read the PDF automatically. The next phase is to compare structured form fields with independently read page text and send disagreements to a person.
+Select the changed term to open its annotated PDF overlay. The contract and amendment views show the before and after source locations, with quotes and the reader method beside the page. Close the overlay to return to the changes list.
 
 ## 1:30 — The design principles
 
-Code handles dates and money. Changes cite their source. Anything the system cannot map goes to human review instead of being guessed. The examples are synthetic, so I would validate the rules with closing professionals before relying on them.
+The model reads contract language; code handles dates and money. Changed terms point back to their source. When the form reading and page-text reading disagree, both values stay visible for review.
 
 ## 1:50 — The close
 
@@ -30,5 +30,5 @@ Where could a tool like this fit into your closing workflow, and which informati
 
 - **Why not let a model compute dates?** Code gives repeatable date arithmetic that can be tested.
 - **What if extraction is wrong?** Citations are checked against source text; uncertain or unmapped items stay visible for review.
-- **How would you handle real PDFs?** Read form fields and page text independently, compare the results, then send conflicts to a reviewer.
-- **How do you know it works?** The current eval measures performance on synthetic fixtures. Real documents and professional review are still needed.
+- **How does PDF reading work?** The current reader handles the bundled TREC 20-19 and 39-11 revisions. It reads mapped form fields and page text separately, compares them, and preserves disagreements for review.
+- **How do you know it works?** The deterministic PDF suite checks the three scenarios and synthetic edge cases. Model-backed PDF parity and testing with a broader document set remain future work.
